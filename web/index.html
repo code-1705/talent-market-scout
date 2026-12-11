@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talent Market Scout</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Talent Market Scout</div>
+    <div id="mode" class="mode"></div>
+    <button id="newBtn" class="btn primary">New brief</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side-title">Past briefs</div>
+      <ul id="history" class="history"></ul>
+    </aside>
+
+    <main id="main">
+      <section id="empty" class="empty">
+        <h1>Know the market before you write the ad.</h1>
+        <p>Say or type a role and a place. The agent asks what it needs, reads real job postings, and gives you a brief where every number links back to the postings behind it.</p>
+        <button class="btn primary" onclick="openIntake()">New brief</button>
+      </section>
+
+      <section id="progress" class="progress hidden">
+        <div class="progress-head"><span id="progTitle">Working</span><span id="progTime" class="muted"></span></div>
+        <ol id="steps" class="steps"></ol>
+      </section>
+
+      <section id="planCard" class="card hidden"></section>
+
+      <section id="brief" class="brief hidden"></section>
+    </main>
+  </div>
+
+  <!-- intake panel: voice first, typing always available -->
+  <div id="intake" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+    <div class="panel">
+      <div class="panel-head">
+        <div id="intakeTitle" class="panel-title">New brief</div>
+        <button class="icon" onclick="closeIntake()" aria-label="Close">×</button>
+      </div>
+      <div id="chat" class="chat"></div>
+      <div class="composer">
+        <button id="mic" class="mic" aria-label="Speak" title="Hold a short conversation: click, speak, click again">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg>
+        </button>
+        <input id="say" class="say" placeholder="e.g. I need a data analyst in Bangalore" autocomplete="off">
+        <button id="send" class="btn primary">Send</button>
+      </div>
+      <div class="panel-foot">
+        <label class="check"><input type="checkbox" id="speakOut" checked> Read questions aloud</label>
+        <label class="check"><input type="checkbox" id="autoApprove"> Skip plan review</label>
+        <span id="voiceNote" class="muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- evidence drawer -->
+  <aside id="drawer" class="drawer hidden" aria-label="Evidence">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerTitle" class="drawer-title"></div>
+        <div id="drawerSub" class="muted"></div>
+      </div>
+      <button class="icon" onclick="closeDrawer()" aria-label="Close">×</button>
+    </div>
+    <ul id="drawerList" class="evidence"></ul>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

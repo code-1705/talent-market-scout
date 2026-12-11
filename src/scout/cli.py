@@ -78,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
                 if node == "__interrupt__":
                     interrupted = upd[0].value
                 elif node == "tools" and upd:
-                    msgs = upd.get("messages", []) if isinstance(upd, dict) else []
+                    parts = upd if isinstance(upd, list) else [upd]  # one update per tool call
+                    msgs = [m for u in parts if isinstance(u, dict) for m in u.get("messages", [])]
                     for m in msgs:
                         print(f"  [search] {m.content}")
                 else:

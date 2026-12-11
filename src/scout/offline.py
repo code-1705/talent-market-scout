@@ -68,7 +68,9 @@ def parse_request(raw: str, prefs: dict | None = None) -> HiringRequest:
     parts = [p.strip() for p in re.split(r",| in | at ", raw, maxsplit=1) if p.strip()]
     role = parts[0] if parts else None
     location = parts[1] if len(parts) > 1 else None
-    role = re.sub(r"^(i need|need|hire|hiring|looking for)( an?| a)?\s+", "", role or "", flags=re.I).strip() or None
+    role = re.sub(r"^(i need|need|hire|hiring|looking for|we need|we are hiring)( an?| a)?\s+", "", role or "", flags=re.I).strip() or None
+    if role and role.islower():
+        role = role.title()
     sen = "unspecified"
     for k in ["intern", "junior", "senior", "lead"]:
         if role and re.search(rf"\b{k}\b", role, re.I):
