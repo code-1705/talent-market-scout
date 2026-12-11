@@ -75,7 +75,7 @@ def finalize(state: ScoutState) -> dict:
         postings_fetched=state.get("fetched_count", 0),
         postings_relevant=len(state.get("relevant_ids", [])),
         postings_analysed=len({f.posting_id for f in state.get("facts", [])}),
-        data_source="SYNTHETIC offline data (not real postings)" if settings().use_offline_jobs else "Adzuna API (live)",
+        data_source="SAMPLE data made up for testing, not real job ads" if settings().use_offline_jobs else "live job ads from Adzuna",
         llm=llm.describe(),
         errors=state.get("errors", []) + ([f"jobs API stats: {adzuna.stats}"] if adzuna.stats.get("retries") else []),
         brief_attempts=state.get("brief_attempts", 0),

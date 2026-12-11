@@ -11,8 +11,8 @@ async function boot() {
   try {
     const c = await (await fetch("/api/config")).json();
     const parts = [];
-    parts.push(c.stub_llm ? "<b>Offline mode</b>: rules instead of Claude" : `<b>Model</b>: ${esc(c.llm)}`);
-    parts.push(c.offline_jobs ? "<b>synthetic job data</b> (no Adzuna key)" : "live Adzuna data");
+    parts.push(c.stub_llm ? "<b>Demo mode</b>: no AI key set, simple rules write the text" : `Written by ${esc(c.llm)}`);
+    parts.push(c.offline_jobs ? "<b>sample job ads</b>, not real ones (no job-site key set)" : "live job ads from Adzuna");
     if (c.chaos) parts.push(`chaos ${Math.round(c.chaos * 100)}%`);
     $("mode").innerHTML = parts.join(" · ");
   } catch (e) { $("mode").textContent = "Server not reachable"; }
@@ -29,7 +29,7 @@ async function loadHistory() {
   $("history").innerHTML = h.length ? h.map((x) => `
     <li data-id="${esc(x.id)}" class="${x.id === S.runId ? "active" : ""}">
       <div class="h-role">${esc(x.role)}</div>
-      <div class="h-meta">${esc(x.location)} · ${esc(x.outlook)} · ${esc(x.postings)} postings</div>
+      <div class="h-meta">${esc(x.location)} · ${esc(x.outlook)} · ${esc(x.postings)} job ads</div>
     </li>`).join("") : `<li class="muted" style="cursor:default">No briefs yet</li>`;
   $("history").querySelectorAll("li[data-id]").forEach((li) => (li.onclick = () => openPast(li.dataset.id)));
 }
@@ -256,209 +256,292 @@ function renderPlan(p) {
   };
 }
 
-// ------------------------------------------------------------------ brief
+// ------------------------------------------------------------------ brief (board-report layout)
 const pct = (x) => `${Math.round(x * 100)}%`;
 const LEVELS = ["intern", "junior", "mid", "senior", "lead", "unspecified"];
 const MODES = ["remote", "hybrid", "onsite", "unspecified"];
-const RAMP = ["var(--b1)", "var(--b2)", "var(--b3)", "var(--b4)", "var(--b5)", "var(--b6)"];
-const DARK = new Set(["var(--b4)", "var(--b5)", "var(--b6)"]);
+const MODE_NAME = { remote: "Remote", hybrid: "Hybrid", onsite: "In the office", unspecified: "Not stated" };
+const LEVEL_NAME = { intern: "Intern", junior: "Junior", mid: "Mid-level", senior: "Senior", lead: "Lead", unspecified: "Not stated" };
+const RAMP = ["var(--d1)", "var(--d2)", "var(--d3)", "var(--d4)"];
+const SOFT = new Set(["communication", "customer service", "stakeholder management", "teamwork", "problem solving", "leadership", "time management", "attention to detail"]);
+const VERDICT = {
+  "Favourable": { line: "This role should be easy to fill.", color: "var(--good)", word: "Easy to fill" },
+  "Competitive": { line: "Hiring for this role is competitive.", color: "var(--warn)", word: "Competitive" },
+  "Hard to fill": { line: "This role will be hard to fill.", color: "var(--bad)", word: "Hard to fill" },
+};
+const CONF_HELP = { High: "High confidence: based on 30 or more job ads that agree with each other.", Medium: "Medium confidence: based on 10 or more job ads.", Low: "Low confidence: fewer than 10 job ads, or they disagree a lot. Treat as a rough guide." };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const ARROW = {
+  up: `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--bad)" stroke-width="1.5"/><path d="M10 14V6M6.5 9.5 10 6l3.5 3.5" fill="none" stroke="var(--bad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  down: `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--good)" stroke-width="1.5"/><path d="M10 6v8M6.5 10.5 10 14l3.5-3.5" fill="none" stroke="var(--good)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  flat: `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--rest)" stroke-width="1.5"/><path d="M6 10h8" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+};
 
-function card(title, sub, body, extra = "") {
-  return `<section class="card ${extra}"><div class="card-title">${esc(title)}</div>${sub ? `<div class="card-sub">${sub}</div>` : `<div class="card-sub"></div>`}${body}</section>`;
+function sec(no, name, title, body) {
+  return `<section class="sec"><div class="sec-head"><span class="sec-no">${no}</span><span class="sec-name">${esc(name)}</span><h2 class="sec-title">${esc(title)}</h2></div>${body}</section>`;
 }
-
-function hbars(rows) {
-  // rows: {name, value (0..1 of max), label, tip, stat?, ids?, cls?}
+function block(title, sub, body) {
+  return `<div class="block"><h3 class="block-title">${esc(title)}</h3><div class="block-sub">${sub || "&nbsp;"}</div>${body}</div>`;
+}
+function hbars(rows, group) {
   return `<div class="hbars">` + rows.map((r, i) => `
-    <button class="hbar" data-row="${i}" data-tip="${esc(r.tip)}">
+    <button class="hbar" data-g="${group}" data-row="${i}" data-tip="${esc(r.tip)}">
       <span class="hbar-name">${esc(r.name)}</span>
       <span class="hbar-track"><span class="hbar-fill ${r.cls || ""}" style="width:${Math.max(1, r.value * 100)}%"></span></span>
       <span class="hbar-val">${esc(r.label)}</span>
     </button>`).join("") + `</div>`;
 }
-
 function sparkline(buckets) {
   if (!buckets || buckets.length < 2) return "";
   const max = Math.max(...buckets.map((b) => b.count), 1), w = 100, h = 24, n = buckets.length;
-  const pts = buckets.map((b, i) => `${(i / (n - 1)) * w},${h - 2 - (b.count / max) * (h - 4)}`);
+  const pts = buckets.map((b, i) => `${(i / (n - 1)) * w},${h - 3 - (b.count / max) * (h - 6)}`);
   const last = pts[pts.length - 1].split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points="${pts.join(" ")}" fill="none" stroke="var(--gray-bar)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--b5)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+    <polyline points="${pts.join(" ")}" fill="none" stroke="var(--rest)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="var(--d3)" stroke="var(--paper)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
 }
-
-function segBar(name, mix, order) {
+function segBar(name, mix, order, names) {
   const total = Object.values(mix).reduce((a, b) => a + b, 0);
   if (!total) return "";
   const keys = order.filter((k) => mix[k]);
   const known = keys.filter((k) => k !== "unspecified");
-  const color = (k) => (k === "unspecified" ? "var(--soft)" : RAMP[Math.min(5, 1 + Math.round((known.indexOf(k) / Math.max(1, known.length - 1)) * 4))]);
+  const color = (k) => (k === "unspecified" ? "var(--rule-2)" : RAMP[known.length <= 1 ? 2 : Math.round((known.indexOf(k) / (known.length - 1)) * 3)]);
   const blocks = keys.map((k) => {
     const share = mix[k] / total, c = color(k);
-    const label = share >= 0.09 ? pct(share) : "";
-    return `<button style="flex:${mix[k]};background:${c}" class="${DARK.has(c) ? "on-dark" : "on-light"}" data-seg="${esc(k)}" data-tip="${esc(cap(k))}: ${mix[k]} postings (${pct(share)})">${label}</button>`;
+    return `<button style="flex:${mix[k]};background:${c}" class="${c === "var(--d3)" || c === "var(--d4)" ? "on-dark" : "on-light"}" data-tip="${esc(names[k])}: ${mix[k]} job ads (${pct(share)})">${share >= 0.09 ? pct(share) : ""}</button>`;
   }).join("");
-  const legend = keys.map((k) => `<span><i style="background:${color(k)};${k === "unspecified" ? "border:1px solid var(--line)" : ""}"></i>${esc(cap(k))}</span>`).join("");
+  const legend = keys.map((k) => `<span><i style="background:${color(k)};${k === "unspecified" ? "border:1px solid var(--rule)" : ""}"></i>${esc(names[k])}</span>`).join("");
   return `<div class="seg-row"><div class="seg-name">${esc(name)}</div><div class="seg">${blocks}</div><div class="legend">${legend}</div></div>`;
+}
+function confMeter(c) {
+  const k = { High: 3, Medium: 2, Low: 1 }[c] || 1;
+  return `<span class="conf" data-tip="${esc(CONF_HELP[c] || "")}"><span>${[1, 2, 3].map((i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</span>${esc(c)} confidence</span>`;
+}
+function topKey(mix, skip = "unspecified") {
+  const e = Object.entries(mix).filter(([k]) => k !== skip).sort((a, b) => b[1] - a[1]);
+  const total = Object.entries(mix).filter(([k]) => k !== skip).reduce((a, [, v]) => a + v, 0);
+  return e.length ? { key: e[0][0], share: e[0][1] / (total || 1) } : null;
 }
 
 function renderBrief() {
   const { brief: b, stats: st } = S.data;
   const s = st.stats;
   const role = b ? b.role : $("progTitle").textContent;
-  const handlers = []; // [selector, fn]
+  const R = {}; // row data per bar group, for click-through
   const thin = st.relevant < 30;
+  const V = VERDICT[st.outlook] || VERDICT.Competitive;
   const ORDER = ["Favourable", "Competitive", "Hard to fill"];
   const oi = ORDER.indexOf(st.outlook);
+  const has = (id) => s[id] && s[id].display;
+  const payOk = st.pay.n_disclosed >= 5 && has("pay_median");
+  const date = b ? new Date(b.generated_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
 
-  // ---------- header
-  let html = `
-    <div class="brief-head">
+  // ---------- masthead
+  let html = `<header class="masthead">
+      <div><div class="kicker">Hiring market brief${date ? ` · ${esc(date)}` : ""}</div>
+        <h1>${esc(role)}${b ? ` in ${esc(b.location)}` : ""}</h1>
+        <div class="dek">Based on ${st.relevant} matching job ads from ${has("distinct_employers") ? s.distinct_employers.display : "–"} companies${has("window_days") ? `, posted in the last ${esc(s.window_days.display)}` : ""}.</div></div>
+      ${b ? `<div class="tools">
+        <button class="btn primary" id="presentBtn"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H2zM8 11v3M5 14h6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Present</button>
+        <button class="btn" id="printBtn">Print / PDF</button>
+        <a class="btn" href="/api/runs/${S.runId}/brief.md">Download</a></div>` : ""}
+    </header>`;
+  if (thin) html += `<div class="note"><b>Limited data.</b> Only ${st.relevant} matching job ads were found${b && b.run_notes.broaden_steps.length ? `, even after widening the search ${b.run_notes.broaden_steps.length} times` : ""}. Treat the numbers as a rough guide.</div>`;
+
+  // ---------- verdict
+  const drivers = (b ? b.hiring_outlook.signals : st.outlook_signals).map((x) => `
+    <div class="driver" data-tip="${esc(x.why)}">${x.points > 0 ? ARROW.up : x.points < 0 ? ARROW.down : ARROW.flat}
+      <div><div class="driver-name">${esc(x.name)} <span class="muted" style="font-weight:400">· ${esc(x.value)}</span></div><div class="driver-why">${esc(x.why)}</div></div>
+      <div class="driver-eff">${x.points > 0 ? "Harder" : x.points < 0 ? "Easier" : "No effect"}</div></div>`).join("");
+  html += `<div class="verdict">
       <div>
-        <div class="eyebrow">Talent market brief</div>
-        <h2>${esc(role)}${b ? `, ${esc(b.location)}` : ""}</h2>
-        <div class="sub">${b ? `${esc(new Date(b.generated_at).toLocaleString())} · ${st.relevant} relevant of ${st.fetched} postings fetched · ${esc(b.run_notes.data_source)}` : "Numbers are in. Writing the brief…"}</div>
+        <div class="pill"><i style="background:${V.color}"></i>${esc(V.word)}</div>
+        <div class="verdict-line">${esc(V.line)}</div>
+        <div class="meter" style="--zone:${V.color}"><div class="meter-track">${ORDER.map((_, i) => `<span class="${i === oi ? "on" : ""}"></span>`).join("")}</div>
+          <div class="meter-labels">${ORDER.map((o, i) => `<span class="${i === oi ? "on" : ""}">${esc(VERDICT[o].word)}</span>`).join("")}</div></div>
+        <p class="summary">${b ? esc(b.summary) : "Writing the summary…"}</p>
       </div>
-      ${b ? `<div class="head-actions"><button class="btn small" id="printBtn">Print / PDF</button><a class="btn small" href="/api/runs/${S.runId}/brief.md">Markdown</a><a class="btn small" href="/api/runs/${S.runId}/brief.json">JSON</a></div>` : ""}
+      <div><div class="drivers-title">What is driving this</div>${drivers}</div>
     </div>`;
-  if (thin) html += `<div class="banner"><b>Thin evidence.</b> Only ${st.relevant} relevant postings${b && b.run_notes.broaden_steps.length ? ` after ${b.run_notes.broaden_steps.length} wider searches` : ""}. Treat every number as directional.</div>`;
 
-  // ---------- hero: outlook + KPIs
-  const kpi = (id, label, note = "", extra = "") => s[id] ? `<button class="kpi" data-stat="${esc(id)}"><span class="kpi-label">${esc(label)}</span><span class="kpi-value">${esc(s[id].display)}</span>${note ? `<span class="kpi-note">${note}</span>` : ""}${extra}</button>` : "";
-  const fresh = s.fresh_7d_share ? `${esc(s.fresh_7d_share.display)} posted in the last 7 days` : "";
-  const payNote = s.pay_p25 && st.pay.n_disclosed >= 5 ? `middle half ${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "too few postings state pay";
-  html += `<div class="grid g-hero">
-    <section class="card outlook-card">
-      <div class="card-title">Hiring outlook</div>
-      <div class="outlook-word">${esc(st.outlook)}</div>
-      <div><div class="scale">${ORDER.map((_, i) => `<div class="${i <= oi ? "on" : ""}"></div>`).join("")}</div>
-        <div class="scale-labels">${ORDER.map((o, i) => `<span class="${i === oi ? "on" : ""}">${o}</span>`).join("")}</div></div>
-      <p class="summary">${b ? esc(b.summary) : "Writing the summary…"}</p>
-    </section>
-    <div class="kpis">
-      ${kpi("relevant_postings", "Open postings", fresh, sparkline(st.weekly))}
-      ${kpi("pay_median", "Median pay / year", payNote)}
-      ${kpi("distinct_employers", "Employers hiring", s.top5_employer_share ? `top 5 hold ${esc(s.top5_employer_share.display)}` : "")}
-      ${kpi("pay_disclosed_share", "Ads that state pay", `${st.pay.n_disclosed} of ${st.relevant} postings`)}
-    </div>
+  // ---------- key figures
+  const fig = (id, label, value, note, extra = "") => `<button class="figure" ${id ? `data-stat="${esc(id)}"` : ""}><span class="fig-label">${esc(label)}</span><span class="fig-value">${esc(value)}</span><span class="fig-note">${note}</span>${extra}</button>`;
+  html += `<div class="figures">
+    ${fig("relevant_postings", "Open job ads", st.relevant, has("fresh_7d_share") ? `${esc(s.fresh_7d_share.display)} went up this week` : "", sparkline(st.weekly))}
+    ${fig(payOk ? "pay_median" : "", "Typical yearly pay", payOk ? s.pay_median.display : "Not enough data", payOk ? `Half of offers: ${esc(s.pay_p25.display)} to ${esc(s.pay_p75.display)}` : "Too few ads show a salary")}
+    ${fig("distinct_employers", "Companies hiring", has("distinct_employers") ? s.distinct_employers.display : "0", has("top5_employer_share") ? `The 5 busiest post ${esc(s.top5_employer_share.display)} of ads` : "")}
+    ${fig("pay_disclosed_share", "Ads that show salary", has("pay_disclosed_share") ? s.pay_disclosed_share.display : "–", `${st.pay.n_disclosed} of ${st.relevant} job ads`, `<div class="share-bar"><span style="width:${st.pay.share_disclosed * 100}%"></span></div>`)}
   </div>`;
 
-  // ---------- what to do
+  let no = 0;
+  const N = () => String(++no).padStart(2, "0");
+
+  // ---------- recommendations
   if (b && b.recommendations.actions && b.recommendations.actions.length) {
-    html += `<div class="grid"><section class="card"><div class="card-title">What to do</div><div class="card-sub">Generated from the numbers below. Click one to see its evidence.</div>
-      <ol class="todo">${b.recommendations.actions.map((a, i) => `<li data-action="${i}">${esc(a.text)}</li>`).join("")}</ol></section></div>`;
+    html += sec(N(), "Recommendations", "What we recommend", `<ol class="recs">${b.recommendations.actions.map((a, i) => `<li data-action="${i}" data-tip="Click to see the job ads behind this"><span>${esc(a.text)}</span></li>`).join("")}</ol>`);
   }
 
   // ---------- pay
   const hist = st.pay_histogram || [];
-  let payBody = `<div class="placeholder">Not enough postings state pay to chart it.</div>`;
-  if (hist.length >= 2 && st.pay.median != null) {
+  let histBody = `<div class="placeholder">Too few job ads show a salary to draw this.</div>`;
+  if (hist.length >= 2 && payOk) {
     const max = Math.max(...hist.map((h) => h.count), 1);
     const lo = hist[0].lo, hi = hist[hist.length - 1].hi, at = (v) => ((v - lo) / (hi - lo)) * 100;
-    const inIqr = (h) => h.hi > st.pay.p25 && h.lo < st.pay.p75;
-    payBody = `<div class="cols-wrap"><div class="cols">
-        ${hist.map((h, i) => `<button class="col ${inIqr(h) ? "hi" : ""}" data-hist="${i}" data-tip="${esc(h.label)}: ${h.count} postings"><span style="height:${(h.count / max) * 100}%"></span></button>`).join("")}
-        <div class="refline" style="left:${at(st.pay.median)}%"><b>Median ${esc(s.pay_median.display)}</b></div>
-      </div>
-      <div class="col-labels">${hist.map((h, i) => `<span>${i % Math.ceil(hist.length / 6) === 0 ? esc(h.label.split("–")[0]) : ""}</span>`).join("")}</div></div>
-      <div class="legend"><span><i style="background:var(--b5)"></i>Middle half of offers</span><span><i style="background:var(--gray-bar)"></i>Outside it</span></div>`;
+    const inMid = (h) => h.hi > st.pay.p25 && h.lo < st.pay.p75;
+    const every = Math.ceil(hist.length / 6);
+    histBody = `<div class="colchart"><div class="cols">
+        ${hist.map((h, i) => `<button class="col ${inMid(h) ? "hi" : ""}" data-hist="${i}" data-tip="${esc(h.label)} a year: ${h.count} job ads"><span style="height:${(h.count / max) * 100}%"></span></button>`).join("")}
+        <div class="refline" style="left:${at(st.pay.median)}%"><b>Typical ${esc(s.pay_median.display)}</b></div></div>
+      <div class="col-labels">${hist.map((h, i) => `<span>${i % every === 0 ? esc(h.label.split("–")[0]) : ""}</span>`).join("")}</div></div>
+      <div class="legend"><span><i style="background:var(--d3)"></i>Where half of all offers fall</span><span><i style="background:var(--rest)"></i>Lower or higher offers</span><span><i style="border-left:2px dashed var(--ink);width:0;height:11px;border-radius:0"></i>Typical offer</span></div>`;
   }
   const lv = st.pay_by_level || [];
-  let levelBody = `<div class="placeholder">Need at least 3 postings with pay at two or more levels.</div>`;
+  let lvBody = `<div class="placeholder">Not enough salaries at different experience levels.</div>`;
+  let lvTitle = "Pay by experience level";
   if (lv.length) {
     const max = Math.max(...lv.map((x) => x.median));
-    const rows = lv.map((x) => ({ name: cap(x.level), value: x.median / max, label: s[x.stat_id].display, tip: `${cap(x.level)}: median ${s[x.stat_id].display} from ${x.n} postings`, stat: x.stat_id, cls: "fill-b5" }));
-    levelBody = hbars(rows);
-    handlers.push(["#lvl .hbar", (el) => openEvidence(rows[el.dataset.row].stat)]);
+    R.lvl = lv.map((x, i) => ({ name: LEVEL_NAME[x.level] || cap(x.level), value: x.median / max, label: s[x.stat_id].display, tip: `${LEVEL_NAME[x.level]}: typical pay ${s[x.stat_id].display}, from ${x.n} job ads`, stat: x.stat_id, cls: RAMP[Math.min(3, i)].replace("var(--", "f-").replace(")", "") }));
+    lvBody = hbars(R.lvl, "lvl");
+    if (lv.length >= 2) lvTitle = `From ${s[lv[0].stat_id].display} (${LEVEL_NAME[lv[0].level].toLowerCase()}) to ${s[lv[lv.length - 1].stat_id].display} (${LEVEL_NAME[lv[lv.length - 1].level].toLowerCase()})`;
   }
-  const payNotes = `${st.pay.n_predicted_excluded} Adzuna estimates excluded · ${st.pay.hourly_converted + st.pay.monthly_converted} hourly/monthly figures annualised · ${st.pay.n_dropped_outliers} implausible dropped`;
-  html += `<div class="section-label">Pay <span>annual, ${esc(st.pay.currency)}, from ${st.pay.n_disclosed} postings that state it</span></div>
-    <div class="grid g2">${card("Pay distribution", payNotes, payBody)}<div id="lvl">${card("Median pay by seniority", "Levels with at least 3 postings that state pay", levelBody)}</div></div>`;
+  const payNotes = [st.pay.n_predicted_excluded ? `${st.pay.n_predicted_excluded} salary guesses added by the job site are not counted` : "", st.pay.hourly_converted + st.pay.monthly_converted ? `${st.pay.hourly_converted + st.pay.monthly_converted} hourly or monthly salaries converted to yearly` : ""].filter(Boolean).join(" · ");
+  html += sec(N(), "Pay", payOk ? `Half of all offers fall between ${s.pay_p25.display} and ${s.pay_p75.display} a year.` : "Too few job ads show a salary to set a pay range.",
+    `<div class="cols-wide">${block("How offers are spread", `Yearly pay in ${esc(st.pay.currency)}, from ${st.pay.n_disclosed} job ads that show a salary`, histBody)}${block(lvTitle, "Typical yearly pay, by the experience level the ad asks for", lvBody)}</div>
+     ${payNotes ? `<div class="source" style="padding-top:0;padding-bottom:16px">${esc(payNotes)}.</div>` : ""}`);
 
-  // ---------- skills + demand
-  const tiers = [["must-have", "Must-have", "in half or more of ads", "fill-b6", "var(--b6)"], ["common", "Common", "25–50% of ads", "fill-b3", "var(--b3)"], ["differentiator", "Nice to have", "under 25%", "", "var(--gray-bar)"]];
+  // ---------- skills
   const sk = st.skills.slice(0, 12);
-  let skillBody = `<div class="placeholder">No skills found in the posting text.</div>`;
-  const skillRows = [];
+  const lead = [...sk].sort((a, b2) => SOFT.has(a.skill.toLowerCase()) - SOFT.has(b2.skill.toLowerCase()) || b2.share - a.share)[0];
+  const tiers = [["must-have", "Must-have", "in half of ads or more", "f-d4", "var(--d4)"], ["common", "Often asked", "in 1 of 4 ads or more", "f-d2", "var(--d2)"], ["differentiator", "Sometimes asked", "in fewer than 1 of 4 ads", "", "var(--rest)"]];
+  R.skill = [];
+  let skillBody = `<div class="placeholder">No skills were found in the job ads.</div>`;
   if (sk.length) {
     skillBody = tiers.map(([key, name, sub, cls, col]) => {
       const rows = sk.filter((k) => (k.tier || "differentiator") === key);
       if (!rows.length) return "";
-      const start = skillRows.length;
-      rows.forEach((k) => skillRows.push({ name: k.skill, value: k.share, label: pct(k.share), tip: `${k.skill}: ${k.count} of ${st.relevant} postings`, stat: k.stat_id, cls }));
-      return `<div class="tier"><i style="background:${col}"></i>${name} <em>· ${sub}</em></div>` + hbars(skillRows.slice(start)).replace(/data-row="(\d+)"/g, (_, n) => `data-row="${start + Number(n)}"`);
+      const start = R.skill.length;
+      rows.forEach((k) => R.skill.push({ name: k.skill, value: k.share, label: pct(k.share), tip: `${k.skill}: asked for in ${k.count} of ${st.relevant} job ads`, stat: k.stat_id, cls }));
+      return `<div class="tier"><i style="background:${col}"></i>${name} <em>${sub}</em></div>` + hbars(R.skill.slice(start), "skill").replace(/data-row="(\d+)"/g, (_, n) => `data-row="${start + Number(n)}"`);
     }).join("");
-    handlers.push(["#skills .hbar", (el) => openEvidence(skillRows[el.dataset.row].stat)]);
   }
+  const tit = (st.titles || []).slice(0, 6);
+  R.tit = tit.map((t, i) => ({ name: t.title, value: t.count / (tit[0].count || 1), label: String(t.count), tip: `"${t.title}" (all levels): ${t.count} job ads`, stat: t.stat_id, cls: i === 0 ? "f-d3" : "" }));
+  html += sec(N(), "Skills", lead ? `${lead.skill} is asked for in ${pct(lead.share)} of job ads.` : "Skills asked for",
+    `<div class="cols-wide">${block("Skills companies ask for", "Share of job ads that mention each skill", skillBody)}
+      ${block(tit.length ? `"${tit[0].title}" is the job title most companies use` : "Job titles", "Number of job ads per title, all experience levels together", tit.length ? hbars(R.tit, "tit") : `<div class="placeholder">No titles</div>`)}</div>`);
+
+  // ---------- demand
   const wk = st.weekly || [];
-  let weekBody = `<div class="placeholder">No dates on postings.</div>`;
-  if (wk.length) {
-    const max = Math.max(...wk.map((w) => w.count), 1), every = wk.length > 6 ? 2 : 1;
-    weekBody = `<div class="cols-wrap" style="padding-top:4px"><div class="cols" style="height:120px">${wk.map((w, i) => `<button class="col ${i === wk.length - 1 ? "hi" : ""}" data-week="${i}" data-tip="Week from ${esc(w.label)}: ${w.count} new postings"><span style="height:${(w.count / max) * 100}%"></span></button>`).join("")}</div>
-      <div class="col-labels">${wk.map((w, i) => `<span>${(wk.length - 1 - i) % every === 0 ? esc(w.label) : ""}</span>`).join("")}</div></div>`;
+  let trend = "";
+  if (wk.length >= 3) {
+    const prev = wk.slice(0, -1).reduce((a, w) => a + w.count, 0) / (wk.length - 1), last = wk[wk.length - 1].count;
+    trend = last > prev * 1.2 ? "New job ads are rising" : last < prev * 0.8 ? "New job ads are slowing down" : "New job ads are steady";
   }
-  const mixBody = segBar("Seniority asked for", st.seniority_mix, LEVELS) + segBar("Work mode", st.work_mode_mix, MODES);
-  html += `<div class="section-label">Demand and skills <span>${st.relevant} relevant postings</span></div>
-    <div class="grid g2"><div id="skills">${card("Skills employers ask for", "Share of postings that mention each skill", skillBody)}</div>
-      <div style="display:grid;gap:16px;align-content:start">${card("New postings per week", "Latest week highlighted", weekBody)}${card("Who they want", "Share of analysed postings", mixBody || `<div class="placeholder">No data</div>`)}</div></div>`;
+  let weekBody = `<div class="placeholder">The job ads have no dates.</div>`;
+  if (wk.length) {
+    const max = Math.max(...wk.map((w) => w.count), 1);
+    weekBody = `<div class="colchart" style="padding-top:6px"><div class="cols" style="height:140px">${wk.map((w, i) => `<button class="col ${i === wk.length - 1 ? "hi" : ""}" data-week="${i}" data-tip="Week starting ${esc(w.label)}: ${w.count} new job ads"><span style="height:${(w.count / max) * 100}%"></span></button>`).join("")}</div>
+      <div class="col-labels">${wk.map((w, i) => `<span style="text-align:center">${wk.length <= 6 || (wk.length - 1 - i) % 2 === 0 ? esc(w.label) : ""}</span>`).join("")}</div></div>`;
+  }
+  const lvTop = topKey(st.seniority_mix), wmFlex = has("flexible_share") ? s.flexible_share.display : null;
+  const mix = segBar(lvTop ? `${lvTop.share >= 0.5 ? "Most" : "The biggest group of"} ads ask for ${LEVEL_NAME[lvTop.key].toLowerCase()} people` : "Experience asked for", st.seniority_mix, LEVELS, LEVEL_NAME)
+    + segBar(wmFlex ? `${wmFlex} offer remote or hybrid work` : "Where they work", st.work_mode_mix, MODES, MODE_NAME);
+  html += sec(N(), "Demand", trend ? `${trend}: ${has("fresh_7d_share") ? s.fresh_7d_share.display : ""} of ads went up in the last week.` : "How much hiring is happening",
+    `<div class="cols2">${block("New job ads per week", "The latest week is highlighted", weekBody)}${block("Who companies want", "Share of job ads", mix || `<div class="placeholder">No data</div>`)}</div>`);
 
-  // ---------- competition: employers + titles
-  const emp = st.employers.slice(0, 8), tit = (st.titles || []).slice(0, 6);
-  const empRows = emp.map((e, i) => ({ name: e.company, value: e.count / (emp[0].count || 1), label: String(e.count), tip: `${e.company}: ${e.count} postings`, stat: e.stat_id, cls: i === 0 ? "fill-b5" : "" }));
-  const titRows = tit.map((t, i) => ({ name: t.title, value: t.count / (tit[0].count || 1), label: String(t.count), tip: `"${t.title}" (any level): ${t.count} postings`, stat: t.stat_id, cls: i === 0 ? "fill-b5" : "" }));
-  handlers.push(["#emp .hbar", (el) => openEvidence(empRows[el.dataset.row].stat)]);
-  handlers.push(["#tit .hbar", (el) => openEvidence(titRows[el.dataset.row].stat)]);
-  html += `<div class="section-label">Competition <span>who else is hiring, and what they call the role</span></div>
-    <div class="grid g2"><div id="emp">${card("Top hiring employers", "Postings per employer", empRows.length ? hbars(empRows) : `<div class="placeholder">No employer names</div>`)}</div>
-      <div id="tit">${card("Job titles in use", "Seniority words removed, so all levels count together", titRows.length ? hbars(titRows) : `<div class="placeholder">No titles</div>`)}</div></div>`;
+  // ---------- competition
+  const emp = st.employers.slice(0, 8);
+  R.emp = emp.map((e, i) => ({ name: e.company, value: e.count / (emp[0].count || 1), label: String(e.count), tip: `${e.company}: ${e.count} job ads`, stat: e.stat_id, cls: i === 0 ? "f-d3" : "" }));
+  const t5 = has("top5_employer_share") ? s.top5_employer_share : null;
+  html += sec(N(), "Competition", t5 ? (t5.value < 35 ? `No single company dominates: the 5 busiest post only ${t5.display} of ads.` : `A few companies dominate: the 5 busiest post ${t5.display} of ads.`) : "Who else is hiring",
+    `<div class="cols2">${block("Companies posting the most job ads", "Candidates will compare your offer with theirs", R.emp.length ? hbars(R.emp, "emp") : `<div class="placeholder">No company names in the ads</div>`)}
+      ${block("How crowded is it?", "", `<div class="fig-value" style="font-size:48px">${has("distinct_employers") ? s.distinct_employers.display : "–"}</div><div class="fig-note" style="margin-bottom:18px">companies are hiring for this role right now</div>` +
+        (t5 ? `<div class="seg-name">The 5 busiest companies vs everyone else</div><div class="seg"><button style="flex:${t5.value};background:var(--d3)" class="on-dark" data-stat="top5_employer_share" data-tip="The 5 busiest companies: ${t5.display} of ads">${t5.display}</button><button style="flex:${100 - t5.value};background:var(--rule-2)" class="on-light" data-tip="All other companies: ${100 - Math.round(t5.value)}% of ads">${100 - Math.round(t5.value)}%</button></div><div class="legend"><span><i style="background:var(--d3)"></i>5 busiest companies</span><span><i style="background:var(--rule-2);border:1px solid var(--rule)"></i>Everyone else</span></div>` : ""))}</div>`);
 
-  // ---------- insights
+  // ---------- findings
   if (b) {
-    html += `<div class="section-label">Key insights <span>confidence is set by rules: sample size and how consistent the data is</span></div>
-      <div class="insights">${b.insights.map((i, k) => `<section class="card insight">
+    html += sec(N(), "Key findings", "What the numbers say", `<div class="findings">${b.insights.map((i, k) => {
+      const big = (s[i.stat_ids[0]] || {}).display || "";
+      return `<article class="finding"><div class="big">${esc(big)}</div>
         <h4>${esc(i.headline || "")}</h4>
         <p class="claim">${esc(i.claim)}</p>
-        ${i.so_what ? `<p class="sowhat">${esc(i.so_what)}</p>` : ""}
-        <div class="foot"><span class="tag ${esc(i.confidence)}">${esc(i.confidence)}</span><span>${i.n} postings</span><button data-ins="${k}">See postings →</button></div>
-      </section>`).join("")}</div>`;
+        ${i.so_what ? `<p class="means"><b>What it means:</b> ${esc(i.so_what)}</p>` : ""}
+        <div class="foot">${confMeter(i.confidence)}<span>${i.n} job ads</span><button data-ins="${k}">See the job ads →</button></div></article>`;
+    }).join("")}</div>`);
 
+    // ---------- job ad
     const r = b.recommendations;
-    const sig = b.hiring_outlook.signals;
-    html += `<div class="section-label">Hand-off <span>for the job ad, and why the outlook reads as it does</span></div>
-      <div class="grid g2">
-        ${card("For the job ad", "", `<dl class="jd-meta"><dt>Title</dt><dd>${esc(r.job_title)}</dd><dt>Salary band</dt><dd>${esc(r.salary_band || "Not enough data")}<div class="muted" style="font-weight:400;font-size:12px">${esc(r.salary_band_note)}</div></dd><dt>Lead with</dt><dd><div class="chipset">${r.top_skills.map((x) => `<span>${esc(x)}</span>`).join("")}</div></dd></dl>
-          <div class="jd" id="jd">${esc(r.jd_opener)}</div><div class="actions-row"><button class="btn small" id="copyJd">Copy opener</button></div>`)}
-        ${card(`Why "${b.hiring_outlook.rating}"`, `Score ${st.outlook_score >= 0 ? "+" : ""}${st.outlook_score}: 2 or more is hard to fill, 0 to 1 competitive, below 0 favourable`, `<table class="signals"><tr><th>Signal</th><th>Value</th><th>Pts</th></tr>` +
-          sig.map((x) => `<tr data-tip="${esc(x.why)}"><td>${esc(x.name)}<div class="muted" style="font-size:12px">${esc(x.why)}</div></td><td>${esc(x.value)}</td><td><span class="pts ${x.points > 0 ? "p" : x.points < 0 ? "n" : "z"}">${x.points > 0 ? "+" : ""}${x.points}</span></td></tr>`).join("") + `</table>`)}
-      </div>`;
+    html += sec(N(), "For the job ad", "A ready-to-use start for the job ad", `<div class="cols2">
+      <div class="block"><div class="ad"><p id="jd">${esc(r.jd_opener)}</p></div><div class="actions-row"><button class="btn small" id="copyJd">Copy text</button></div></div>
+      <div class="block"><dl class="facts"><dt>Job title</dt><dd>${esc(r.job_title)}</dd>
+        <dt>Salary range</dt><dd>${esc(r.salary_band || "Not enough data")}<small>${esc(r.salary_band_note)}</small></dd>
+        <dt>Lead with</dt><dd><div class="chipset">${r.top_skills.map((x) => `<span>${esc(x)}</span>`).join("")}</div></dd></dl></div></div>`);
 
+    // ---------- method
     const n = b.run_notes;
-    html += `<div class="grid"><section class="card"><details class="notes"><summary>How this brief was made</summary>
-      <p><b>Questions asked</b></p>${n.questions_asked.length ? `<ul>${n.questions_asked.map((q) => `<li>${esc(q.question)} <span class="muted">→</span> ${esc(q.answer)}</li>`).join("")}</ul>` : `<p class="muted">None: the request was clear.</p>`}
+    html += `<details class="notes"><summary>How this brief was made</summary>
+      <p><b>Questions the assistant asked</b></p>${n.questions_asked.length ? `<ul>${n.questions_asked.map((q) => `<li>${esc(q.question)} <span class="muted">→</span> ${esc(q.answer)}</li>`).join("")}</ul>` : `<p class="muted">None: the request was clear.</p>`}
       ${n.assumptions.length ? `<p><b>Assumptions</b></p><ul>${n.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
-      <p><b>Searches</b></p><ul>${n.searches.map((x) => `<li>${esc(x.query)} · ${esc(x.where || "whole country")}: ${x.new} new${x.total_available != null ? ` of ${x.total_available}` : ""}${x.error ? ` <span class="muted">(${esc(x.error)})</span>` : ""}</li>`).join("")}</ul>
-      ${n.broaden_steps.length ? `<p><b>Search widened</b></p><ul>${n.broaden_steps.map((x) => `<li>Step ${x.rung}: ${esc(x.action)} (had ${x.relevant_before})</li>`).join("")}</ul>` : ""}
-      <p>Fetched ${n.postings_fetched} · relevant ${n.postings_relevant} · analysed ${n.postings_analysed}<br>Verifier: ${esc(n.verifier)}<br>LLM: ${esc(n.llm)}</p>
-      ${n.errors.length ? `<p><b>Handled errors</b></p><ul>${n.errors.slice(0, 10).map((e) => `<li class="muted">${esc(e)}</li>`).join("")}</ul>` : ""}
-    </details></section></div>`;
+      <p><b>Searches</b></p><ul>${n.searches.map((x) => `<li>"${esc(x.query)}" in ${esc(x.where || "the whole country")}: ${x.new} new job ads${x.error ? ` <span class="muted">(${esc(x.error)})</span>` : ""}</li>`).join("")}</ul>
+      ${n.broaden_steps.length ? `<p><b>Search widened</b></p><ul>${n.broaden_steps.map((x) => `<li>${esc(x.action)}</li>`).join("")}</ul>` : ""}
+      <p>${n.postings_fetched} job ads found · ${n.postings_relevant} matched the role · ${n.postings_analysed} read in detail.<br>Every number was checked against the job ads before this brief was shown (${esc(n.verifier)}).<br>Writing: ${esc(n.llm)}</p>
+      ${n.errors.length ? `<p><b>Problems handled along the way</b></p><ul>${n.errors.slice(0, 10).map((e) => `<li class="muted">${esc(e)}</li>`).join("")}</ul>` : ""}
+    </details>
+    <div class="source">Source: ${esc(n.data_source)}. Click any number or chart to see the job ads behind it.</div>`;
   }
 
-  $("brief").innerHTML = html;
+  html += `<div class="present-bar"><span id="slideNo"></span><button id="prevSlide">← Back</button><button id="nextSlide">Next →</button><button id="exitPresent">Exit (Esc)</button></div>`;
   const root = $("brief");
+  root.innerHTML = html;
   root.querySelectorAll("[data-stat]").forEach((el) => (el.onclick = () => openEvidence(el.dataset.stat)));
-  handlers.forEach(([sel, fn]) => root.querySelectorAll(sel).forEach((el) => (el.onclick = () => fn(el))));
-  root.querySelectorAll("[data-hist]").forEach((el) => (el.onclick = () => { const h = hist[el.dataset.hist]; openIds(`Pay ${h.label}`, `${h.count} postings in this pay range`, h.posting_ids); }));
-  root.querySelectorAll("[data-week]").forEach((el) => (el.onclick = () => { const w = wk[el.dataset.week]; openIds(`Posted in the week from ${w.label}`, `${w.count} postings`, w.posting_ids); }));
+  root.querySelectorAll(".hbar[data-g]").forEach((el) => (el.onclick = () => openEvidence(R[el.dataset.g][el.dataset.row].stat)));
+  root.querySelectorAll("[data-hist]").forEach((el) => (el.onclick = () => { const h = hist[el.dataset.hist]; openIds(`Salary ${h.label} a year`, `${h.count} job ads in this range`, h.posting_ids); }));
+  root.querySelectorAll("[data-week]").forEach((el) => (el.onclick = () => { const w = wk[el.dataset.week]; openIds(`New in the week starting ${w.label}`, `${w.count} job ads`, w.posting_ids); }));
   if (b) {
     root.querySelectorAll("[data-action]").forEach((el) => (el.onclick = () => openEvidence(b.recommendations.actions[el.dataset.action].stat_ids[0])));
     root.querySelectorAll("[data-ins]").forEach((el) => (el.onclick = () => openEvidence(b.insights[el.dataset.ins].stat_ids[0])));
     $("printBtn").onclick = () => window.print();
+    $("presentBtn").onclick = startPresent;
+    $("prevSlide").onclick = () => slide(-1);
+    $("nextSlide").onclick = () => slide(1);
+    $("exitPresent").onclick = stopPresent;
     const cj = $("copyJd");
     cj.onclick = () => { navigator.clipboard.writeText($("jd").textContent); cj.textContent = "Copied"; };
   }
   bindTips(root);
 }
+
+// ------------------------------------------------------------------ presentation mode (one section per screen)
+let slideIdx = 0;
+function slides() {
+  // Slide 1 is the title and the verdict together; every other part of the report is one slide.
+  const els = [...$("brief").querySelectorAll(":scope > .masthead, :scope > .verdict, :scope > .figures, :scope > .sec")];
+  const v = els.findIndex((e) => e.classList.contains("verdict"));
+  return v > 0 ? [[els[0], els[v]], ...els.filter((_, i) => i !== 0 && i !== v).map((e) => [e])] : els.map((e) => [e]);
+}
+function showSlide() {
+  const all = slides();
+  slideIdx = Math.max(0, Math.min(all.length - 1, slideIdx));
+  all.forEach((grp, i) => grp.forEach((el) => el.classList.toggle("slide-on", i === slideIdx)));
+  $("slideNo").textContent = `${slideIdx + 1} / ${all.length}`;
+  window.scrollTo(0, 0);
+}
+function slide(d) { slideIdx += d; showSlide(); }
+function startPresent() {
+  document.body.classList.add("present"); slideIdx = 0; showSlide();
+  document.documentElement.requestFullscreen?.().catch(() => {});
+}
+function stopPresent() {
+  document.body.classList.remove("present");
+  slides().flat().forEach((el) => el.classList.remove("slide-on"));
+  if (document.fullscreenElement) document.exitFullscreen?.();
+}
+document.addEventListener("keydown", (e) => {
+  if (!document.body.classList.contains("present")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); slide(1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); slide(-1); }
+  if (e.key === "Escape") stopPresent();
+});
 
 // ------------------------------------------------------------------ tooltip
 function bindTips(root) {
@@ -475,14 +558,14 @@ function openEvidence(statId) {
   const st = S.data.stats.stats[statId];
   if (!st) return;
   const ids = st.posting_ids || [];
-  openIds(`${st.label}: ${st.display}`, ids.length ? `${ids.length} postings behind this number (sample: ${st.n})` : `Computed over ${st.n} postings`, ids);
+  openIds(`${st.label}: ${st.display}`, ids.length ? `${ids.length} job ads behind this number` : `Worked out from ${st.n} job ads`, ids);
 }
 function openIds(title, sub, ids) {
   $("drawerTitle").textContent = title;
   $("drawerSub").textContent = sub;
   const P = S.data.postings || {};
   if (!Object.keys(P).length) {
-    $("drawerList").innerHTML = `<li class="muted">Postings will be listed when the brief is finished.</li>`;
+    $("drawerList").innerHTML = `<li class="muted">The job ads will be listed when the brief is finished.</li>`;
   } else {
     $("drawerList").innerHTML = (ids || []).slice(0, 200).map((id) => {
       const p = P[id]; if (!p) return "";

@@ -1,72 +1,72 @@
 # Talent market brief: Software Engineer, Austin
 
-_Generated 2026-12-11T21:48:41+00:00 · 132 postings analysed · data: SYNTHETIC offline data (not real postings)_
+_Generated 2026-12-11T21:57:46+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 
 | | |
 |---|---|
-| **Hiring outlook** | **Competitive** — Many new ads: employers are hiring now. |
+| **How hard to hire** | **Competitive** — Lots of new ads, so companies are hiring right now. |
 | **Suggested title** | Software Engineer |
-| **Salary band** | $98k – $150k per year |
+| **Salary range** | $98k – $150k per year |
 | **Lead skills** | Kubernetes, AWS, TypeScript |
 
 ## Summary
 
-There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive, driven by posting freshness.
+There are 132 job ads for Software Engineer in Austin, from 53 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.
 
 ## What to do
 
-1. Offer at least $130k a year to match the market median; $150k puts the offer in the top quarter.
-2. Lead the ad with Kubernetes (42%), AWS (32%) and TypeScript (30%).
-3. Advertise as "Software Engineer", the most used title (83 postings).
-4. Offer hybrid or remote work if the client can: 41% of competing ads already do.
-5. Move fast on good candidates: 53 employers are hiring for this role.
+1. Offer at least $130k a year. That is the typical offer here; $150k would beat 3 out of 4 competing ads.
+2. Open the job ad with the skills companies ask for most: Kubernetes (42% of ads), AWS (32% of ads) and TypeScript (30% of ads).
+3. Use the job title "Software Engineer". It is the one candidates search for: 83 competing ads use it.
+4. Offer hybrid or remote work if possible: 41% of competing ads already do.
+5. Move fast on good candidates: 53 companies are hiring for this role.
 
 ## Key insights
 
-**Active, broad demand** · _High confidence, 132 postings_  
-132 relevant postings from 53 employers in the last 30 days; 57% went up in the last 7 days.  
-→ Candidates have options, so the ad must stand out on pay and clarity.
+**Strong, active demand** · _High confidence, based on 132 job ads_  
+132 job ads from 53 companies in the last 30 days; 57% went up in the last week.  
+→ Candidates have choices, so the job ad must stand out on pay and clarity.
 
-**Pay centres on $130k** · _High confidence, 68 postings_  
-Median stated pay is $130k a year; the middle half of offers sits between $98k and $150k.  
-→ An offer below the median will look weak next to competing ads.
+**Typical pay is $130k a year** · _High confidence, based on 68 job ads_  
+Half of all offers fall between $98k and $150k a year.  
+→ An offer below $130k will look weak next to other ads.
 
-**Pay is usually shown** · _High confidence, 132 postings_  
-52% of postings state pay (Adzuna's own estimates are not counted).  
-→ Leaving pay out of the ad would look unusual here.
+**Most ads show the salary** · _High confidence, based on 132 job ads_  
+52% of job ads show a salary.  
+→ Leaving the salary out would look unusual here.
 
-**Kubernetes leads the skills list** · _High confidence, 132 postings_  
-Most requested skills: Kubernetes (42%), AWS (32%) and TypeScript (30%).  
-→ Put these in the first lines of the ad; candidates scan for them.
+**Kubernetes is the most wanted skill** · _High confidence, based on 132 job ads_  
+Kubernetes appears in 42% of ads, AWS in 32% and TypeScript in 30%.  
+→ Put these skills in the first lines of the job ad; candidates look for them first.
 
-**Seniority drives pay** · _Medium confidence, 38 postings_  
-Median pay rises from $109k at mid level to $162k at lead level.  
-→ Fix the level with the client first; it moves the budget more than anything else.
+**More experience, much higher pay** · _Medium confidence, based on 38 job ads_  
+Typical pay goes from $109k for mid roles to $162k for lead roles.  
+→ Agree the experience level with the client first: it changes the budget more than anything else.
 
-**Hybrid is common** · _High confidence, 132 postings_  
-41% of postings offer remote or hybrid work.  
-→ An on-site-only role will need a stronger pay or brand pitch.
+**Hybrid work is common** · _High confidence, based on 132 job ads_  
+41% of job ads offer remote or hybrid work.  
+→ An office-only job will need better pay or a stronger pitch.
 
-**Competition is spread out** · _High confidence, 132 postings_  
-Top hiring employer is Coho Vineyard (synthetic) with 5 postings; the top 5 employers hold 18% of postings.  
-→ Expect candidates to be talking to several employers at once.
+**Many companies are competing** · _High confidence, based on 132 job ads_  
+Coho Vineyard (synthetic) posts the most ads (5); the 5 busiest companies post 18% of all ads.  
+→ Good candidates are likely talking to several companies at once.
 
 ## Job ad opener
 
 > Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS and TypeScript.
 
-_Salary band: Middle 50% of 68 postings that state pay; Adzuna estimates excluded._
+_Salary band: Half of the 68 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted._
 
 ## Why this outlook
 
 | Signal | Value | Points | Why |
 |---|---|---|---|
-| Posting freshness | 57% posted in the last 7 days | +1 | Many new ads: employers are hiring now |
-| Employer competition | 53 employers, top 5 hold 18% | +0 | Mixed employer base |
-| Seniority asked | Mostly mid-level or mixed | +0 | Neutral |
-| Demand volume | 132 relevant postings | +0 | Moderate volume |
+| New job ads | 57% went up this week | +1 | Lots of new ads, so companies are hiring right now |
+| Companies competing | 53 hiring | +0 | A normal mix of companies |
+| Experience asked for | Mostly mid-level | +0 | No strong effect either way |
+| Number of open jobs | 132 job ads | +0 | A normal number of open jobs |
 
 ## Run notes
 
@@ -84,58 +84,58 @@ _Salary band: Middle 50% of 68 postings that state pay; Adzuna estimates exclude
 
 **Search plan:** titles Software Engineer, Software Developer, Backend Engineer · where 'Austin' (us) · 25 km · last 30 days
 
-- Postings fetched: 193 · relevant: 132 · analysed: 132
+- Job ads found: 193 · matching the role: 132 · read in detail: 132
 - Brief attempts: 1 · verifier: passed (offline template brief)
 - LLM: stub (offline heuristics, no LLM was called)
 
 ## Evidence
 
-| Stat | Value | Sample | Postings behind it |
+| Number | Value | Based on (job ads) | Job ads behind it |
 |---|---|---|---|
-| Relevant postings analysed | 132 | 132 | 132 |
-| Postings fetched (after de-duplication) | 193 | 193 | 0 |
-| Search window (days) | 30 days | 132 | 0 |
-| Share posted in the last 7 days | 57% | 132 | 75 |
-| Share posted in the last 30 days | 100% | 132 | 132 |
-| Distinct hiring employers | 53 | 132 | 132 |
-| Share of postings from the top 5 employers | 18% | 132 | 24 |
-| Postings from Coho Vineyard (synthetic) | 5 | 132 | 5 |
-| Postings from Contoso (synthetic) | 5 | 132 | 5 |
-| Postings from Fabrikam (synthetic) | 5 | 132 | 5 |
-| Postings from Northwind (synthetic) | 5 | 132 | 5 |
-| Postings from Adatum (synthetic) | 4 | 132 | 4 |
-| Postings from Blue Yonder Retail (synthetic) | 4 | 132 | 4 |
-| Postings from Contoso Systems (synthetic) | 4 | 132 | 4 |
-| Postings from Fourth Coffee (synthetic) | 4 | 132 | 4 |
-| Share of postings that state pay (Adzuna estimates excluded) | 52% | 132 | 68 |
-| Median annual pay (USD) | $130k | 68 | 68 |
-| 25th percentile annual pay (USD) | $98k | 68 | 68 |
-| 75th percentile annual pay (USD) | $150k | 68 | 68 |
-| Postings asking for Kubernetes | 42% | 132 | 55 |
-| Postings asking for AWS | 32% | 132 | 42 |
-| Postings asking for TypeScript | 30% | 132 | 39 |
-| Postings asking for JavaScript | 29% | 132 | 38 |
-| Postings asking for Microservices | 28% | 132 | 37 |
-| Postings asking for CI/CD | 27% | 132 | 35 |
-| Postings asking for Git | 27% | 132 | 35 |
-| Postings asking for REST APIs | 27% | 132 | 35 |
-| Postings asking for React | 26% | 132 | 34 |
-| Postings asking for Docker | 25% | 132 | 33 |
-| Postings asking for Java | 25% | 132 | 33 |
-| Postings asking for Node.js | 25% | 132 | 33 |
-| Postings asking for Python | 25% | 132 | 33 |
-| Postings asking for SQL | 21% | 132 | 28 |
-| Share at mid level | 57% | 132 | 75 |
-| Share at senior level | 22% | 132 | 29 |
-| Share at lead level | 21% | 132 | 28 |
-| Share onsite | 26% | 132 | 34 |
-| Share hybrid | 23% | 132 | 31 |
-| Share unspecified | 33% | 132 | 44 |
-| Share remote | 17% | 132 | 23 |
-| Median annual pay at mid level (USD) | $109k | 38 | 38 |
-| Median annual pay at senior level (USD) | $161k | 14 | 14 |
-| Median annual pay at lead level (USD) | $162k | 16 | 16 |
-| Postings titled 'Software Engineer' (any level) | 83 | 132 | 83 |
-| Postings titled 'Backend Engineer' (any level) | 27 | 132 | 27 |
-| Postings titled 'Software Developer' (any level) | 22 | 132 | 22 |
-| Share offering remote or hybrid work | 41% | 132 | 54 |
+| Matching job ads | 132 | 132 | 132 |
+| Job ads found before filtering | 193 | 193 | 0 |
+| Time period searched | 30 days | 132 | 0 |
+| Job ads posted in the last 7 days | 57% | 132 | 75 |
+| Job ads posted in the last 30 days | 100% | 132 | 132 |
+| Companies hiring | 53 | 132 | 132 |
+| Share of ads from the 5 busiest companies | 18% | 132 | 24 |
+| Job ads from Coho Vineyard (synthetic) | 5 | 132 | 5 |
+| Job ads from Contoso (synthetic) | 5 | 132 | 5 |
+| Job ads from Fabrikam (synthetic) | 5 | 132 | 5 |
+| Job ads from Northwind (synthetic) | 5 | 132 | 5 |
+| Job ads from Adatum (synthetic) | 4 | 132 | 4 |
+| Job ads from Blue Yonder Retail (synthetic) | 4 | 132 | 4 |
+| Job ads from Contoso Systems (synthetic) | 4 | 132 | 4 |
+| Job ads from Fourth Coffee (synthetic) | 4 | 132 | 4 |
+| Job ads that show a salary | 52% | 132 | 68 |
+| Typical yearly pay (middle value) (USD) | $130k | 68 | 68 |
+| Lower end of the usual pay range (USD) | $98k | 68 | 68 |
+| Upper end of the usual pay range (USD) | $150k | 68 | 68 |
+| Job ads asking for Kubernetes | 42% | 132 | 55 |
+| Job ads asking for AWS | 32% | 132 | 42 |
+| Job ads asking for TypeScript | 30% | 132 | 39 |
+| Job ads asking for JavaScript | 29% | 132 | 38 |
+| Job ads asking for Microservices | 28% | 132 | 37 |
+| Job ads asking for CI/CD | 27% | 132 | 35 |
+| Job ads asking for Git | 27% | 132 | 35 |
+| Job ads asking for REST APIs | 27% | 132 | 35 |
+| Job ads asking for React | 26% | 132 | 34 |
+| Job ads asking for Docker | 25% | 132 | 33 |
+| Job ads asking for Java | 25% | 132 | 33 |
+| Job ads asking for Node.js | 25% | 132 | 33 |
+| Job ads asking for Python | 25% | 132 | 33 |
+| Job ads asking for SQL | 21% | 132 | 28 |
+| Job ads at mid level | 57% | 132 | 75 |
+| Job ads at senior level | 22% | 132 | 29 |
+| Job ads at lead level | 21% | 132 | 28 |
+| Job ads that are onsite | 26% | 132 | 34 |
+| Job ads that are hybrid | 23% | 132 | 31 |
+| Job ads that are unspecified | 33% | 132 | 44 |
+| Job ads that are remote | 17% | 132 | 23 |
+| Typical yearly pay at mid level (USD) | $109k | 38 | 38 |
+| Typical yearly pay at senior level (USD) | $161k | 14 | 14 |
+| Typical yearly pay at lead level (USD) | $162k | 16 | 16 |
+| Job ads titled 'Software Engineer' (any level) | 83 | 132 | 83 |
+| Job ads titled 'Backend Engineer' (any level) | 27 | 132 | 27 |
+| Job ads titled 'Software Developer' (any level) | 22 | 132 | 22 |
+| Job ads offering remote or hybrid work | 41% | 132 | 54 |

@@ -53,27 +53,27 @@ def compute_stats(
         st[stat.id] = stat
 
     # ---- demand & volume
-    add(Stat(id="relevant_postings", label="Relevant postings analysed", value=n, display=str(n), n=n, posting_ids=ids))
-    add(Stat(id="fetched_postings", label="Postings fetched (after de-duplication)", value=fetched, display=str(fetched), n=fetched))
-    add(Stat(id="window_days", label="Search window (days)", value=window_days, display=f"{window_days} days", n=n))
+    add(Stat(id="relevant_postings", label="Matching job ads", value=n, display=str(n), n=n, posting_ids=ids))
+    add(Stat(id="fetched_postings", label="Job ads found before filtering", value=fetched, display=str(fetched), n=fetched))
+    add(Stat(id="window_days", label="Time period searched", value=window_days, display=f"{window_days} days", n=n))
 
     rec = demand.recency(relevant, today)
     dated = n - len(rec["unknown"])
     fresh7 = len(rec["7d"]) / dated if dated else 0.0
     fresh30 = (len(rec["7d"]) + len(rec["30d"])) / dated if dated else 0.0
-    add(Stat(id="fresh_7d_share", label="Share posted in the last 7 days", value=_pct(fresh7), display=f"{fresh7:.0%}", n=dated, posting_ids=rec["7d"], alt_values=[len(rec["7d"])]))
-    add(Stat(id="fresh_30d_share", label="Share posted in the last 30 days", value=_pct(fresh30), display=f"{fresh30:.0%}", n=dated, posting_ids=rec["7d"] + rec["30d"], alt_values=[len(rec["7d"]) + len(rec["30d"])]))
+    add(Stat(id="fresh_7d_share", label="Job ads posted in the last 7 days", value=_pct(fresh7), display=f"{fresh7:.0%}", n=dated, posting_ids=rec["7d"], alt_values=[len(rec["7d"])]))
+    add(Stat(id="fresh_30d_share", label="Job ads posted in the last 30 days", value=_pct(fresh30), display=f"{fresh30:.0%}", n=dated, posting_ids=rec["7d"] + rec["30d"], alt_values=[len(rec["7d"]) + len(rec["30d"])]))
 
     emp = demand.employers(relevant)
     ranked = sorted(emp.items(), key=lambda kv: (-len(kv[1]), kv[0]))
     top5_ids = [pid for _, pids in ranked[:5] for pid in pids]
     top5_share = len(top5_ids) / n if n else 0.0
-    add(Stat(id="distinct_employers", label="Distinct hiring employers", value=len(emp), display=str(len(emp)), n=n, posting_ids=ids))
-    add(Stat(id="top5_employer_share", label="Share of postings from the top 5 employers", value=_pct(top5_share), display=f"{top5_share:.0%}", n=n, posting_ids=top5_ids, alt_values=[len(top5_ids)]))
+    add(Stat(id="distinct_employers", label="Companies hiring", value=len(emp), display=str(len(emp)), n=n, posting_ids=ids))
+    add(Stat(id="top5_employer_share", label="Share of ads from the 5 busiest companies", value=_pct(top5_share), display=f"{top5_share:.0%}", n=n, posting_ids=top5_ids, alt_values=[len(top5_ids)]))
     employer_counts = []
     for name, pids in ranked[:8]:
         sid = f"employer:{slug(name)}"
-        add(Stat(id=sid, label=f"Postings from {name}", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n) if n else 0]))
+        add(Stat(id=sid, label=f"Job ads from {name}", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n) if n else 0]))
         employer_counts.append(EmployerCount(company=name, count=len(pids), stat_id=sid))
 
     # ---- compensation
@@ -83,11 +83,11 @@ def compute_stats(
     pay_ids = [p.posting_id for p in pay_res.points]
     spread = ((pay.p75 - pay.p25) / pay.median) if pay.median else None
     consistent_pay = spread is not None and spread <= 0.5
-    add(Stat(id="pay_disclosed_share", label="Share of postings that state pay (Adzuna estimates excluded)", value=_pct(pay.share_disclosed), display=f"{pay.share_disclosed:.0%}", n=n, posting_ids=pay_ids, alt_values=[pay.n_disclosed]))
+    add(Stat(id="pay_disclosed_share", label="Job ads that show a salary", value=_pct(pay.share_disclosed), display=f"{pay.share_disclosed:.0%}", n=n, posting_ids=pay_ids, alt_values=[pay.n_disclosed]))
     for key, val, label in [
-        ("pay_median", pay.median, "Median annual pay"),
-        ("pay_p25", pay.p25, "25th percentile annual pay"),
-        ("pay_p75", pay.p75, "75th percentile annual pay"),
+        ("pay_median", pay.median, "Typical yearly pay (middle value)"),
+        ("pay_p25", pay.p25, "Lower end of the usual pay range"),
+        ("pay_p75", pay.p75, "Upper end of the usual pay range"),
     ]:
         add(Stat(id=key, label=f"{label} ({currency})", value=round(val) if val is not None else None, display=countries.format_money(val, country), n=pay.n_disclosed, posting_ids=pay_ids, consistent=consistent_pay))
 
@@ -99,8 +99,9 @@ def compute_stats(
     for name, pids in sorted(counted.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:15]:
         share = len(pids) / analysed if analysed else 0
         sid = f"skill:{slug(name)}"
-        add(Stat(id=sid, label=f"Postings asking for {name}", value=_pct(share), display=f"{share:.0%}", n=analysed, posting_ids=sorted(pids), alt_values=[len(pids)], consistent=share >= 0.25))
-        tier = "must-have" if share >= 0.5 else ("common" if share >= 0.25 else "differentiator")
+        add(Stat(id=sid, label=f"Job ads asking for {name}", value=_pct(share), display=f"{share:.0%}", n=analysed, posting_ids=sorted(pids), alt_values=[len(pids)], consistent=share >= 0.25))
+        r = round(share * 100)  # tier by the rounded % people see, so "25%" never lands in "under 25%"
+        tier = "must-have" if r >= 50 else ("common" if r >= 25 else "differentiator")
         skill_counts.append(SkillCount(skill=name, count=len(pids), share=share, stat_id=sid, tier=tier))
 
     # ---- seniority & work mode
@@ -108,10 +109,10 @@ def compute_stats(
     mode = Counter(f.work_mode for f in fact_by_id.values())
     for level, cnt in sen.items():
         pids = [pid for pid, f in fact_by_id.items() if f.seniority == level]
-        add(Stat(id=f"seniority:{level}", label=f"Share at {level} level", value=_pct(cnt / analysed), display=f"{cnt / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[cnt]))
+        add(Stat(id=f"seniority:{level}", label=f"Job ads at {level} level", value=_pct(cnt / analysed), display=f"{cnt / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[cnt]))
     for m, cnt in mode.items():
         pids = [pid for pid, f in fact_by_id.items() if f.work_mode == m]
-        add(Stat(id=f"work_mode:{m}", label=f"Share {m}", value=_pct(cnt / analysed), display=f"{cnt / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[cnt]))
+        add(Stat(id=f"work_mode:{m}", label=f"Job ads that are {m}", value=_pct(cnt / analysed), display=f"{cnt / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[cnt]))
 
     # ---- pay distribution (histogram) and pay by seniority
     hist: list[Bucket] = []
@@ -134,7 +135,7 @@ def compute_stats(
         if len(pts) >= 3:
             med = statistics.median(p.annual for p in pts)
             sid = f"pay_median:{level}"
-            add(Stat(id=sid, label=f"Median annual pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=[p.posting_id for p in pts], consistent=len(pts) >= 10))
+            add(Stat(id=sid, label=f"Typical yearly pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=[p.posting_id for p in pts], consistent=len(pts) >= 10))
             by_level.append(LevelPay(level=level, median=med, n=len(pts), stat_id=sid))
 
     # ---- postings per week (newest week last)
@@ -161,12 +162,12 @@ def compute_stats(
     for key, pids in sorted(title_ids.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]:
         t = shown[key].most_common(1)[0][0]
         sid = f"title:{slug(t)}"
-        add(Stat(id=sid, label=f"Postings titled '{t}' (any level)", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
+        add(Stat(id=sid, label=f"Job ads titled '{t}' (any level)", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
         titles.append(TitleCount(title=t, count=len(pids), stat_id=sid))
 
     flex = [pid for pid, f in fact_by_id.items() if f.work_mode in ("remote", "hybrid")]
     if analysed:
-        add(Stat(id="flexible_share", label="Share offering remote or hybrid work", value=_pct(len(flex) / analysed), display=f"{len(flex) / analysed:.0%}", n=analysed, posting_ids=flex, alt_values=[len(flex)]))
+        add(Stat(id="flexible_share", label="Job ads offering remote or hybrid work", value=_pct(len(flex) / analysed), display=f"{len(flex) / analysed:.0%}", n=analysed, posting_ids=flex, alt_values=[len(flex)]))
 
     known = sum(v for k, v in sen.items() if k != "unspecified")
     senior_share = sum(sen[k] for k in SENIOR) / known if known else 0.0

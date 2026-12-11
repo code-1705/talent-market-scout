@@ -23,36 +23,36 @@ def score(
     s: list[OutlookSignal] = []
 
     if fresh_7d_share >= 0.40:
-        s.append(OutlookSignal(name="Posting freshness", value=f"{fresh_7d_share:.0%} posted in the last 7 days", points=1, why="Many new ads: employers are hiring now"))
+        s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=1, why="Lots of new ads, so companies are hiring right now"))
     elif fresh_7d_share <= 0.15:
-        s.append(OutlookSignal(name="Posting freshness", value=f"{fresh_7d_share:.0%} posted in the last 7 days", points=-1, why="Few new ads: hiring pace is slow"))
+        s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=-1, why="Few new ads, so hiring has slowed down"))
     else:
-        s.append(OutlookSignal(name="Posting freshness", value=f"{fresh_7d_share:.0%} posted in the last 7 days", points=0, why="Normal hiring pace"))
+        s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=0, why="Normal number of new ads"))
 
     breadth = distinct_employers / relevant if relevant else 0
     if relevant >= 10 and breadth >= 0.6 and top5_share < 0.35:
-        s.append(OutlookSignal(name="Employer competition", value=f"{distinct_employers} employers, top 5 hold {top5_share:.0%}", points=1, why="Many different employers chase the same profile"))
+        s.append(OutlookSignal(name="Companies competing", value=f"{distinct_employers} hiring", points=1, why="Many different companies want the same people"))
     elif top5_share >= 0.6:
-        s.append(OutlookSignal(name="Employer competition", value=f"{distinct_employers} employers, top 5 hold {top5_share:.0%}", points=-1, why="Demand is concentrated in a few employers"))
+        s.append(OutlookSignal(name="Companies competing", value=f"{distinct_employers} hiring", points=-1, why="A few companies post most of the ads"))
     else:
-        s.append(OutlookSignal(name="Employer competition", value=f"{distinct_employers} employers, top 5 hold {top5_share:.0%}", points=0, why="Mixed employer base"))
+        s.append(OutlookSignal(name="Companies competing", value=f"{distinct_employers} hiring", points=0, why="A normal mix of companies"))
 
     if senior_share >= 0.5:
-        s.append(OutlookSignal(name="Seniority asked", value=f"{senior_share:.0%} senior or lead", points=1, why="Experienced talent is scarcer"))
+        s.append(OutlookSignal(name="Experience asked for", value=f"{senior_share:.0%} want senior people", points=1, why="Experienced people are harder to find"))
     elif junior_share >= 0.5:
-        s.append(OutlookSignal(name="Seniority asked", value=f"{junior_share:.0%} intern or junior", points=-1, why="Entry-level talent pools are larger"))
+        s.append(OutlookSignal(name="Experience asked for", value=f"{junior_share:.0%} want junior people", points=-1, why="There are many more junior candidates"))
     else:
-        s.append(OutlookSignal(name="Seniority asked", value="Mostly mid-level or mixed", points=0, why="Neutral"))
+        s.append(OutlookSignal(name="Experience asked for", value="Mostly mid-level", points=0, why="No strong effect either way"))
 
     if relevant >= 150:
-        s.append(OutlookSignal(name="Demand volume", value=f"{relevant} relevant postings", points=1, why="High volume of open roles"))
+        s.append(OutlookSignal(name="Number of open jobs", value=f"{relevant} job ads", points=1, why="A lot of open jobs to compete with"))
     elif relevant < 15:
-        s.append(OutlookSignal(name="Demand volume", value=f"{relevant} relevant postings", points=0, why="Thin data: low demand or a niche role; treat with care"))
+        s.append(OutlookSignal(name="Number of open jobs", value=f"{relevant} job ads", points=0, why="Very few ads, so this is a rare role; treat the numbers with care"))
     else:
-        s.append(OutlookSignal(name="Demand volume", value=f"{relevant} relevant postings", points=0, why="Moderate volume"))
+        s.append(OutlookSignal(name="Number of open jobs", value=f"{relevant} job ads", points=0, why="A normal number of open jobs"))
 
     if pay_spread is not None and pay_spread >= 0.6:
-        s.append(OutlookSignal(name="Pay spread", value=f"Middle half of pay spans {pay_spread:.0%} of the median", points=1, why="Wide pay range: some employers pay a premium to win talent"))
+        s.append(OutlookSignal(name="Pay differences", value="Pay varies a lot", points=1, why="Some companies pay much more to win people"))
 
     total = sum(x.points for x in s)
     rating: OutlookRating = "Hard to fill" if total >= 2 else ("Competitive" if total >= 0 else "Favourable")

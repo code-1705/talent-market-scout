@@ -1,13 +1,13 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-11T21:48:41+00:00",
-  "summary": "There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive, driven by posting freshness.",
+  "generated_at": "2026-12-11T21:57:46+00:00",
+  "summary": "There are 132 job ads for Software Engineer in Austin, from 53 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
-      "headline": "Active, broad demand",
-      "claim": "132 relevant postings from 53 employers in the last 30 days; 57% went up in the last 7 days.",
-      "so_what": "Candidates have options, so the ad must stand out on pay and clarity.",
+      "headline": "Strong, active demand",
+      "claim": "132 job ads from 53 companies in the last 30 days; 57% went up in the last week.",
+      "so_what": "Candidates have choices, so the job ad must stand out on pay and clarity.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
@@ -18,9 +18,9 @@
       "n": 132
     },
     {
-      "headline": "Pay centres on $130k",
-      "claim": "Median stated pay is $130k a year; the middle half of offers sits between $98k and $150k.",
-      "so_what": "An offer below the median will look weak next to competing ads.",
+      "headline": "Typical pay is $130k a year",
+      "claim": "Half of all offers fall between $98k and $150k a year.",
+      "so_what": "An offer below $130k will look weak next to other ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
@@ -30,9 +30,9 @@
       "n": 68
     },
     {
-      "headline": "Pay is usually shown",
-      "claim": "52% of postings state pay (Adzuna's own estimates are not counted).",
-      "so_what": "Leaving pay out of the ad would look unusual here.",
+      "headline": "Most ads show the salary",
+      "claim": "52% of job ads show a salary.",
+      "so_what": "Leaving the salary out would look unusual here.",
       "stat_ids": [
         "pay_disclosed_share"
       ],
@@ -40,9 +40,9 @@
       "n": 132
     },
     {
-      "headline": "Kubernetes leads the skills list",
-      "claim": "Most requested skills: Kubernetes (42%), AWS (32%) and TypeScript (30%).",
-      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
+      "headline": "Kubernetes is the most wanted skill",
+      "claim": "Kubernetes appears in 42% of ads, AWS in 32% and TypeScript in 30%.",
+      "so_what": "Put these skills in the first lines of the job ad; candidates look for them first.",
       "stat_ids": [
         "skill:kubernetes",
         "skill:aws",
@@ -52,20 +52,20 @@
       "n": 132
     },
     {
-      "headline": "Seniority drives pay",
-      "claim": "Median pay rises from $109k at mid level to $162k at lead level.",
-      "so_what": "Fix the level with the client first; it moves the budget more than anything else.",
+      "headline": "More experience, much higher pay",
+      "claim": "Typical pay goes from $109k for mid roles to $162k for lead roles.",
+      "so_what": "Agree the experience level with the client first: it changes the budget more than anything else.",
       "stat_ids": [
-        "pay_median:mid",
-        "pay_median:lead"
+        "pay_median:lead",
+        "pay_median:mid"
       ],
       "confidence": "Medium",
       "n": 38
     },
     {
-      "headline": "Hybrid is common",
-      "claim": "41% of postings offer remote or hybrid work.",
-      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "headline": "Hybrid work is common",
+      "claim": "41% of job ads offer remote or hybrid work.",
+      "so_what": "An office-only job will need better pay or a stronger pitch.",
       "stat_ids": [
         "flexible_share"
       ],
@@ -73,12 +73,12 @@
       "n": 132
     },
     {
-      "headline": "Competition is spread out",
-      "claim": "Top hiring employer is Coho Vineyard (synthetic) with 5 postings; the top 5 employers hold 18% of postings.",
-      "so_what": "Expect candidates to be talking to several employers at once.",
+      "headline": "Many companies are competing",
+      "claim": "Coho Vineyard (synthetic) posts the most ads (5); the 5 busiest companies post 18% of all ads.",
+      "so_what": "Good candidates are likely talking to several companies at once.",
       "stat_ids": [
-        "employer:coho-vineyard-synthetic",
-        "top5_employer_share"
+        "top5_employer_share",
+        "employer:coho-vineyard-synthetic"
       ],
       "confidence": "High",
       "n": 132
@@ -87,7 +87,7 @@
   "recommendations": {
     "job_title": "Software Engineer",
     "salary_band": "$98k – $150k per year",
-    "salary_band_note": "Middle 50% of 68 postings that state pay; Adzuna estimates excluded.",
+    "salary_band_note": "Half of the 68 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
       "Kubernetes",
       "AWS",
@@ -96,14 +96,14 @@
     "jd_opener": "Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS and TypeScript.",
     "actions": [
       {
-        "text": "Offer at least $130k a year to match the market median; $150k puts the offer in the top quarter.",
+        "text": "Offer at least $130k a year. That is the typical offer here; $150k would beat 3 out of 4 competing ads.",
         "stat_ids": [
           "pay_median",
           "pay_p75"
         ]
       },
       {
-        "text": "Lead the ad with Kubernetes (42%), AWS (32%) and TypeScript (30%).",
+        "text": "Open the job ad with the skills companies ask for most: Kubernetes (42% of ads), AWS (32% of ads) and TypeScript (30% of ads).",
         "stat_ids": [
           "skill:kubernetes",
           "skill:aws",
@@ -111,19 +111,19 @@
         ]
       },
       {
-        "text": "Advertise as \"Software Engineer\", the most used title (83 postings).",
+        "text": "Use the job title \"Software Engineer\". It is the one candidates search for: 83 competing ads use it.",
         "stat_ids": [
           "title:software-engineer"
         ]
       },
       {
-        "text": "Offer hybrid or remote work if the client can: 41% of competing ads already do.",
+        "text": "Offer hybrid or remote work if possible: 41% of competing ads already do.",
         "stat_ids": [
           "flexible_share"
         ]
       },
       {
-        "text": "Move fast on good candidates: 53 employers are hiring for this role.",
+        "text": "Move fast on good candidates: 53 companies are hiring for this role.",
         "stat_ids": [
           "distinct_employers"
         ]
@@ -132,31 +132,31 @@
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Many new ads: employers are hiring now.",
+    "reason": "Lots of new ads, so companies are hiring right now.",
     "signals": [
       {
-        "name": "Posting freshness",
-        "value": "57% posted in the last 7 days",
+        "name": "New job ads",
+        "value": "57% went up this week",
         "points": 1,
-        "why": "Many new ads: employers are hiring now"
+        "why": "Lots of new ads, so companies are hiring right now"
       },
       {
-        "name": "Employer competition",
-        "value": "53 employers, top 5 hold 18%",
+        "name": "Companies competing",
+        "value": "53 hiring",
         "points": 0,
-        "why": "Mixed employer base"
+        "why": "A normal mix of companies"
       },
       {
-        "name": "Seniority asked",
-        "value": "Mostly mid-level or mixed",
+        "name": "Experience asked for",
+        "value": "Mostly mid-level",
         "points": 0,
-        "why": "Neutral"
+        "why": "No strong effect either way"
       },
       {
-        "name": "Demand volume",
-        "value": "132 relevant postings",
+        "name": "Number of open jobs",
+        "value": "132 job ads",
         "points": 0,
-        "why": "Moderate volume"
+        "why": "A normal number of open jobs"
       }
     ]
   },
@@ -223,7 +223,7 @@
     "postings_fetched": 193,
     "postings_relevant": 132,
     "postings_analysed": 132,
-    "data_source": "SYNTHETIC offline data (not real postings)",
+    "data_source": "SAMPLE data made up for testing, not real job ads",
     "llm": "stub (offline heuristics, no LLM was called)",
     "errors": [],
     "brief_attempts": 1,
@@ -232,7 +232,7 @@
   "stats": {
     "relevant_postings": {
       "id": "relevant_postings",
-      "label": "Relevant postings analysed",
+      "label": "Matching job ads",
       "value": 132.0,
       "display": "132",
       "n": 132,
@@ -375,7 +375,7 @@
     },
     "fetched_postings": {
       "id": "fetched_postings",
-      "label": "Postings fetched (after de-duplication)",
+      "label": "Job ads found before filtering",
       "value": 193.0,
       "display": "193",
       "n": 193,
@@ -385,7 +385,7 @@
     },
     "window_days": {
       "id": "window_days",
-      "label": "Search window (days)",
+      "label": "Time period searched",
       "value": 30.0,
       "display": "30 days",
       "n": 132,
@@ -395,7 +395,7 @@
     },
     "fresh_7d_share": {
       "id": "fresh_7d_share",
-      "label": "Share posted in the last 7 days",
+      "label": "Job ads posted in the last 7 days",
       "value": 56.8,
       "display": "57%",
       "n": 132,
@@ -483,7 +483,7 @@
     },
     "fresh_30d_share": {
       "id": "fresh_30d_share",
-      "label": "Share posted in the last 30 days",
+      "label": "Job ads posted in the last 30 days",
       "value": 100.0,
       "display": "100%",
       "n": 132,
@@ -628,7 +628,7 @@
     },
     "distinct_employers": {
       "id": "distinct_employers",
-      "label": "Distinct hiring employers",
+      "label": "Companies hiring",
       "value": 53.0,
       "display": "53",
       "n": 132,
@@ -771,7 +771,7 @@
     },
     "top5_employer_share": {
       "id": "top5_employer_share",
-      "label": "Share of postings from the top 5 employers",
+      "label": "Share of ads from the 5 busiest companies",
       "value": 18.2,
       "display": "18%",
       "n": 132,
@@ -808,7 +808,7 @@
     },
     "employer:coho-vineyard-synthetic": {
       "id": "employer:coho-vineyard-synthetic",
-      "label": "Postings from Coho Vineyard (synthetic)",
+      "label": "Job ads from Coho Vineyard (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 132,
@@ -826,7 +826,7 @@
     },
     "employer:contoso-synthetic": {
       "id": "employer:contoso-synthetic",
-      "label": "Postings from Contoso (synthetic)",
+      "label": "Job ads from Contoso (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 132,
@@ -844,7 +844,7 @@
     },
     "employer:fabrikam-synthetic": {
       "id": "employer:fabrikam-synthetic",
-      "label": "Postings from Fabrikam (synthetic)",
+      "label": "Job ads from Fabrikam (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 132,
@@ -862,7 +862,7 @@
     },
     "employer:northwind-synthetic": {
       "id": "employer:northwind-synthetic",
-      "label": "Postings from Northwind (synthetic)",
+      "label": "Job ads from Northwind (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 132,
@@ -880,7 +880,7 @@
     },
     "employer:adatum-synthetic": {
       "id": "employer:adatum-synthetic",
-      "label": "Postings from Adatum (synthetic)",
+      "label": "Job ads from Adatum (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 132,
@@ -897,7 +897,7 @@
     },
     "employer:blue-yonder-retail-synthetic": {
       "id": "employer:blue-yonder-retail-synthetic",
-      "label": "Postings from Blue Yonder Retail (synthetic)",
+      "label": "Job ads from Blue Yonder Retail (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 132,
@@ -914,7 +914,7 @@
     },
     "employer:contoso-systems-synthetic": {
       "id": "employer:contoso-systems-synthetic",
-      "label": "Postings from Contoso Systems (synthetic)",
+      "label": "Job ads from Contoso Systems (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 132,
@@ -931,7 +931,7 @@
     },
     "employer:fourth-coffee-synthetic": {
       "id": "employer:fourth-coffee-synthetic",
-      "label": "Postings from Fourth Coffee (synthetic)",
+      "label": "Job ads from Fourth Coffee (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 132,
@@ -948,7 +948,7 @@
     },
     "pay_disclosed_share": {
       "id": "pay_disclosed_share",
-      "label": "Share of postings that state pay (Adzuna estimates excluded)",
+      "label": "Job ads that show a salary",
       "value": 51.5,
       "display": "52%",
       "n": 132,
@@ -1029,7 +1029,7 @@
     },
     "pay_median": {
       "id": "pay_median",
-      "label": "Median annual pay (USD)",
+      "label": "Typical yearly pay (middle value) (USD)",
       "value": 130000.0,
       "display": "$130k",
       "n": 68,
@@ -1108,7 +1108,7 @@
     },
     "pay_p25": {
       "id": "pay_p25",
-      "label": "25th percentile annual pay (USD)",
+      "label": "Lower end of the usual pay range (USD)",
       "value": 98255.0,
       "display": "$98k",
       "n": 68,
@@ -1187,7 +1187,7 @@
     },
     "pay_p75": {
       "id": "pay_p75",
-      "label": "75th percentile annual pay (USD)",
+      "label": "Upper end of the usual pay range (USD)",
       "value": 150250.0,
       "display": "$150k",
       "n": 68,
@@ -1266,7 +1266,7 @@
     },
     "skill:kubernetes": {
       "id": "skill:kubernetes",
-      "label": "Postings asking for Kubernetes",
+      "label": "Job ads asking for Kubernetes",
       "value": 41.7,
       "display": "42%",
       "n": 132,
@@ -1334,7 +1334,7 @@
     },
     "skill:aws": {
       "id": "skill:aws",
-      "label": "Postings asking for AWS",
+      "label": "Job ads asking for AWS",
       "value": 31.8,
       "display": "32%",
       "n": 132,
@@ -1389,7 +1389,7 @@
     },
     "skill:typescript": {
       "id": "skill:typescript",
-      "label": "Postings asking for TypeScript",
+      "label": "Job ads asking for TypeScript",
       "value": 29.5,
       "display": "30%",
       "n": 132,
@@ -1441,7 +1441,7 @@
     },
     "skill:javascript": {
       "id": "skill:javascript",
-      "label": "Postings asking for JavaScript",
+      "label": "Job ads asking for JavaScript",
       "value": 28.8,
       "display": "29%",
       "n": 132,
@@ -1492,7 +1492,7 @@
     },
     "skill:microservices": {
       "id": "skill:microservices",
-      "label": "Postings asking for Microservices",
+      "label": "Job ads asking for Microservices",
       "value": 28.0,
       "display": "28%",
       "n": 132,
@@ -1542,7 +1542,7 @@
     },
     "skill:ci-cd": {
       "id": "skill:ci-cd",
-      "label": "Postings asking for CI/CD",
+      "label": "Job ads asking for CI/CD",
       "value": 26.5,
       "display": "27%",
       "n": 132,
@@ -1590,7 +1590,7 @@
     },
     "skill:git": {
       "id": "skill:git",
-      "label": "Postings asking for Git",
+      "label": "Job ads asking for Git",
       "value": 26.5,
       "display": "27%",
       "n": 132,
@@ -1638,7 +1638,7 @@
     },
     "skill:rest-apis": {
       "id": "skill:rest-apis",
-      "label": "Postings asking for REST APIs",
+      "label": "Job ads asking for REST APIs",
       "value": 26.5,
       "display": "27%",
       "n": 132,
@@ -1686,7 +1686,7 @@
     },
     "skill:react": {
       "id": "skill:react",
-      "label": "Postings asking for React",
+      "label": "Job ads asking for React",
       "value": 25.8,
       "display": "26%",
       "n": 132,
@@ -1733,7 +1733,7 @@
     },
     "skill:docker": {
       "id": "skill:docker",
-      "label": "Postings asking for Docker",
+      "label": "Job ads asking for Docker",
       "value": 25.0,
       "display": "25%",
       "n": 132,
@@ -1779,7 +1779,7 @@
     },
     "skill:java": {
       "id": "skill:java",
-      "label": "Postings asking for Java",
+      "label": "Job ads asking for Java",
       "value": 25.0,
       "display": "25%",
       "n": 132,
@@ -1825,7 +1825,7 @@
     },
     "skill:node-js": {
       "id": "skill:node-js",
-      "label": "Postings asking for Node.js",
+      "label": "Job ads asking for Node.js",
       "value": 25.0,
       "display": "25%",
       "n": 132,
@@ -1871,7 +1871,7 @@
     },
     "skill:python": {
       "id": "skill:python",
-      "label": "Postings asking for Python",
+      "label": "Job ads asking for Python",
       "value": 25.0,
       "display": "25%",
       "n": 132,
@@ -1917,7 +1917,7 @@
     },
     "skill:sql": {
       "id": "skill:sql",
-      "label": "Postings asking for SQL",
+      "label": "Job ads asking for SQL",
       "value": 21.2,
       "display": "21%",
       "n": 132,
@@ -1958,7 +1958,7 @@
     },
     "seniority:mid": {
       "id": "seniority:mid",
-      "label": "Share at mid level",
+      "label": "Job ads at mid level",
       "value": 56.8,
       "display": "57%",
       "n": 132,
@@ -2046,7 +2046,7 @@
     },
     "seniority:senior": {
       "id": "seniority:senior",
-      "label": "Share at senior level",
+      "label": "Job ads at senior level",
       "value": 22.0,
       "display": "22%",
       "n": 132,
@@ -2088,7 +2088,7 @@
     },
     "seniority:lead": {
       "id": "seniority:lead",
-      "label": "Share at lead level",
+      "label": "Job ads at lead level",
       "value": 21.2,
       "display": "21%",
       "n": 132,
@@ -2129,7 +2129,7 @@
     },
     "work_mode:onsite": {
       "id": "work_mode:onsite",
-      "label": "Share onsite",
+      "label": "Job ads that are onsite",
       "value": 25.8,
       "display": "26%",
       "n": 132,
@@ -2176,7 +2176,7 @@
     },
     "work_mode:hybrid": {
       "id": "work_mode:hybrid",
-      "label": "Share hybrid",
+      "label": "Job ads that are hybrid",
       "value": 23.5,
       "display": "23%",
       "n": 132,
@@ -2220,7 +2220,7 @@
     },
     "work_mode:unspecified": {
       "id": "work_mode:unspecified",
-      "label": "Share unspecified",
+      "label": "Job ads that are unspecified",
       "value": 33.3,
       "display": "33%",
       "n": 132,
@@ -2277,7 +2277,7 @@
     },
     "work_mode:remote": {
       "id": "work_mode:remote",
-      "label": "Share remote",
+      "label": "Job ads that are remote",
       "value": 17.4,
       "display": "17%",
       "n": 132,
@@ -2313,7 +2313,7 @@
     },
     "pay_median:mid": {
       "id": "pay_median:mid",
-      "label": "Median annual pay at mid level (USD)",
+      "label": "Typical yearly pay at mid level (USD)",
       "value": 109060.0,
       "display": "$109k",
       "n": 38,
@@ -2362,7 +2362,7 @@
     },
     "pay_median:senior": {
       "id": "pay_median:senior",
-      "label": "Median annual pay at senior level (USD)",
+      "label": "Typical yearly pay at senior level (USD)",
       "value": 160750.0,
       "display": "$161k",
       "n": 14,
@@ -2387,7 +2387,7 @@
     },
     "pay_median:lead": {
       "id": "pay_median:lead",
-      "label": "Median annual pay at lead level (USD)",
+      "label": "Typical yearly pay at lead level (USD)",
       "value": 161500.0,
       "display": "$162k",
       "n": 16,
@@ -2414,7 +2414,7 @@
     },
     "title:software-engineer": {
       "id": "title:software-engineer",
-      "label": "Postings titled 'Software Engineer' (any level)",
+      "label": "Job ads titled 'Software Engineer' (any level)",
       "value": 83.0,
       "display": "83",
       "n": 132,
@@ -2510,7 +2510,7 @@
     },
     "title:backend-engineer": {
       "id": "title:backend-engineer",
-      "label": "Postings titled 'Backend Engineer' (any level)",
+      "label": "Job ads titled 'Backend Engineer' (any level)",
       "value": 27.0,
       "display": "27",
       "n": 132,
@@ -2550,7 +2550,7 @@
     },
     "title:software-developer": {
       "id": "title:software-developer",
-      "label": "Postings titled 'Software Developer' (any level)",
+      "label": "Job ads titled 'Software Developer' (any level)",
       "value": 22.0,
       "display": "22",
       "n": 132,
@@ -2585,7 +2585,7 @@
     },
     "flexible_share": {
       "id": "flexible_share",
-      "label": "Share offering remote or hybrid work",
+      "label": "Job ads offering remote or hybrid work",
       "value": 40.9,
       "display": "41%",
       "n": 132,

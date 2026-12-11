@@ -84,7 +84,7 @@ def test_niche_role_broadens_twice_then_reports_thin_evidence():
     assert nodes.count("broaden") == 2
     b = st["brief"]
     assert len(b.run_notes.broaden_steps) == 2
-    assert "Thin evidence" in st["markdown"]
+    assert "Limited data" in st["markdown"]
     assert all(i.confidence in ("Low", "Medium") for i in b.insights)
 
 

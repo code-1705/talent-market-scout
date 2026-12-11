@@ -1,13 +1,13 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-11T21:48:42+00:00",
-  "summary": "There are 14 relevant Underwater Welder postings in Aberdeen from 11 employers. The market reads as competitive, driven by posting freshness.",
+  "generated_at": "2026-12-11T21:57:46+00:00",
+  "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
-      "headline": "Thin demand",
-      "claim": "14 relevant postings from 11 employers in the last 60 days; 43% went up in the last 7 days.",
-      "so_what": "Little market data: treat every number here as directional and confirm with the client.",
+      "headline": "Very few open jobs",
+      "claim": "14 job ads from 11 companies in the last 60 days; 43% went up in the last week.",
+      "so_what": "With this little data, treat every number as a rough guide and check it with the client.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
@@ -18,9 +18,9 @@
       "n": 14
     },
     {
-      "headline": "Pay centres on £64k",
-      "claim": "Median stated pay is £64k a year; the middle half of offers sits between £56k and £73k.",
-      "so_what": "An offer below the median will look weak next to competing ads.",
+      "headline": "Typical pay is £64k a year",
+      "claim": "Half of all offers fall between £56k and £73k a year.",
+      "so_what": "An offer below £64k will look weak next to other ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
@@ -30,9 +30,9 @@
       "n": 8
     },
     {
-      "headline": "Pay is usually shown",
-      "claim": "57% of postings state pay (Adzuna's own estimates are not counted).",
-      "so_what": "Leaving pay out of the ad would look unusual here.",
+      "headline": "Most ads show the salary",
+      "claim": "57% of job ads show a salary.",
+      "so_what": "Leaving the salary out would look unusual here.",
       "stat_ids": [
         "pay_disclosed_share"
       ],
@@ -40,9 +40,9 @@
       "n": 14
     },
     {
-      "headline": "Welding is the entry ticket",
-      "claim": "Most requested skills: Welding (100%), Communication (100%) and Customer Service (100%).",
-      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
+      "headline": "Welding is a must-have",
+      "claim": "Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.",
+      "so_what": "Put these skills in the first lines of the job ad; candidates look for them first.",
       "stat_ids": [
         "skill:welding",
         "skill:communication",
@@ -52,9 +52,9 @@
       "n": 14
     },
     {
-      "headline": "Hybrid is common",
-      "claim": "50% of postings offer remote or hybrid work.",
-      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "headline": "Hybrid work is common",
+      "claim": "50% of job ads offer remote or hybrid work.",
+      "so_what": "An office-only job will need better pay or a stronger pitch.",
       "stat_ids": [
         "flexible_share"
       ],
@@ -62,12 +62,12 @@
       "n": 14
     },
     {
-      "headline": "A few employers dominate",
-      "claim": "Top hiring employer is Contoso (synthetic) with 2 postings; the top 5 employers hold 57% of postings.",
-      "so_what": "Know these employers' offers: candidates will compare against them.",
+      "headline": "A few companies dominate",
+      "claim": "Contoso (synthetic) posts the most ads (2); the 5 busiest companies post 57% of all ads.",
+      "so_what": "Know what these companies offer: candidates will compare.",
       "stat_ids": [
-        "employer:contoso-synthetic",
-        "top5_employer_share"
+        "top5_employer_share",
+        "employer:contoso-synthetic"
       ],
       "confidence": "Medium",
       "n": 14
@@ -76,7 +76,7 @@
   "recommendations": {
     "job_title": "Underwater Welder",
     "salary_band": "£56k – £73k per year",
-    "salary_band_note": "Middle 50% of 8 postings that state pay; Adzuna estimates excluded.",
+    "salary_band_note": "Half of the 8 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
       "Welding",
       "Communication",
@@ -85,14 +85,14 @@
     "jd_opener": "Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Welding, Communication and Customer Service.",
     "actions": [
       {
-        "text": "Offer at least £64k a year to match the market median; £73k puts the offer in the top quarter.",
+        "text": "Offer at least £64k a year. That is the typical offer here; £73k would beat 3 out of 4 competing ads.",
         "stat_ids": [
           "pay_median",
           "pay_p75"
         ]
       },
       {
-        "text": "Lead the ad with Welding (100%), Communication (100%) and Customer Service (100%).",
+        "text": "Open the job ad with the skills companies ask for most: Welding (100% of ads), Communication (100% of ads) and Customer Service (100% of ads).",
         "stat_ids": [
           "skill:welding",
           "skill:communication",
@@ -100,19 +100,19 @@
         ]
       },
       {
-        "text": "Advertise as \"Underwater Welder\", the most used title (8 postings).",
+        "text": "Use the job title \"Underwater Welder\". It is the one candidates search for: 8 competing ads use it.",
         "stat_ids": [
           "title:underwater-welder"
         ]
       },
       {
-        "text": "Offer hybrid or remote work if the client can: 50% of competing ads already do.",
+        "text": "Offer hybrid or remote work if possible: 50% of competing ads already do.",
         "stat_ids": [
           "flexible_share"
         ]
       },
       {
-        "text": "Move fast on good candidates: 11 employers are hiring for this role.",
+        "text": "Move fast on good candidates: 11 companies are hiring for this role.",
         "stat_ids": [
           "distinct_employers"
         ]
@@ -121,31 +121,31 @@
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Many new ads: employers are hiring now.",
+    "reason": "Lots of new ads, so companies are hiring right now.",
     "signals": [
       {
-        "name": "Posting freshness",
-        "value": "43% posted in the last 7 days",
+        "name": "New job ads",
+        "value": "43% went up this week",
         "points": 1,
-        "why": "Many new ads: employers are hiring now"
+        "why": "Lots of new ads, so companies are hiring right now"
       },
       {
-        "name": "Employer competition",
-        "value": "11 employers, top 5 hold 57%",
+        "name": "Companies competing",
+        "value": "11 hiring",
         "points": 0,
-        "why": "Mixed employer base"
+        "why": "A normal mix of companies"
       },
       {
-        "name": "Seniority asked",
-        "value": "Mostly mid-level or mixed",
+        "name": "Experience asked for",
+        "value": "Mostly mid-level",
         "points": 0,
-        "why": "Neutral"
+        "why": "No strong effect either way"
       },
       {
-        "name": "Demand volume",
-        "value": "14 relevant postings",
+        "name": "Number of open jobs",
+        "value": "14 job ads",
         "points": 0,
-        "why": "Thin data: low demand or a niche role; treat with care"
+        "why": "Very few ads, so this is a rare role; treat the numbers with care"
       }
     ]
   },
@@ -219,7 +219,7 @@
     "postings_fetched": 14,
     "postings_relevant": 14,
     "postings_analysed": 14,
-    "data_source": "SYNTHETIC offline data (not real postings)",
+    "data_source": "SAMPLE data made up for testing, not real job ads",
     "llm": "stub (offline heuristics, no LLM was called)",
     "errors": [],
     "brief_attempts": 1,
@@ -228,7 +228,7 @@
   "stats": {
     "relevant_postings": {
       "id": "relevant_postings",
-      "label": "Relevant postings analysed",
+      "label": "Matching job ads",
       "value": 14.0,
       "display": "14",
       "n": 14,
@@ -253,7 +253,7 @@
     },
     "fetched_postings": {
       "id": "fetched_postings",
-      "label": "Postings fetched (after de-duplication)",
+      "label": "Job ads found before filtering",
       "value": 14.0,
       "display": "14",
       "n": 14,
@@ -263,7 +263,7 @@
     },
     "window_days": {
       "id": "window_days",
-      "label": "Search window (days)",
+      "label": "Time period searched",
       "value": 60.0,
       "display": "60 days",
       "n": 14,
@@ -273,7 +273,7 @@
     },
     "fresh_7d_share": {
       "id": "fresh_7d_share",
-      "label": "Share posted in the last 7 days",
+      "label": "Job ads posted in the last 7 days",
       "value": 42.9,
       "display": "43%",
       "n": 14,
@@ -292,7 +292,7 @@
     },
     "fresh_30d_share": {
       "id": "fresh_30d_share",
-      "label": "Share posted in the last 30 days",
+      "label": "Job ads posted in the last 30 days",
       "value": 85.7,
       "display": "86%",
       "n": 14,
@@ -317,7 +317,7 @@
     },
     "distinct_employers": {
       "id": "distinct_employers",
-      "label": "Distinct hiring employers",
+      "label": "Companies hiring",
       "value": 11.0,
       "display": "11",
       "n": 14,
@@ -342,7 +342,7 @@
     },
     "top5_employer_share": {
       "id": "top5_employer_share",
-      "label": "Share of postings from the top 5 employers",
+      "label": "Share of ads from the 5 busiest companies",
       "value": 57.1,
       "display": "57%",
       "n": 14,
@@ -363,7 +363,7 @@
     },
     "employer:contoso-synthetic": {
       "id": "employer:contoso-synthetic",
-      "label": "Postings from Contoso (synthetic)",
+      "label": "Job ads from Contoso (synthetic)",
       "value": 2.0,
       "display": "2",
       "n": 14,
@@ -378,7 +378,7 @@
     },
     "employer:fourth-coffee-synthetic": {
       "id": "employer:fourth-coffee-synthetic",
-      "label": "Postings from Fourth Coffee (synthetic)",
+      "label": "Job ads from Fourth Coffee (synthetic)",
       "value": 2.0,
       "display": "2",
       "n": 14,
@@ -393,7 +393,7 @@
     },
     "employer:northwind-synthetic": {
       "id": "employer:northwind-synthetic",
-      "label": "Postings from Northwind (synthetic)",
+      "label": "Job ads from Northwind (synthetic)",
       "value": 2.0,
       "display": "2",
       "n": 14,
@@ -408,7 +408,7 @@
     },
     "employer:adatum-synthetic": {
       "id": "employer:adatum-synthetic",
-      "label": "Postings from Adatum (synthetic)",
+      "label": "Job ads from Adatum (synthetic)",
       "value": 1.0,
       "display": "1",
       "n": 14,
@@ -422,7 +422,7 @@
     },
     "employer:blue-yonder-retail-synthetic": {
       "id": "employer:blue-yonder-retail-synthetic",
-      "label": "Postings from Blue Yonder Retail (synthetic)",
+      "label": "Job ads from Blue Yonder Retail (synthetic)",
       "value": 1.0,
       "display": "1",
       "n": 14,
@@ -436,7 +436,7 @@
     },
     "employer:fabrikam-synthetic": {
       "id": "employer:fabrikam-synthetic",
-      "label": "Postings from Fabrikam (synthetic)",
+      "label": "Job ads from Fabrikam (synthetic)",
       "value": 1.0,
       "display": "1",
       "n": 14,
@@ -450,7 +450,7 @@
     },
     "employer:litware-synthetic": {
       "id": "employer:litware-synthetic",
-      "label": "Postings from Litware (synthetic)",
+      "label": "Job ads from Litware (synthetic)",
       "value": 1.0,
       "display": "1",
       "n": 14,
@@ -464,7 +464,7 @@
     },
     "employer:lumen-labs-synthetic": {
       "id": "employer:lumen-labs-synthetic",
-      "label": "Postings from Lumen Labs (synthetic)",
+      "label": "Job ads from Lumen Labs (synthetic)",
       "value": 1.0,
       "display": "1",
       "n": 14,
@@ -478,7 +478,7 @@
     },
     "pay_disclosed_share": {
       "id": "pay_disclosed_share",
-      "label": "Share of postings that state pay (Adzuna estimates excluded)",
+      "label": "Job ads that show a salary",
       "value": 57.1,
       "display": "57%",
       "n": 14,
@@ -499,7 +499,7 @@
     },
     "pay_median": {
       "id": "pay_median",
-      "label": "Median annual pay (GBP)",
+      "label": "Typical yearly pay (middle value) (GBP)",
       "value": 64500.0,
       "display": "£64k",
       "n": 8,
@@ -518,7 +518,7 @@
     },
     "pay_p25": {
       "id": "pay_p25",
-      "label": "25th percentile annual pay (GBP)",
+      "label": "Lower end of the usual pay range (GBP)",
       "value": 55625.0,
       "display": "£56k",
       "n": 8,
@@ -537,7 +537,7 @@
     },
     "pay_p75": {
       "id": "pay_p75",
-      "label": "75th percentile annual pay (GBP)",
+      "label": "Upper end of the usual pay range (GBP)",
       "value": 73375.0,
       "display": "£73k",
       "n": 8,
@@ -556,7 +556,7 @@
     },
     "skill:communication": {
       "id": "skill:communication",
-      "label": "Postings asking for Communication",
+      "label": "Job ads asking for Communication",
       "value": 100.0,
       "display": "100%",
       "n": 14,
@@ -583,7 +583,7 @@
     },
     "skill:customer-service": {
       "id": "skill:customer-service",
-      "label": "Postings asking for Customer Service",
+      "label": "Job ads asking for Customer Service",
       "value": 100.0,
       "display": "100%",
       "n": 14,
@@ -610,7 +610,7 @@
     },
     "skill:welding": {
       "id": "skill:welding",
-      "label": "Postings asking for Welding",
+      "label": "Job ads asking for Welding",
       "value": 100.0,
       "display": "100%",
       "n": 14,
@@ -637,7 +637,7 @@
     },
     "seniority:mid": {
       "id": "seniority:mid",
-      "label": "Share at mid level",
+      "label": "Job ads at mid level",
       "value": 100.0,
       "display": "100%",
       "n": 14,
@@ -664,7 +664,7 @@
     },
     "work_mode:unspecified": {
       "id": "work_mode:unspecified",
-      "label": "Share unspecified",
+      "label": "Job ads that are unspecified",
       "value": 28.6,
       "display": "29%",
       "n": 14,
@@ -681,7 +681,7 @@
     },
     "work_mode:remote": {
       "id": "work_mode:remote",
-      "label": "Share remote",
+      "label": "Job ads that are remote",
       "value": 14.3,
       "display": "14%",
       "n": 14,
@@ -696,7 +696,7 @@
     },
     "work_mode:onsite": {
       "id": "work_mode:onsite",
-      "label": "Share onsite",
+      "label": "Job ads that are onsite",
       "value": 21.4,
       "display": "21%",
       "n": 14,
@@ -712,7 +712,7 @@
     },
     "work_mode:hybrid": {
       "id": "work_mode:hybrid",
-      "label": "Share hybrid",
+      "label": "Job ads that are hybrid",
       "value": 35.7,
       "display": "36%",
       "n": 14,
@@ -730,7 +730,7 @@
     },
     "pay_median:mid": {
       "id": "pay_median:mid",
-      "label": "Median annual pay at mid level (GBP)",
+      "label": "Typical yearly pay at mid level (GBP)",
       "value": 64500.0,
       "display": "£64k",
       "n": 8,
@@ -749,7 +749,7 @@
     },
     "title:underwater-welder": {
       "id": "title:underwater-welder",
-      "label": "Postings titled 'Underwater Welder' (any level)",
+      "label": "Job ads titled 'Underwater Welder' (any level)",
       "value": 8.0,
       "display": "8",
       "n": 14,
@@ -770,7 +770,7 @@
     },
     "title:welder": {
       "id": "title:welder",
-      "label": "Postings titled 'Welder' (any level)",
+      "label": "Job ads titled 'Welder' (any level)",
       "value": 6.0,
       "display": "6",
       "n": 14,
@@ -789,7 +789,7 @@
     },
     "flexible_share": {
       "id": "flexible_share",
-      "label": "Share offering remote or hybrid work",
+      "label": "Job ads offering remote or hybrid work",
       "value": 50.0,
       "display": "50%",
       "n": 14,

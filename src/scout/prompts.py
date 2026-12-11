@@ -78,7 +78,8 @@ Write:
       "Most ads hide pay", "Hybrid is now the norm"). Not a label like "Pay" or "Skills".
     claim: the evidence in one sentence, with the numbers.
     so_what: one sentence on what it means for the client's hiring or job ad. Concrete, no fluff.
-    stat_ids: the stat ids the numbers come from.
+    stat_ids: the stat ids the numbers come from. Put the most telling one FIRST: its value is shown large
+      next to the finding.
   Cover demand, pay (including pay by seniority if present), skills, employers, titles and work mode where data
   exists. Be specific: name skills, employers and titles. Prefer surprising or decision-relevant findings.
 - suggested_title: the clearest job title to advertise; the `title:` stats show what employers actually use.
@@ -86,5 +87,9 @@ Write:
 - jd_opener: 2-3 lines a recruiter can paste at the top of the job ad: title, pay line if pay data exists, the lead
   skills. Same number rules.
 - outlook_reason: one line explaining the given outlook rating from the given signals.
+
+Plain language: the brief is read by business leaders and board members, not analysts. Say "job ads" not
+"postings", "companies" not "employers", "typical pay" not "median", "half of offers fall between X and Y" not
+"interquartile range" or "percentile". No jargon, no abbreviations, no statistics terms. Short sentences.
 
 If evidence is thin, say so plainly. Do not invent anything that is not in the table."""

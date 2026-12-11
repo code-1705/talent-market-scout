@@ -1,70 +1,70 @@
 # Talent market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-11T21:48:42+00:00 · 14 postings analysed · data: SYNTHETIC offline data (not real postings)_
+_Generated 2026-12-11T21:57:46+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
-> **Thin evidence.** Only 14 relevant postings were found after 2 broadened searches. Treat findings as directional.
+> **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Hiring outlook** | **Competitive** — Many new ads: employers are hiring now. |
+| **How hard to hire** | **Competitive** — Lots of new ads, so companies are hiring right now. |
 | **Suggested title** | Underwater Welder |
-| **Salary band** | £56k – £73k per year |
+| **Salary range** | £56k – £73k per year |
 | **Lead skills** | Welding, Communication, Customer Service |
 
 ## Summary
 
-There are 14 relevant Underwater Welder postings in Aberdeen from 11 employers. The market reads as competitive, driven by posting freshness.
+There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.
 
 ## What to do
 
-1. Offer at least £64k a year to match the market median; £73k puts the offer in the top quarter.
-2. Lead the ad with Welding (100%), Communication (100%) and Customer Service (100%).
-3. Advertise as "Underwater Welder", the most used title (8 postings).
-4. Offer hybrid or remote work if the client can: 50% of competing ads already do.
-5. Move fast on good candidates: 11 employers are hiring for this role.
+1. Offer at least £64k a year. That is the typical offer here; £73k would beat 3 out of 4 competing ads.
+2. Open the job ad with the skills companies ask for most: Welding (100% of ads), Communication (100% of ads) and Customer Service (100% of ads).
+3. Use the job title "Underwater Welder". It is the one candidates search for: 8 competing ads use it.
+4. Offer hybrid or remote work if possible: 50% of competing ads already do.
+5. Move fast on good candidates: 11 companies are hiring for this role.
 
 ## Key insights
 
-**Thin demand** · _Medium confidence, 14 postings_  
-14 relevant postings from 11 employers in the last 60 days; 43% went up in the last 7 days.  
-→ Little market data: treat every number here as directional and confirm with the client.
+**Very few open jobs** · _Medium confidence, based on 14 job ads_  
+14 job ads from 11 companies in the last 60 days; 43% went up in the last week.  
+→ With this little data, treat every number as a rough guide and check it with the client.
 
-**Pay centres on £64k** · _Low confidence, 8 postings_  
-Median stated pay is £64k a year; the middle half of offers sits between £56k and £73k.  
-→ An offer below the median will look weak next to competing ads.
+**Typical pay is £64k a year** · _Low confidence, based on 8 job ads_  
+Half of all offers fall between £56k and £73k a year.  
+→ An offer below £64k will look weak next to other ads.
 
-**Pay is usually shown** · _Medium confidence, 14 postings_  
-57% of postings state pay (Adzuna's own estimates are not counted).  
-→ Leaving pay out of the ad would look unusual here.
+**Most ads show the salary** · _Medium confidence, based on 14 job ads_  
+57% of job ads show a salary.  
+→ Leaving the salary out would look unusual here.
 
-**Welding is the entry ticket** · _Medium confidence, 14 postings_  
-Most requested skills: Welding (100%), Communication (100%) and Customer Service (100%).  
-→ Put these in the first lines of the ad; candidates scan for them.
+**Welding is a must-have** · _Medium confidence, based on 14 job ads_  
+Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.  
+→ Put these skills in the first lines of the job ad; candidates look for them first.
 
-**Hybrid is common** · _Medium confidence, 14 postings_  
-50% of postings offer remote or hybrid work.  
-→ An on-site-only role will need a stronger pay or brand pitch.
+**Hybrid work is common** · _Medium confidence, based on 14 job ads_  
+50% of job ads offer remote or hybrid work.  
+→ An office-only job will need better pay or a stronger pitch.
 
-**A few employers dominate** · _Medium confidence, 14 postings_  
-Top hiring employer is Contoso (synthetic) with 2 postings; the top 5 employers hold 57% of postings.  
-→ Know these employers' offers: candidates will compare against them.
+**A few companies dominate** · _Medium confidence, based on 14 job ads_  
+Contoso (synthetic) posts the most ads (2); the 5 busiest companies post 57% of all ads.  
+→ Know what these companies offer: candidates will compare.
 
 ## Job ad opener
 
 > Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Welding, Communication and Customer Service.
 
-_Salary band: Middle 50% of 8 postings that state pay; Adzuna estimates excluded._
+_Salary band: Half of the 8 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted._
 
 ## Why this outlook
 
 | Signal | Value | Points | Why |
 |---|---|---|---|
-| Posting freshness | 43% posted in the last 7 days | +1 | Many new ads: employers are hiring now |
-| Employer competition | 11 employers, top 5 hold 57% | +0 | Mixed employer base |
-| Seniority asked | Mostly mid-level or mixed | +0 | Neutral |
-| Demand volume | 14 relevant postings | +0 | Thin data: low demand or a niche role; treat with care |
+| New job ads | 43% went up this week | +1 | Lots of new ads, so companies are hiring right now |
+| Companies competing | 11 hiring | +0 | A normal mix of companies |
+| Experience asked for | Mostly mid-level | +0 | No strong effect either way |
+| Number of open jobs | 14 job ads | +0 | Very few ads, so this is a rare role; treat the numbers with care |
 
 ## Run notes
 
@@ -82,42 +82,42 @@ _Salary band: Middle 50% of 8 postings that state pay; Adzuna estimates excluded
 - Step 1: widened date window to 60 days and radius to 50 km (had 0 relevant)
 - Step 2: added titles ['Welder'] and widened area from 'Aberdeen' to 'Scotland' (had 0 relevant)
 
-- Postings fetched: 14 · relevant: 14 · analysed: 14
+- Job ads found: 14 · matching the role: 14 · read in detail: 14
 - Brief attempts: 1 · verifier: passed (offline template brief)
 - LLM: stub (offline heuristics, no LLM was called)
 
 ## Evidence
 
-| Stat | Value | Sample | Postings behind it |
+| Number | Value | Based on (job ads) | Job ads behind it |
 |---|---|---|---|
-| Relevant postings analysed | 14 | 14 | 14 |
-| Postings fetched (after de-duplication) | 14 | 14 | 0 |
-| Search window (days) | 60 days | 14 | 0 |
-| Share posted in the last 7 days | 43% | 14 | 6 |
-| Share posted in the last 30 days | 86% | 14 | 12 |
-| Distinct hiring employers | 11 | 14 | 14 |
-| Share of postings from the top 5 employers | 57% | 14 | 8 |
-| Postings from Contoso (synthetic) | 2 | 14 | 2 |
-| Postings from Fourth Coffee (synthetic) | 2 | 14 | 2 |
-| Postings from Northwind (synthetic) | 2 | 14 | 2 |
-| Postings from Adatum (synthetic) | 1 | 14 | 1 |
-| Postings from Blue Yonder Retail (synthetic) | 1 | 14 | 1 |
-| Postings from Fabrikam (synthetic) | 1 | 14 | 1 |
-| Postings from Litware (synthetic) | 1 | 14 | 1 |
-| Postings from Lumen Labs (synthetic) | 1 | 14 | 1 |
-| Share of postings that state pay (Adzuna estimates excluded) | 57% | 14 | 8 |
-| Median annual pay (GBP) | £64k | 8 | 8 |
-| 25th percentile annual pay (GBP) | £56k | 8 | 8 |
-| 75th percentile annual pay (GBP) | £73k | 8 | 8 |
-| Postings asking for Communication | 100% | 14 | 14 |
-| Postings asking for Customer Service | 100% | 14 | 14 |
-| Postings asking for Welding | 100% | 14 | 14 |
-| Share at mid level | 100% | 14 | 14 |
-| Share unspecified | 29% | 14 | 4 |
-| Share remote | 14% | 14 | 2 |
-| Share onsite | 21% | 14 | 3 |
-| Share hybrid | 36% | 14 | 5 |
-| Median annual pay at mid level (GBP) | £64k | 8 | 8 |
-| Postings titled 'Underwater Welder' (any level) | 8 | 14 | 8 |
-| Postings titled 'Welder' (any level) | 6 | 14 | 6 |
-| Share offering remote or hybrid work | 50% | 14 | 7 |
+| Matching job ads | 14 | 14 | 14 |
+| Job ads found before filtering | 14 | 14 | 0 |
+| Time period searched | 60 days | 14 | 0 |
+| Job ads posted in the last 7 days | 43% | 14 | 6 |
+| Job ads posted in the last 30 days | 86% | 14 | 12 |
+| Companies hiring | 11 | 14 | 14 |
+| Share of ads from the 5 busiest companies | 57% | 14 | 8 |
+| Job ads from Contoso (synthetic) | 2 | 14 | 2 |
+| Job ads from Fourth Coffee (synthetic) | 2 | 14 | 2 |
+| Job ads from Northwind (synthetic) | 2 | 14 | 2 |
+| Job ads from Adatum (synthetic) | 1 | 14 | 1 |
+| Job ads from Blue Yonder Retail (synthetic) | 1 | 14 | 1 |
+| Job ads from Fabrikam (synthetic) | 1 | 14 | 1 |
+| Job ads from Litware (synthetic) | 1 | 14 | 1 |
+| Job ads from Lumen Labs (synthetic) | 1 | 14 | 1 |
+| Job ads that show a salary | 57% | 14 | 8 |
+| Typical yearly pay (middle value) (GBP) | £64k | 8 | 8 |
+| Lower end of the usual pay range (GBP) | £56k | 8 | 8 |
+| Upper end of the usual pay range (GBP) | £73k | 8 | 8 |
+| Job ads asking for Communication | 100% | 14 | 14 |
+| Job ads asking for Customer Service | 100% | 14 | 14 |
+| Job ads asking for Welding | 100% | 14 | 14 |
+| Job ads at mid level | 100% | 14 | 14 |
+| Job ads that are unspecified | 29% | 14 | 4 |
+| Job ads that are remote | 14% | 14 | 2 |
+| Job ads that are onsite | 21% | 14 | 3 |
+| Job ads that are hybrid | 36% | 14 | 5 |
+| Typical yearly pay at mid level (GBP) | £64k | 8 | 8 |
+| Job ads titled 'Underwater Welder' (any level) | 8 | 14 | 8 |
+| Job ads titled 'Welder' (any level) | 6 | 14 | 6 |
+| Job ads offering remote or hybrid work | 50% | 14 | 7 |

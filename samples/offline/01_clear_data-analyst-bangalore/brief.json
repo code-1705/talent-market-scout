@@ -1,13 +1,13 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-11T21:48:41+00:00",
-  "summary": "There are 130 relevant Data Analyst postings in Bangalore from 53 employers. The market reads as hard to fill, driven by posting freshness and pay spread.",
+  "generated_at": "2026-12-11T21:57:46+00:00",
+  "summary": "There are 130 job ads for Data Analyst in Bangalore, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
-      "headline": "Active, broad demand",
-      "claim": "130 relevant postings from 53 employers in the last 30 days; 50% went up in the last 7 days.",
-      "so_what": "Candidates have options, so the ad must stand out on pay and clarity.",
+      "headline": "Strong, active demand",
+      "claim": "130 job ads from 53 companies in the last 30 days; 50% went up in the last week.",
+      "so_what": "Candidates have choices, so the job ad must stand out on pay and clarity.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
@@ -18,9 +18,9 @@
       "n": 130
     },
     {
-      "headline": "Pay centres on ₹12.8L",
-      "claim": "Median stated pay is ₹12.8L a year; the middle half of offers sits between ₹9.1L and ₹17.5L.",
-      "so_what": "An offer below the median will look weak next to competing ads.",
+      "headline": "Typical pay is ₹12.8L a year",
+      "claim": "Half of all offers fall between ₹9.1L and ₹17.5L a year.",
+      "so_what": "An offer below ₹12.8L will look weak next to other ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
@@ -30,9 +30,9 @@
       "n": 55
     },
     {
-      "headline": "Most ads hide pay",
-      "claim": "Only 42% of postings state pay (Adzuna's own estimates are not counted).",
-      "so_what": "Stating a range is an easy way to stand out.",
+      "headline": "Most ads hide the salary",
+      "claim": "Only 42% of job ads show a salary.",
+      "so_what": "Showing a salary range is an easy way to stand out.",
       "stat_ids": [
         "pay_disclosed_share"
       ],
@@ -40,9 +40,9 @@
       "n": 130
     },
     {
-      "headline": "PostgreSQL is the entry ticket",
-      "claim": "Most requested skills: PostgreSQL (55%), ETL (33%) and Looker (29%).",
-      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
+      "headline": "PostgreSQL is a must-have",
+      "claim": "PostgreSQL appears in 55% of ads, ETL in 33% and Looker in 29%.",
+      "so_what": "Put these skills in the first lines of the job ad; candidates look for them first.",
       "stat_ids": [
         "skill:postgresql",
         "skill:etl",
@@ -52,20 +52,20 @@
       "n": 130
     },
     {
-      "headline": "Seniority drives pay",
-      "claim": "Median pay rises from ₹9.5L at junior level to ₹17.6L at lead level.",
-      "so_what": "Fix the level with the client first; it moves the budget more than anything else.",
+      "headline": "More experience, much higher pay",
+      "claim": "Typical pay goes from ₹9.5L for junior roles to ₹17.6L for lead roles.",
+      "so_what": "Agree the experience level with the client first: it changes the budget more than anything else.",
       "stat_ids": [
-        "pay_median:junior",
-        "pay_median:lead"
+        "pay_median:lead",
+        "pay_median:junior"
       ],
       "confidence": "Low",
       "n": 10
     },
     {
-      "headline": "Hybrid is common",
-      "claim": "39% of postings offer remote or hybrid work.",
-      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "headline": "Hybrid work is common",
+      "claim": "39% of job ads offer remote or hybrid work.",
+      "so_what": "An office-only job will need better pay or a stronger pitch.",
       "stat_ids": [
         "flexible_share"
       ],
@@ -73,12 +73,12 @@
       "n": 130
     },
     {
-      "headline": "Competition is spread out",
-      "claim": "Top hiring employer is Northwind (synthetic) with 5 postings; the top 5 employers hold 19% of postings.",
-      "so_what": "Expect candidates to be talking to several employers at once.",
+      "headline": "Many companies are competing",
+      "claim": "Northwind (synthetic) posts the most ads (5); the 5 busiest companies post 19% of all ads.",
+      "so_what": "Good candidates are likely talking to several companies at once.",
       "stat_ids": [
-        "employer:northwind-synthetic",
-        "top5_employer_share"
+        "top5_employer_share",
+        "employer:northwind-synthetic"
       ],
       "confidence": "High",
       "n": 130
@@ -87,7 +87,7 @@
   "recommendations": {
     "job_title": "Data Analyst",
     "salary_band": "₹9.1L – ₹17.5L per year",
-    "salary_band_note": "Middle 50% of 55 postings that state pay; Adzuna estimates excluded.",
+    "salary_band_note": "Half of the 55 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
       "PostgreSQL",
       "ETL",
@@ -96,20 +96,20 @@
     "jd_opener": "Data Analyst, Bangalore. Pay: ₹9.1L to ₹17.5L a year. You will work with PostgreSQL, ETL and Looker.",
     "actions": [
       {
-        "text": "Offer at least ₹12.8L a year to match the market median; ₹17.5L puts the offer in the top quarter.",
+        "text": "Offer at least ₹12.8L a year. That is the typical offer here; ₹17.5L would beat 3 out of 4 competing ads.",
         "stat_ids": [
           "pay_median",
           "pay_p75"
         ]
       },
       {
-        "text": "Show the pay range in the ad. Only 42% of competing ads do, so it stands out.",
+        "text": "Put the salary in the job ad. Only 42% of competing ads do, so yours will stand out.",
         "stat_ids": [
           "pay_disclosed_share"
         ]
       },
       {
-        "text": "Lead the ad with PostgreSQL (55%), ETL (33%) and Looker (29%).",
+        "text": "Open the job ad with the skills companies ask for most: PostgreSQL (55% of ads), ETL (33% of ads) and Looker (29% of ads).",
         "stat_ids": [
           "skill:postgresql",
           "skill:etl",
@@ -117,59 +117,59 @@
         ]
       },
       {
-        "text": "Advertise as \"Data Analyst\", the most used title (108 postings).",
+        "text": "Use the job title \"Data Analyst\". It is the one candidates search for: 108 competing ads use it.",
         "stat_ids": [
           "title:data-analyst"
         ]
       },
       {
-        "text": "Offer hybrid or remote work if the client can: 39% of competing ads already do.",
+        "text": "Offer hybrid or remote work if possible: 39% of competing ads already do.",
         "stat_ids": [
           "flexible_share"
         ]
       },
       {
-        "text": "Plan for a longer search or premium pay: 50% of ads are under a week old and 53 employers are hiring.",
+        "text": "Expect a longer search or a higher offer: 53 companies are hiring and 50% of their ads went up this week.",
         "stat_ids": [
-          "fresh_7d_share",
-          "distinct_employers"
+          "distinct_employers",
+          "fresh_7d_share"
         ]
       }
     ]
   },
   "hiring_outlook": {
     "rating": "Hard to fill",
-    "reason": "Many new ads: employers are hiring now; wide pay range: some employers pay a premium to win talent.",
+    "reason": "Lots of new ads, so companies are hiring right now. Some companies pay much more to win people.",
     "signals": [
       {
-        "name": "Posting freshness",
-        "value": "50% posted in the last 7 days",
+        "name": "New job ads",
+        "value": "50% went up this week",
         "points": 1,
-        "why": "Many new ads: employers are hiring now"
+        "why": "Lots of new ads, so companies are hiring right now"
       },
       {
-        "name": "Employer competition",
-        "value": "53 employers, top 5 hold 19%",
+        "name": "Companies competing",
+        "value": "53 hiring",
         "points": 0,
-        "why": "Mixed employer base"
+        "why": "A normal mix of companies"
       },
       {
-        "name": "Seniority asked",
-        "value": "Mostly mid-level or mixed",
+        "name": "Experience asked for",
+        "value": "Mostly mid-level",
         "points": 0,
-        "why": "Neutral"
+        "why": "No strong effect either way"
       },
       {
-        "name": "Demand volume",
-        "value": "130 relevant postings",
+        "name": "Number of open jobs",
+        "value": "130 job ads",
         "points": 0,
-        "why": "Moderate volume"
+        "why": "A normal number of open jobs"
       },
       {
-        "name": "Pay spread",
-        "value": "Middle half of pay spans 66% of the median",
+        "name": "Pay differences",
+        "value": "Pay varies a lot",
         "points": 1,
-        "why": "Wide pay range: some employers pay a premium to win talent"
+        "why": "Some companies pay much more to win people"
       }
     ]
   },
@@ -225,7 +225,7 @@
     "postings_fetched": 166,
     "postings_relevant": 130,
     "postings_analysed": 130,
-    "data_source": "SYNTHETIC offline data (not real postings)",
+    "data_source": "SAMPLE data made up for testing, not real job ads",
     "llm": "stub (offline heuristics, no LLM was called)",
     "errors": [],
     "brief_attempts": 1,
@@ -234,7 +234,7 @@
   "stats": {
     "relevant_postings": {
       "id": "relevant_postings",
-      "label": "Relevant postings analysed",
+      "label": "Matching job ads",
       "value": 130.0,
       "display": "130",
       "n": 130,
@@ -375,7 +375,7 @@
     },
     "fetched_postings": {
       "id": "fetched_postings",
-      "label": "Postings fetched (after de-duplication)",
+      "label": "Job ads found before filtering",
       "value": 166.0,
       "display": "166",
       "n": 166,
@@ -385,7 +385,7 @@
     },
     "window_days": {
       "id": "window_days",
-      "label": "Search window (days)",
+      "label": "Time period searched",
       "value": 30.0,
       "display": "30 days",
       "n": 130,
@@ -395,7 +395,7 @@
     },
     "fresh_7d_share": {
       "id": "fresh_7d_share",
-      "label": "Share posted in the last 7 days",
+      "label": "Job ads posted in the last 7 days",
       "value": 50.0,
       "display": "50%",
       "n": 130,
@@ -473,7 +473,7 @@
     },
     "fresh_30d_share": {
       "id": "fresh_30d_share",
-      "label": "Share posted in the last 30 days",
+      "label": "Job ads posted in the last 30 days",
       "value": 100.0,
       "display": "100%",
       "n": 130,
@@ -616,7 +616,7 @@
     },
     "distinct_employers": {
       "id": "distinct_employers",
-      "label": "Distinct hiring employers",
+      "label": "Companies hiring",
       "value": 53.0,
       "display": "53",
       "n": 130,
@@ -757,7 +757,7 @@
     },
     "top5_employer_share": {
       "id": "top5_employer_share",
-      "label": "Share of postings from the top 5 employers",
+      "label": "Share of ads from the 5 busiest companies",
       "value": 19.2,
       "display": "19%",
       "n": 130,
@@ -795,7 +795,7 @@
     },
     "employer:northwind-synthetic": {
       "id": "employer:northwind-synthetic",
-      "label": "Postings from Northwind (synthetic)",
+      "label": "Job ads from Northwind (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 130,
@@ -813,7 +813,7 @@
     },
     "employer:proseware-synthetic": {
       "id": "employer:proseware-synthetic",
-      "label": "Postings from Proseware (synthetic)",
+      "label": "Job ads from Proseware (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 130,
@@ -831,7 +831,7 @@
     },
     "employer:relecloud-synthetic": {
       "id": "employer:relecloud-synthetic",
-      "label": "Postings from Relecloud (synthetic)",
+      "label": "Job ads from Relecloud (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 130,
@@ -849,7 +849,7 @@
     },
     "employer:trey-research-synthetic": {
       "id": "employer:trey-research-synthetic",
-      "label": "Postings from Trey Research (synthetic)",
+      "label": "Job ads from Trey Research (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 130,
@@ -867,7 +867,7 @@
     },
     "employer:woodgrove-bank-synthetic": {
       "id": "employer:woodgrove-bank-synthetic",
-      "label": "Postings from Woodgrove Bank (synthetic)",
+      "label": "Job ads from Woodgrove Bank (synthetic)",
       "value": 5.0,
       "display": "5",
       "n": 130,
@@ -885,7 +885,7 @@
     },
     "employer:contoso-synthetic": {
       "id": "employer:contoso-synthetic",
-      "label": "Postings from Contoso (synthetic)",
+      "label": "Job ads from Contoso (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 130,
@@ -902,7 +902,7 @@
     },
     "employer:fourth-coffee-synthetic": {
       "id": "employer:fourth-coffee-synthetic",
-      "label": "Postings from Fourth Coffee (synthetic)",
+      "label": "Job ads from Fourth Coffee (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 130,
@@ -919,7 +919,7 @@
     },
     "employer:graphic-design-institute-synthetic": {
       "id": "employer:graphic-design-institute-synthetic",
-      "label": "Postings from Graphic Design Institute (synthetic)",
+      "label": "Job ads from Graphic Design Institute (synthetic)",
       "value": 4.0,
       "display": "4",
       "n": 130,
@@ -936,7 +936,7 @@
     },
     "pay_disclosed_share": {
       "id": "pay_disclosed_share",
-      "label": "Share of postings that state pay (Adzuna estimates excluded)",
+      "label": "Job ads that show a salary",
       "value": 42.3,
       "display": "42%",
       "n": 130,
@@ -1004,7 +1004,7 @@
     },
     "pay_median": {
       "id": "pay_median",
-      "label": "Median annual pay (INR)",
+      "label": "Typical yearly pay (middle value) (INR)",
       "value": 1276000.0,
       "display": "₹12.8L",
       "n": 55,
@@ -1070,7 +1070,7 @@
     },
     "pay_p25": {
       "id": "pay_p25",
-      "label": "25th percentile annual pay (INR)",
+      "label": "Lower end of the usual pay range (INR)",
       "value": 909750.0,
       "display": "₹9.1L",
       "n": 55,
@@ -1136,7 +1136,7 @@
     },
     "pay_p75": {
       "id": "pay_p75",
-      "label": "75th percentile annual pay (INR)",
+      "label": "Upper end of the usual pay range (INR)",
       "value": 1752000.0,
       "display": "₹17.5L",
       "n": 55,
@@ -1202,7 +1202,7 @@
     },
     "skill:postgresql": {
       "id": "skill:postgresql",
-      "label": "Postings asking for PostgreSQL",
+      "label": "Job ads asking for PostgreSQL",
       "value": 55.4,
       "display": "55%",
       "n": 130,
@@ -1287,7 +1287,7 @@
     },
     "skill:etl": {
       "id": "skill:etl",
-      "label": "Postings asking for ETL",
+      "label": "Job ads asking for ETL",
       "value": 33.1,
       "display": "33%",
       "n": 130,
@@ -1343,7 +1343,7 @@
     },
     "skill:looker": {
       "id": "skill:looker",
-      "label": "Postings asking for Looker",
+      "label": "Job ads asking for Looker",
       "value": 29.2,
       "display": "29%",
       "n": 130,
@@ -1394,7 +1394,7 @@
     },
     "skill:tableau": {
       "id": "skill:tableau",
-      "label": "Postings asking for Tableau",
+      "label": "Job ads asking for Tableau",
       "value": 29.2,
       "display": "29%",
       "n": 130,
@@ -1445,7 +1445,7 @@
     },
     "skill:statistics": {
       "id": "skill:statistics",
-      "label": "Postings asking for Statistics",
+      "label": "Job ads asking for Statistics",
       "value": 26.9,
       "display": "27%",
       "n": 130,
@@ -1493,7 +1493,7 @@
     },
     "skill:power-bi": {
       "id": "skill:power-bi",
-      "label": "Postings asking for Power BI",
+      "label": "Job ads asking for Power BI",
       "value": 26.2,
       "display": "26%",
       "n": 130,
@@ -1540,7 +1540,7 @@
     },
     "skill:sql": {
       "id": "skill:sql",
-      "label": "Postings asking for SQL",
+      "label": "Job ads asking for SQL",
       "value": 26.2,
       "display": "26%",
       "n": 130,
@@ -1587,7 +1587,7 @@
     },
     "skill:stakeholder-management": {
       "id": "skill:stakeholder-management",
-      "label": "Postings asking for Stakeholder Management",
+      "label": "Job ads asking for Stakeholder Management",
       "value": 26.2,
       "display": "26%",
       "n": 130,
@@ -1634,7 +1634,7 @@
     },
     "skill:excel": {
       "id": "skill:excel",
-      "label": "Postings asking for Excel",
+      "label": "Job ads asking for Excel",
       "value": 25.4,
       "display": "25%",
       "n": 130,
@@ -1680,7 +1680,7 @@
     },
     "skill:snowflake": {
       "id": "skill:snowflake",
-      "label": "Postings asking for Snowflake",
+      "label": "Job ads asking for Snowflake",
       "value": 25.4,
       "display": "25%",
       "n": 130,
@@ -1726,7 +1726,7 @@
     },
     "skill:data-visualization": {
       "id": "skill:data-visualization",
-      "label": "Postings asking for Data Visualization",
+      "label": "Job ads asking for Data Visualization",
       "value": 24.6,
       "display": "25%",
       "n": 130,
@@ -1771,7 +1771,7 @@
     },
     "skill:python": {
       "id": "skill:python",
-      "label": "Postings asking for Python",
+      "label": "Job ads asking for Python",
       "value": 23.1,
       "display": "23%",
       "n": 130,
@@ -1814,7 +1814,7 @@
     },
     "skill:r": {
       "id": "skill:r",
-      "label": "Postings asking for R",
+      "label": "Job ads asking for R",
       "value": 22.3,
       "display": "22%",
       "n": 130,
@@ -1856,7 +1856,7 @@
     },
     "seniority:mid": {
       "id": "seniority:mid",
-      "label": "Share at mid level",
+      "label": "Job ads at mid level",
       "value": 50.0,
       "display": "50%",
       "n": 130,
@@ -1934,7 +1934,7 @@
     },
     "seniority:lead": {
       "id": "seniority:lead",
-      "label": "Share at lead level",
+      "label": "Job ads at lead level",
       "value": 20.0,
       "display": "20%",
       "n": 130,
@@ -1973,7 +1973,7 @@
     },
     "seniority:junior": {
       "id": "seniority:junior",
-      "label": "Share at junior level",
+      "label": "Job ads at junior level",
       "value": 13.1,
       "display": "13%",
       "n": 130,
@@ -2003,7 +2003,7 @@
     },
     "seniority:senior": {
       "id": "seniority:senior",
-      "label": "Share at senior level",
+      "label": "Job ads at senior level",
       "value": 16.9,
       "display": "17%",
       "n": 130,
@@ -2038,7 +2038,7 @@
     },
     "work_mode:unspecified": {
       "id": "work_mode:unspecified",
-      "label": "Share unspecified",
+      "label": "Job ads that are unspecified",
       "value": 36.9,
       "display": "37%",
       "n": 130,
@@ -2099,7 +2099,7 @@
     },
     "work_mode:onsite": {
       "id": "work_mode:onsite",
-      "label": "Share onsite",
+      "label": "Job ads that are onsite",
       "value": 23.8,
       "display": "24%",
       "n": 130,
@@ -2143,7 +2143,7 @@
     },
     "work_mode:hybrid": {
       "id": "work_mode:hybrid",
-      "label": "Share hybrid",
+      "label": "Job ads that are hybrid",
       "value": 21.5,
       "display": "22%",
       "n": 130,
@@ -2184,7 +2184,7 @@
     },
     "work_mode:remote": {
       "id": "work_mode:remote",
-      "label": "Share remote",
+      "label": "Job ads that are remote",
       "value": 17.7,
       "display": "18%",
       "n": 130,
@@ -2220,7 +2220,7 @@
     },
     "pay_median:junior": {
       "id": "pay_median:junior",
-      "label": "Median annual pay at junior level (INR)",
+      "label": "Typical yearly pay at junior level (INR)",
       "value": 953500.0,
       "display": "₹9.5L",
       "n": 6,
@@ -2237,7 +2237,7 @@
     },
     "pay_median:mid": {
       "id": "pay_median:mid",
-      "label": "Median annual pay at mid level (INR)",
+      "label": "Typical yearly pay at mid level (INR)",
       "value": 1135500.0,
       "display": "₹11.4L",
       "n": 31,
@@ -2279,7 +2279,7 @@
     },
     "pay_median:senior": {
       "id": "pay_median:senior",
-      "label": "Median annual pay at senior level (INR)",
+      "label": "Typical yearly pay at senior level (INR)",
       "value": 1646250.0,
       "display": "₹16.5L",
       "n": 8,
@@ -2298,7 +2298,7 @@
     },
     "pay_median:lead": {
       "id": "pay_median:lead",
-      "label": "Median annual pay at lead level (INR)",
+      "label": "Typical yearly pay at lead level (INR)",
       "value": 1755000.0,
       "display": "₹17.6L",
       "n": 10,
@@ -2319,7 +2319,7 @@
     },
     "title:data-analyst": {
       "id": "title:data-analyst",
-      "label": "Postings titled 'Data Analyst' (any level)",
+      "label": "Job ads titled 'Data Analyst' (any level)",
       "value": 108.0,
       "display": "108",
       "n": 130,
@@ -2440,7 +2440,7 @@
     },
     "title:business-data-analyst": {
       "id": "title:business-data-analyst",
-      "label": "Postings titled 'Business Data Analyst' (any level)",
+      "label": "Job ads titled 'Business Data Analyst' (any level)",
       "value": 22.0,
       "display": "22",
       "n": 130,
@@ -2475,7 +2475,7 @@
     },
     "flexible_share": {
       "id": "flexible_share",
-      "label": "Share offering remote or hybrid work",
+      "label": "Job ads offering remote or hybrid work",
       "value": 39.2,
       "display": "39%",
       "n": 130,
