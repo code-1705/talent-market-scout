@@ -11,7 +11,7 @@ from langgraph.types import interrupt
 from scout import llm, offline, prompts
 from scout.analysis import countries
 from scout.config import settings
-from scout.schemas import QA, AmbiguityReport
+from scout.schemas import QA, AmbiguityReport, ClarifyQuestion
 from scout.state import ScoutState
 
 PREFS_NS = "prefs"
@@ -56,12 +56,18 @@ def assess_clarity(state: ScoutState) -> dict:
         report = offline.assess(raw, qa, prefs)
 
     req = report.request
+    req.country = (req.country or "").strip().lower() or None
+    if report.is_clear and (not req.country or not req.role):
+        # The model said "clear" but we cannot search without a role and a supported country: ask instead.
+        report.is_clear = False
+        if not req.role:
+            report.questions = [ClarifyQuestion(id="role", question="Which role are you hiring for?", options=[])]
+        else:
+            report.questions = [ClarifyQuestion(id="location", question="Which city or country is the role in?", options=[])]
     if req.country and not countries.get(req.country):
         report.is_clear = False
         report.questions = report.questions[:2]
         if not any(q.id == "location" for q in report.questions):
-            from scout.schemas import ClarifyQuestion
-
             report.questions.append(ClarifyQuestion(id="location", question=f"Job data for '{req.location}' is not available. Which supported country or city should we use?", options=["Bangalore", "London", "New York"]))
         req.country = None
 

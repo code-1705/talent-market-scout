@@ -1,0 +1,13 @@
+# One-click deploy on Render: New > Blueprint > pick this repo, then set the three secret env vars.
+services:
+  - type: web
+    name: talent-market-scout
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false

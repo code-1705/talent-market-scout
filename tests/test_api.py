@@ -1,0 +1,49 @@
+"""The dashboard API: start a run, follow events, answer the pause, get the brief."""
+
+import json
+import time
+
+from fastapi.testclient import TestClient
+
+
+def _events(client, run_id, start=0, timeout=30):
+    out = []
+    with client.stream("GET", f"/api/runs/{run_id}/events?start={start}") as r:
+        t0 = time.time()
+        for line in r.iter_lines():
+            if line.startswith("data: "):
+                ev = json.loads(line[6:])
+                out.append(ev)
+                if ev["type"] in ("done", "error", "interrupt"):
+                    break
+            if time.time() - t0 > timeout:
+                break
+    return out
+
+
+def test_dashboard_flow_with_clarification():
+    from scout import api
+
+    api.srv = None  # fresh server for this test's data dir
+    c = TestClient(api.app)
+    assert c.get("/api/config").json()["stub_llm"] is True
+    rid = c.post("/api/runs", json={"request": "Engineer, Texas", "auto_approve": True}).json()["id"]
+    evs = _events(c, rid)
+    assert evs[-1]["type"] == "interrupt" and evs[-1]["payload"]["type"] == "clarify"
+    c.post(f"/api/runs/{rid}/resume", json={"value": {"role_type": "Software Engineer", "location_scope": "Austin"}})
+    evs2 = _events(c, rid, start=len(evs))
+    assert evs2[-1]["type"] == "done", evs2[-1]
+    assert any(e.get("node") == "compute_stats" and "stats" in e for e in evs2)
+    run = c.get(f"/api/runs/{rid}").json()
+    assert run["brief"]["role"] == "Software Engineer"
+    some_stat = run["stats"]["stats"]["pay_median"]
+    assert all(pid in run["postings"] for pid in some_stat["posting_ids"])
+    assert c.get(f"/api/runs/{rid}/brief.md").text.startswith("# Talent market brief")
+    assert c.get("/api/history").json()[0]["id"] == rid
+
+
+def test_empty_request_rejected():
+    from scout import api
+
+    api.srv = None
+    assert TestClient(api.app).post("/api/runs", json={"request": "  "}).status_code == 400

@@ -1,0 +1,677 @@
+{
+  "role": "Underwater Welder",
+  "location": "Aberdeen",
+  "generated_at": "2026-12-11T21:16:30+00:00",
+  "summary": "There are 14 relevant Underwater Welder postings in Aberdeen from 11 employers. The market reads as competitive.",
+  "insights": [
+    {
+      "claim": "14 relevant postings from 11 employers in the last 60 days.",
+      "stat_ids": [
+        "relevant_postings",
+        "distinct_employers",
+        "window_days"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    },
+    {
+      "claim": "43% of postings went up in the last 7 days.",
+      "stat_ids": [
+        "fresh_7d_share"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    },
+    {
+      "claim": "Median stated pay is £64k a year (middle half £56k to £73k); only 57% of postings state pay.",
+      "stat_ids": [
+        "pay_median",
+        "pay_p25",
+        "pay_p75",
+        "pay_disclosed_share"
+      ],
+      "confidence": "Low",
+      "n": 14
+    },
+    {
+      "claim": "Most requested skills: Communication (100%), Customer Service (100%), Welding (100%).",
+      "stat_ids": [
+        "skill:communication",
+        "skill:customer-service",
+        "skill:welding"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    },
+    {
+      "claim": "Top hiring employer is Contoso (synthetic) with 2 postings; the top 5 employers hold 57% of postings.",
+      "stat_ids": [
+        "employer:contoso-synthetic",
+        "top5_employer_share"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    }
+  ],
+  "recommendations": {
+    "job_title": "Underwater Welder",
+    "salary_band": "£56k – £73k per year",
+    "salary_band_note": "Middle 50% of 8 postings that state pay; Adzuna estimates excluded.",
+    "top_skills": [
+      "Communication",
+      "Customer Service",
+      "Welding"
+    ],
+    "jd_opener": "Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Communication, Customer Service, Welding."
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "posting freshness: many new ads: employers are hiring now.",
+    "signals": [
+      {
+        "name": "Posting freshness",
+        "value": "43% posted in the last 7 days",
+        "points": 1,
+        "why": "Many new ads: employers are hiring now"
+      },
+      {
+        "name": "Employer competition",
+        "value": "11 employers, top 5 hold 57%",
+        "points": 0,
+        "why": "Mixed employer base"
+      },
+      {
+        "name": "Seniority asked",
+        "value": "Mostly mid-level or mixed",
+        "points": 0,
+        "why": "Neutral"
+      },
+      {
+        "name": "Demand volume",
+        "value": "14 relevant postings",
+        "points": 0,
+        "why": "Thin data: low demand or a niche role; treat with care"
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Pay reported in GBP, annualised",
+      "All seniority levels included"
+    ],
+    "search_plan": {
+      "title_variants": [
+        "Underwater Welder",
+        "Welder"
+      ],
+      "where": "Scotland",
+      "country": "gb",
+      "distance_km": 50,
+      "max_days_old": 60,
+      "target_postings": 150,
+      "broader_where": "Scotland",
+      "broader_titles": [
+        "Welder"
+      ]
+    },
+    "searches": [
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Scotland",
+        "returned": 9,
+        "new": 9,
+        "total_available": 9,
+        "error": null
+      },
+      {
+        "query": "Welder",
+        "where": "Scotland",
+        "returned": 9,
+        "new": 9,
+        "total_available": 9,
+        "error": null
+      }
+    ],
+    "broaden_steps": [
+      {
+        "rung": 1,
+        "action": "widened date window to 60 days and radius to 50 km",
+        "relevant_before": 0
+      },
+      {
+        "rung": 2,
+        "action": "added titles ['Welder'] and widened area from 'Aberdeen' to 'Scotland'",
+        "relevant_before": 0
+      }
+    ],
+    "postings_fetched": 14,
+    "postings_relevant": 14,
+    "postings_analysed": 14,
+    "data_source": "SYNTHETIC offline data (not real postings)",
+    "llm": "stub (offline heuristics, no LLM was called)",
+    "errors": [],
+    "brief_attempts": 1,
+    "verifier": "passed (offline template brief)"
+  },
+  "stats": {
+    "relevant_postings": {
+      "id": "relevant_postings",
+      "label": "Relevant postings analysed",
+      "value": 14.0,
+      "display": "14",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "3b6af622bb",
+        "c394493c67",
+        "d1ff017f29",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fetched_postings": {
+      "id": "fetched_postings",
+      "label": "Postings fetched (after de-duplication)",
+      "value": 14.0,
+      "display": "14",
+      "n": 14,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "window_days": {
+      "id": "window_days",
+      "label": "Search window (days)",
+      "value": 60.0,
+      "display": "60 days",
+      "n": 14,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fresh_7d_share": {
+      "id": "fresh_7d_share",
+      "label": "Share posted in the last 7 days",
+      "value": 42.9,
+      "display": "43%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461"
+      ],
+      "alt_values": [
+        6.0
+      ],
+      "consistent": true
+    },
+    "fresh_30d_share": {
+      "id": "fresh_30d_share",
+      "label": "Share posted in the last 30 days",
+      "value": 85.7,
+      "display": "86%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "3b6af622bb",
+        "c394493c67"
+      ],
+      "alt_values": [
+        12.0
+      ],
+      "consistent": true
+    },
+    "distinct_employers": {
+      "id": "distinct_employers",
+      "label": "Distinct hiring employers",
+      "value": 11.0,
+      "display": "11",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "3b6af622bb",
+        "c394493c67",
+        "d1ff017f29",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "top5_employer_share": {
+      "id": "top5_employer_share",
+      "label": "Share of postings from the top 5 employers",
+      "value": 57.1,
+      "display": "57%",
+      "n": 14,
+      "posting_ids": [
+        "dbdc8d1db3",
+        "c394493c67",
+        "4a36cdc21b",
+        "3b6af622bb",
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "680e4b8af5",
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        8.0
+      ],
+      "consistent": true
+    },
+    "employer:contoso-synthetic": {
+      "id": "employer:contoso-synthetic",
+      "label": "Postings from Contoso (synthetic)",
+      "value": 2.0,
+      "display": "2",
+      "n": 14,
+      "posting_ids": [
+        "dbdc8d1db3",
+        "c394493c67"
+      ],
+      "alt_values": [
+        14.3
+      ],
+      "consistent": true
+    },
+    "employer:fourth-coffee-synthetic": {
+      "id": "employer:fourth-coffee-synthetic",
+      "label": "Postings from Fourth Coffee (synthetic)",
+      "value": 2.0,
+      "display": "2",
+      "n": 14,
+      "posting_ids": [
+        "4a36cdc21b",
+        "3b6af622bb"
+      ],
+      "alt_values": [
+        14.3
+      ],
+      "consistent": true
+    },
+    "employer:northwind-synthetic": {
+      "id": "employer:northwind-synthetic",
+      "label": "Postings from Northwind (synthetic)",
+      "value": 2.0,
+      "display": "2",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80"
+      ],
+      "alt_values": [
+        14.3
+      ],
+      "consistent": true
+    },
+    "employer:adatum-synthetic": {
+      "id": "employer:adatum-synthetic",
+      "label": "Postings from Adatum (synthetic)",
+      "value": 1.0,
+      "display": "1",
+      "n": 14,
+      "posting_ids": [
+        "680e4b8af5"
+      ],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "employer:blue-yonder-retail-synthetic": {
+      "id": "employer:blue-yonder-retail-synthetic",
+      "label": "Postings from Blue Yonder Retail (synthetic)",
+      "value": 1.0,
+      "display": "1",
+      "n": 14,
+      "posting_ids": [
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "employer:fabrikam-synthetic": {
+      "id": "employer:fabrikam-synthetic",
+      "label": "Postings from Fabrikam (synthetic)",
+      "value": 1.0,
+      "display": "1",
+      "n": 14,
+      "posting_ids": [
+        "7f96afe906"
+      ],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "employer:litware-synthetic": {
+      "id": "employer:litware-synthetic",
+      "label": "Postings from Litware (synthetic)",
+      "value": 1.0,
+      "display": "1",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670"
+      ],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "employer:lumen-labs-synthetic": {
+      "id": "employer:lumen-labs-synthetic",
+      "label": "Postings from Lumen Labs (synthetic)",
+      "value": 1.0,
+      "display": "1",
+      "n": 14,
+      "posting_ids": [
+        "4e0707128f"
+      ],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "pay_disclosed_share": {
+      "id": "pay_disclosed_share",
+      "label": "Share of postings that state pay (Adzuna estimates excluded)",
+      "value": 57.1,
+      "display": "57%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "dbdc8d1db3",
+        "4652b15461",
+        "7f96afe906",
+        "680e4b8af5",
+        "3b6af622bb",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        8.0
+      ],
+      "consistent": true
+    },
+    "pay_median": {
+      "id": "pay_median",
+      "label": "Median annual pay (GBP)",
+      "value": 64500.0,
+      "display": "£64k",
+      "n": 8,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "dbdc8d1db3",
+        "4652b15461",
+        "7f96afe906",
+        "680e4b8af5",
+        "3b6af622bb",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_p25": {
+      "id": "pay_p25",
+      "label": "25th percentile annual pay (GBP)",
+      "value": 55625.0,
+      "display": "£56k",
+      "n": 8,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "dbdc8d1db3",
+        "4652b15461",
+        "7f96afe906",
+        "680e4b8af5",
+        "3b6af622bb",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_p75": {
+      "id": "pay_p75",
+      "label": "75th percentile annual pay (GBP)",
+      "value": 73375.0,
+      "display": "£73k",
+      "n": 8,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "dbdc8d1db3",
+        "4652b15461",
+        "7f96afe906",
+        "680e4b8af5",
+        "3b6af622bb",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "skill:communication": {
+      "id": "skill:communication",
+      "label": "Postings asking for Communication",
+      "value": 100.0,
+      "display": "100%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "3b6af622bb",
+        "4652b15461",
+        "4a36cdc21b",
+        "4e0707128f",
+        "51ea286349",
+        "680e4b8af5",
+        "7f96afe906",
+        "8e35ce3b80",
+        "8e6e4ca51b",
+        "a4dcdc68d3",
+        "c394493c67",
+        "d1ff017f29",
+        "dbdc8d1db3"
+      ],
+      "alt_values": [
+        14.0
+      ],
+      "consistent": true
+    },
+    "skill:customer-service": {
+      "id": "skill:customer-service",
+      "label": "Postings asking for Customer Service",
+      "value": 100.0,
+      "display": "100%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "3b6af622bb",
+        "4652b15461",
+        "4a36cdc21b",
+        "4e0707128f",
+        "51ea286349",
+        "680e4b8af5",
+        "7f96afe906",
+        "8e35ce3b80",
+        "8e6e4ca51b",
+        "a4dcdc68d3",
+        "c394493c67",
+        "d1ff017f29",
+        "dbdc8d1db3"
+      ],
+      "alt_values": [
+        14.0
+      ],
+      "consistent": true
+    },
+    "skill:welding": {
+      "id": "skill:welding",
+      "label": "Postings asking for Welding",
+      "value": 100.0,
+      "display": "100%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "3b6af622bb",
+        "4652b15461",
+        "4a36cdc21b",
+        "4e0707128f",
+        "51ea286349",
+        "680e4b8af5",
+        "7f96afe906",
+        "8e35ce3b80",
+        "8e6e4ca51b",
+        "a4dcdc68d3",
+        "c394493c67",
+        "d1ff017f29",
+        "dbdc8d1db3"
+      ],
+      "alt_values": [
+        14.0
+      ],
+      "consistent": true
+    },
+    "seniority:mid": {
+      "id": "seniority:mid",
+      "label": "Share at mid level",
+      "value": 100.0,
+      "display": "100%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "3b6af622bb",
+        "c394493c67",
+        "d1ff017f29",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        14.0
+      ],
+      "consistent": true
+    },
+    "work_mode:unspecified": {
+      "id": "work_mode:unspecified",
+      "label": "Share unspecified",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "4e0707128f",
+        "680e4b8af5",
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        4.0
+      ],
+      "consistent": true
+    },
+    "work_mode:remote": {
+      "id": "work_mode:remote",
+      "label": "Share remote",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "8e35ce3b80",
+        "0d8d9f2670"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "work_mode:onsite": {
+      "id": "work_mode:onsite",
+      "label": "Share onsite",
+      "value": 21.4,
+      "display": "21%",
+      "n": 14,
+      "posting_ids": [
+        "dbdc8d1db3",
+        "3b6af622bb",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        3.0
+      ],
+      "consistent": true
+    },
+    "work_mode:hybrid": {
+      "id": "work_mode:hybrid",
+      "label": "Share hybrid",
+      "value": 35.7,
+      "display": "36%",
+      "n": 14,
+      "posting_ids": [
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "c394493c67"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    }
+  }
+}

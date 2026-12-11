@@ -1,0 +1,6 @@
+.venv
+.scout
+runs
+.env
+*.pdf
+.git

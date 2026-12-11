@@ -1,0 +1,49 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_prefs(load_prefs)
+	assess_clarity(assess_clarity)
+	clarify(clarify)
+	plan_search(plan_search)
+	review_plan(review_plan)
+	scout(scout)
+	tools(tools<hr/><small><em>__tools = count_postings, search_jobs</em></small>)
+	screen(screen)
+	broaden(broaden)
+	extract_batch(extract_batch)
+	compute_stats(compute_stats)
+	write_brief(write_brief)
+	verify_brief(verify_brief)
+	finalize(finalize)
+	save_prefs(save_prefs)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_prefs;
+	assess_clarity -.-> clarify;
+	assess_clarity -.-> plan_search;
+	broaden --> scout;
+	clarify --> assess_clarity;
+	compute_stats --> write_brief;
+	extract_batch --> compute_stats;
+	finalize --> save_prefs;
+	load_prefs --> assess_clarity;
+	plan_search --> review_plan;
+	review_plan --> scout;
+	scout -.-> screen;
+	scout -.-> tools;
+	screen -.-> broaden;
+	screen -.-> compute_stats;
+	screen -.-> extract_batch;
+	tools -.-> scout;
+	tools -.-> screen;
+	verify_brief -.-> finalize;
+	verify_brief -.-> write_brief;
+	write_brief --> verify_brief;
+	save_prefs --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

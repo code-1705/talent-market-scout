@@ -15,27 +15,90 @@ import re
 import sys
 import uuid
 from pathlib import Path
+from typing import Callable
 
-
-def _ask(prompt: str, options: list[str]) -> str:
-    if options:
-        for i, o in enumerate(options, 1):
-            print(f"     {i}. {o}")
-    a = input(f"   > {prompt} ").strip()
-    if a.isdigit() and options and 1 <= int(a) <= len(options):
-        return options[int(a) - 1]
-    return a
+AnswerFn = Callable[[dict], str]
 
 
 def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 
 
+def interactive_answer(q: dict) -> str:
+    for i, o in enumerate(q.get("options") or [], 1):
+        print(f"     {i}. {o}")
+    a = input(f"   > {q['question']} ").strip()
+    opts = q.get("options") or []
+    if a.isdigit() and 1 <= int(a) <= len(opts):
+        return opts[int(a) - 1]
+    return a
+
+
+def run(request: str, *, answer: AnswerFn, auto_approve: bool = True, approve_plan: Callable[[dict], dict] | None = None, out: Path | None = None, user: str = "default", quiet: bool = False) -> Path:
+    """Run one request end to end. `answer(question) -> str` answers clarifying questions."""
+    from langgraph.types import Command
+
+    from scout import llm
+    from scout.graph import make_app
+
+    say = (lambda *a: None) if quiet else print
+    app = make_app(persistent=True)
+    tid = str(uuid.uuid4())
+    cfg = {"configurable": {"thread_id": tid, "user_id": user}, "recursion_limit": 80}
+    transcript = [f"# Transcript: {request}", "", f"- LLM: {llm.describe()}", ""]
+    asked = False
+    inp: object = {"raw_request": request, "auto_approve": auto_approve}
+    while True:
+        paused = None
+        for chunk in app.stream(inp, cfg, stream_mode="updates"):
+            for node, upd in chunk.items():
+                if node == "__interrupt__":
+                    paused = upd[0].value
+                elif node == "tools" and upd:
+                    parts = upd if isinstance(upd, list) else [upd]  # one update per tool call
+                    for m in [m for u in parts if isinstance(u, dict) for m in u.get("messages", [])]:
+                        say(f"  [search] {m.content}")
+                else:
+                    say(f"- {node}")
+        if not paused:
+            break
+        if paused["type"] == "clarify":
+            asked = True
+            say(f"\n? The agent needs to know more (round {paused['round']}):")
+            transcript.append(f"## Clarifying questions (round {paused['round']})")
+            if paused.get("issues"):
+                transcript.append("_Why: " + "; ".join(paused["issues"]) + "_")
+            answers = {}
+            for q in paused["questions"]:
+                a = answer(q)
+                say(f"   Q: {q['question']}\n   A: {a}")
+                answers[q["id"]] = a
+                transcript += [f"- **Q:** {q['question']}" + (f" _(options: {', '.join(q['options'])})_" if q.get("options") else ""), f"  **A:** {a or '(no answer)'}"]
+            transcript.append("")
+            inp = Command(resume=answers)
+        else:  # review_plan
+            plan = paused["plan"]
+            decision = approve_plan(plan) if approve_plan else {"action": "approve"}
+            transcript += ["## Search plan review", "", "```json", json.dumps(plan, indent=1), "```", f"Decision: {decision['action']}", ""]
+            inp = Command(resume=decision)
+
+    state = app.get_state(cfg).values
+    brief, md = state["brief"], state["markdown"]
+    out = out or Path("runs") / f"{slugify(request)}-{tid[:6]}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "brief.json").write_text(brief.model_dump_json(indent=2), encoding="utf-8")
+    (out / "brief.md").write_text(md, encoding="utf-8")
+    if not asked:
+        transcript.append("No clarifying questions were asked: the request was clear enough to search.")
+    (out / "transcript.md").write_text("\n".join(transcript) + "\n", encoding="utf-8")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="scout", description="Talent Market Scout: hiring request -> market brief")
     ap.add_argument("request", help='e.g. "Data Analyst, Bangalore"')
-    ap.add_argument("--auto-approve", action="store_true", help="skip the plan review pause")
-    ap.add_argument("--answers", nargs="*", default=[], metavar="ID=ANSWER", help="pre-filled answers to clarifying questions (non-interactive)")
+    ap.add_argument("--review-plan", action="store_true", help="pause to approve or edit the search plan")
+    ap.add_argument("--answers", nargs="*", default=[], metavar="ID=ANSWER", help="pre-filled answers to clarifying questions by question id (non-interactive)")
     ap.add_argument("--offline", action="store_true", help="synthetic jobs data and no LLM (no keys needed)")
     ap.add_argument("--chaos", type=float, default=None, help="probability of an injected jobs-API failure, 0..1")
     ap.add_argument("--out", default=None, help="folder to write brief.json, brief.md, transcript.md")
@@ -52,72 +115,30 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:
         pass
 
-    from langgraph.types import Command
-
     from scout import llm
     from scout.config import settings
-    from scout.graph import make_app
 
     s = settings()
     print(f"LLM: {llm.describe()} | jobs data: {'SYNTHETIC offline' if s.use_offline_jobs else 'Adzuna live'}" + (f" | chaos {s.chaos:.0%}" if s.chaos else ""))
     if s.use_offline_jobs and not args.offline:
         print("  (no ADZUNA_APP_ID/ADZUNA_APP_KEY found, using synthetic data)")
     if s.use_stub_llm and not args.offline:
-        print("  (no ANTHROPIC_API_KEY found, using offline heuristics instead of Claude)")
+        print("  (no ANTHROPIC_API_KEY found, using offline rules instead of Claude)")
 
     prefilled = dict(a.split("=", 1) for a in args.answers if "=" in a)
-    app = make_app(persistent=True)
-    cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "user_id": args.user}, "recursion_limit": 80}
-    transcript = [f"# Transcript: {args.request}", "", f"- LLM: {llm.describe()}", ""]
-    inp: object = {"raw_request": args.request, "auto_approve": args.auto_approve}
 
-    while True:
-        interrupted = None
-        for chunk in app.stream(inp, cfg, stream_mode="updates"):
-            for node, upd in chunk.items():
-                if node == "__interrupt__":
-                    interrupted = upd[0].value
-                elif node == "tools" and upd:
-                    parts = upd if isinstance(upd, list) else [upd]  # one update per tool call
-                    msgs = [m for u in parts if isinstance(u, dict) for m in u.get("messages", [])]
-                    for m in msgs:
-                        print(f"  [search] {m.content}")
-                else:
-                    print(f"- {node}")
-        if not interrupted:
-            break
-        if interrupted["type"] == "clarify":
-            print(f"\n? The agent needs to know more (round {interrupted['round']}):")
-            answers = {}
-            transcript.append(f"## Clarifying questions (round {interrupted['round']})")
-            for q in interrupted["questions"]:
-                a = prefilled.get(q["id"]) or (_ask(q["question"], q["options"]) if sys.stdin.isatty() else "")
-                if q["id"] in prefilled:
-                    print(f"   > {q['question']} {a}")
-                answers[q["id"]] = a
-                transcript += [f"- **Q:** {q['question']}", f"  **A:** {a or '(no answer)'}"]
-            transcript.append("")
-            inp = Command(resume=answers)
-        elif interrupted["type"] == "review_plan":
-            plan = interrupted["plan"]
-            print("\n? Search plan:\n" + json.dumps(plan, indent=2))
-            a = input("   Approve? [Y/n/edit as JSON] ").strip() if sys.stdin.isatty() else "y"
-            if a.startswith("{"):
-                inp = Command(resume={"action": "edit", "plan": json.loads(a)})
-            else:
-                inp = Command(resume={"action": "approve"})
-            transcript += ["## Search plan review", "", "```json", json.dumps(plan, indent=1), "```", f"Decision: {'edited' if a.startswith('{') else 'approved'}", ""]
+    def answer(q: dict) -> str:
+        if q["id"] in prefilled:
+            return prefilled[q["id"]]
+        return interactive_answer(q) if sys.stdin.isatty() else ""
 
-    state = app.get_state(cfg).values
-    brief, md = state["brief"], state["markdown"]
-    out = Path(args.out) if args.out else Path("runs") / f"{slugify(args.request)}-{cfg['configurable']['thread_id'][:6]}"
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "brief.json").write_text(brief.model_dump_json(indent=2), encoding="utf-8")
-    (out / "brief.md").write_text(md, encoding="utf-8")
-    if len(transcript) == 4:
-        transcript.append("No clarifying questions were asked: the request was clear.")
-    (out / "transcript.md").write_text("\n".join(transcript) + "\n", encoding="utf-8")
-    print("\n" + md)
+    def approve(plan: dict) -> dict:
+        print("\n? Search plan:\n" + json.dumps(plan, indent=2))
+        a = input("   Approve? [Enter = yes, or paste edited fields as JSON] ").strip() if sys.stdin.isatty() else ""
+        return {"action": "edit", "plan": json.loads(a)} if a.startswith("{") else {"action": "approve"}
+
+    out = run(args.request, answer=answer, auto_approve=not args.review_plan, approve_plan=approve, out=Path(args.out) if args.out else None, user=args.user)
+    print("\n" + (out / "brief.md").read_text(encoding="utf-8"))
     print(f"Saved to {out}/")
     return 0
 

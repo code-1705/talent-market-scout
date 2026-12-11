@@ -1,0 +1,174 @@
+# Talent Market Scout
+
+A LangGraph agent that turns a hiring request ("Data Analyst, Bangalore") into a short, evidence-backed talent
+market brief: how many jobs are open, what they pay, which skills employers want, and how hard the role will be to
+fill. If the request is unclear, it asks first. **Every number in the brief links back to the job postings it came from.**
+
+## The one idea
+
+> **The LLM reads. Python counts. The LLM writes. Python checks.**
+
+LLMs are good at reading messy postings and writing clear prose, and bad at arithmetic. So:
+
+1. Claude **extracts facts per posting** (skills, seniority, work mode, pay period), in parallel batches.
+2. Plain Python **computes every statistic**: counts, median and middle 50% of pay, skill shares, employer concentration.
+   Each statistic gets an id and the list of postings behind it.
+3. Claude **writes the brief** from that stats table only, citing the stat ids it uses.
+4. A **verifier** checks every number in the draft against the table. A mismatch sends the draft back with the
+   exact problems (once); if it still fails, a deterministic template brief is used instead. Confidence tags and the
+   hiring outlook are set by rules, not by the model.
+
+The result: brief claim → stat id → posting ids → Adzuna links. The dashboard makes that chain clickable.
+
+## What it looks like
+
+- **Dashboard** with a **New brief** button that opens a voice panel. Say the request; the agent reads its
+  questions aloud and listens for the answers (browser speech, Chrome/Edge). Typing works everywhere.
+- The search plan appears as a card to approve or edit before anything is fetched.
+- The brief fills in **live** while the agent works.
+- **Click any number** (median pay, a skill bar, an employer, an insight) to see the postings behind it.
+- A **job ad opener** a recruiter can paste, built and checked like every other number.
+- Download as JSON or Markdown.
+
+## Quick start
+
+```bash
+git clone https://github.com/code-1705/talent-market-scout && cd talent-market-scout
+uv sync
+uv run scout "Data Analyst, Bangalore" --offline      # no keys needed: synthetic data, rules instead of Claude
+```
+
+For real runs, copy `.env.example` to `.env` and add `ANTHROPIC_API_KEY` and a free Adzuna key
+(`ADZUNA_APP_ID`, `ADZUNA_APP_KEY` from https://developer.adzuna.com). Then:
+
+```bash
+uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
+uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
+uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
+uv run pytest                                         # 41 tests, all offline
+```
+
+Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
+`--offline` forces synthetic data and no LLM. Without keys the agent switches to offline mode by itself and says so
+on screen and in the brief.
+
+## The graph
+
+```mermaid
+graph TD
+    START([start]) --> load_prefs
+    load_prefs --> assess_clarity
+    assess_clarity -. unclear .-> clarify[["clarify ⏸ interrupt()"]]
+    clarify --> assess_clarity
+    assess_clarity -. clear .-> plan_search
+    plan_search --> review_plan[["review_plan ⏸ interrupt()"]]
+    review_plan --> scout
+    scout -. tool calls .-> tools["tools: count_postings, search_jobs"]
+    tools -. under step limit .-> scout
+    scout -. done .-> screen
+    tools -. step limit .-> screen
+    screen -. "too few, < 2 retries" .-> broaden
+    broaden --> scout
+    screen -. "enough (Send × N)" .-> extract_batch
+    screen -. none relevant .-> compute_stats
+    extract_batch --> compute_stats
+    compute_stats --> write_brief
+    write_brief --> verify_brief
+    verify_brief -. "numbers wrong, retry once" .-> write_brief
+    verify_brief -. ok .-> finalize
+    finalize --> save_prefs --> END([end])
+```
+
+| Node | What it does | LLM? |
+|---|---|---|
+| `load_prefs` | Reads saved currency/country for this user from the LangGraph **Store** (long-term memory) | – |
+| `assess_clarity` | Parses the request (+ answers so far) into `HiringRequest`; decides whether to ask | Claude |
+| `clarify` | **Pause 1**: `interrupt()` with 1–3 questions; resumed with `Command(resume=answers)` | – |
+| `plan_search` | Title variants, place, radius, date window, fallback area/titles | Claude |
+| `review_plan` | **Pause 2**: approve or edit the plan before any API call (skippable) | – |
+| `scout` ⇄ `tools` | The model decides which tool calls to make (probe counts, fetch, in parallel), bounded to 6 turns | Claude + tools |
+| `screen` | Removes re-posts, then judges relevance on **unique titles** (60 titles, not 300 postings) | Claude |
+| `broaden` | Widen dates and radius, then titles and area. At most twice | – |
+| `extract_batch` × N | Per-posting facts in batches of 25, **in parallel via `Send`** | Claude |
+| `compute_stats` | Every number, in Python | – |
+| `write_brief` | Draft from the stats table, citing stat ids | Claude |
+| `verify_brief` | Checks every number against the table | – |
+| `finalize` / `save_prefs` | Assemble the brief + Markdown; remember preferences | – |
+
+### Routing decisions (all conditional edges in the graph)
+
+1. **Request clear?** `assess_clarity → clarify | plan_search`. After 2 rounds of vague answers it stops asking,
+   takes the most likely reading and records it as an assumption.
+2. **Enough postings?** `screen → broaden | extract_batch (Send) | compute_stats`. "Enough" = 30 *relevant* postings
+   (not raw hits). At most 2 broadening steps, then continue and say so in the brief.
+3. **Numbers correct?** `verify_brief → write_brief | finalize`.
+
+### State
+
+Defined in [`src/scout/state.py`](src/scout/state.py), every field commented. In short: the request and its
+clarification log; the plan; the scout's own message list; `postings` keyed by Adzuna id (a merge reducer, so
+de-duplication across searches is free); the relevant ids; per-posting `facts` (an add reducer, so the parallel
+batches merge without coordination); the stats table; the draft and the final brief; and `errors` for anything handled.
+
+### Design decisions worth knowing
+
+- **Tools write to state.** `search_jobs` returns a `Command` that puts postings straight into state; the model
+  sees one summary line per search. Hundreds of postings never enter its context.
+- **Adzuna's predicted salaries are excluded.** Adzuna fills in an *estimated* salary when a posting has none
+  (`salary_is_predicted=1`). Counting those would inflate "share that disclose pay" and pull the median toward
+  Adzuna's own model.
+- **Pay is normalised in Python**: period from the posting text when stated, otherwise from magnitude with
+  per-currency thresholds (USD 45 → hourly); annualised; implausible values dropped and counted.
+- **Skills** are counted once per posting, with spelling variants merged ("Postgres" → "PostgreSQL").
+- **Confidence tags** (rules in [`confidence.py`](src/scout/analysis/confidence.py)): High needs ≥30 postings and
+  consistent evidence (pay IQR/median ≤ 0.5, skill share ≥ 25%); Medium ≥10; Low below. An insight takes the weakest
+  tag of the stats it cites.
+- **Hiring outlook** is a scorecard of proxies (posting freshness, employer spread, seniority asked, volume, pay spread)
+  shown in the brief, so a CSM can see why and disagree ([`outlook.py`](src/scout/analysis/outlook.py)).
+- **Structured output** uses Claude's native JSON-schema mode (`with_structured_output(..., method="json_schema")`).
+  Current Claude models reject forced tool choice, which LangChain's default method needs. A schema error is retried
+  once with the error shown to the model; then a rule-based fallback takes over.
+- **Failures never crash a run**: jobs-API calls retry with exponential backoff (429/5xx/timeouts), then the error is
+  recorded and the run continues with what it has; every LLM step has a deterministic fallback.
+- **Checkpointer is SQLite**, so a paused run survives a server restart or a browser refresh.
+
+## Repository layout
+
+```
+src/scout/
+  graph.py         the StateGraph; read this first
+  state.py         typed state, every field explained
+  schemas.py       all Pydantic models (LLM outputs and the brief)
+  nodes/           intake.py · search.py · analyse.py · write.py
+  tools/           jobs.py (LangChain @tool) · adzuna.py (client, retries, cache, chaos) · synthetic.py
+  analysis/        salary.py · skills.py · demand.py · confidence.py · outlook.py · stats.py  (pure Python)
+  verify.py        the number checker
+  brief.py         final assembly, Markdown, template fallback
+  prompts.py       all prompt text
+  offline.py       rule-based stand-ins for each LLM step (offline mode and fallbacks)
+  api.py · cli.py  dashboard server and command line
+web/               dashboard: index.html, app.js, style.css (no build step)
+scripts/           make_samples.py · scorecard.py
+samples/           sample runs (brief.json, brief.md, transcript.md)
+docs/WRITEUP.md    one-page write-up
+```
+
+## Samples
+
+`samples/01_clear_data-analyst-bangalore`, `samples/02_ambiguous_engineer-texas` (shows the clarifying questions),
+`samples/03_niche_underwater-welder-aberdeen` (shows broadening and the thin-evidence path). Regenerate with
+`uv run python scripts/make_samples.py`. `samples/offline/` holds the same three runs on synthetic data for reference.
+
+## Known limitations
+
+- **Adzuna descriptions are cut to ~500 characters**, so skill counts are a lower bound; skills further down a
+  posting are missed. Skill insights rarely reach High confidence for this reason.
+- **Postings measure demand, not supply.** The hiring outlook uses demand-side proxies; it has not been validated
+  against real time-to-hire data.
+- **Near-duplicate rule** (same title + employer + place = one job) can merge two genuine openings at one employer.
+- **Pay period inference** by magnitude can misread unusual figures; the plausibility band only catches the worst.
+- **Relevance screening** is an LLM judgement at the edges ("Analytics Engineer" for "Data Analyst").
+- **Coverage** follows Adzuna's 19 countries; elsewhere the agent asks for a supported location.
+- **Voice** needs a Chromium browser and mic permission; typing is the fallback.
+- Offline mode uses **synthetic data and rules**, only for trying the app and for tests. Run notes always state the
+  data source and whether an LLM was used.
