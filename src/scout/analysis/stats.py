@@ -2,14 +2,26 @@
 
 from __future__ import annotations
 
+import math
 import re
-from collections import Counter
-from datetime import date
+import statistics
+from collections import Counter, defaultdict
+from datetime import date, timedelta
 
 from scout.analysis import countries, demand, outlook, salary, skills
-from scout.schemas import EmployerCount, MarketStats, Posting, PostingFacts, SkillCount, Stat
+from scout.schemas import Bucket, EmployerCount, LevelPay, MarketStats, Posting, PostingFacts, SkillCount, Stat, TitleCount
 
 SENIOR = {"senior", "lead"}
+LEVELS = ["intern", "junior", "mid", "senior", "lead"]
+
+
+def _nice_step(span: float, bins: int = 12) -> float:
+    raw = span / bins if span > 0 else 1
+    exp = 10 ** math.floor(math.log10(raw))
+    for f in (1, 2, 2.5, 5, 10):
+        if raw <= f * exp:
+            return f * exp
+    return 10 * exp
 JUNIOR = {"intern", "junior"}
 
 
@@ -88,7 +100,8 @@ def compute_stats(
         share = len(pids) / analysed if analysed else 0
         sid = f"skill:{slug(name)}"
         add(Stat(id=sid, label=f"Postings asking for {name}", value=_pct(share), display=f"{share:.0%}", n=analysed, posting_ids=sorted(pids), alt_values=[len(pids)], consistent=share >= 0.25))
-        skill_counts.append(SkillCount(skill=name, count=len(pids), share=share, stat_id=sid))
+        tier = "must-have" if share >= 0.5 else ("common" if share >= 0.25 else "differentiator")
+        skill_counts.append(SkillCount(skill=name, count=len(pids), share=share, stat_id=sid, tier=tier))
 
     # ---- seniority & work mode
     sen = Counter(f.seniority for f in fact_by_id.values())
@@ -99,6 +112,61 @@ def compute_stats(
     for m, cnt in mode.items():
         pids = [pid for pid, f in fact_by_id.items() if f.work_mode == m]
         add(Stat(id=f"work_mode:{m}", label=f"Share {m}", value=_pct(cnt / analysed), display=f"{cnt / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[cnt]))
+
+    # ---- pay distribution (histogram) and pay by seniority
+    hist: list[Bucket] = []
+    if len(pay_res.points) >= 3:
+        lo_v, hi_v = min(p.annual for p in pay_res.points), max(p.annual for p in pay_res.points)
+        step = _nice_step(hi_v - lo_v)
+        start = math.floor(lo_v / step) * step
+        nb = min(16, max(1, math.ceil((hi_v - start) / step + 1e-9)))
+        for b in range(nb):
+            lo, hi = start + b * step, start + (b + 1) * step
+            pids = [p.posting_id for p in pay_res.points if lo <= p.annual < hi or (b == nb - 1 and p.annual == hi)]
+            hist.append(Bucket(label=f"{countries.format_money(lo, country)}–{countries.format_money(hi, country)}", count=len(pids), posting_ids=pids, lo=lo, hi=hi))
+    by_level: list[LevelPay] = []
+    level_of = {pid: f.seniority for pid, f in fact_by_id.items()}
+    grouped: dict[str, list] = defaultdict(list)
+    for pt in pay_res.points:
+        grouped[level_of.get(pt.posting_id, "unspecified")].append(pt)
+    for level in LEVELS:
+        pts = grouped.get(level, [])
+        if len(pts) >= 3:
+            med = statistics.median(p.annual for p in pts)
+            sid = f"pay_median:{level}"
+            add(Stat(id=sid, label=f"Median annual pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=[p.posting_id for p in pts], consistent=len(pts) >= 10))
+            by_level.append(LevelPay(level=level, median=med, n=len(pts), stat_id=sid))
+
+    # ---- postings per week (newest week last)
+    weeks = max(1, window_days // 7)  # full weeks only, so the oldest bar is not a misleading partial week
+    ages = {p.id: demand.posting_age_days(p, today) for p in relevant}
+    weekly: list[Bucket] = []
+    for w in reversed(range(weeks)):
+        pids = [pid for pid, a in ages.items() if a is not None and 7 * w <= a < 7 * (w + 1)]
+        start_d = today - timedelta(days=7 * w + 6)
+        weekly.append(Bucket(label=start_d.strftime("%d %b").lstrip("0"), count=len(pids), posting_ids=pids))
+
+    # ---- most used job titles (evidence for the suggested title)
+    # Group by core title: seniority words and bracketed/after-dash extras removed, so "Senior Data Analyst" and
+    # "Data Analyst - Marketing" both count as "Data Analyst". Display uses the most common original casing.
+    title_ids: dict[str, list[str]] = defaultdict(list)
+    shown: dict[str, Counter] = defaultdict(Counter)
+    for p in relevant:
+        core = re.split(r"\s[-–|(/,]\s?|\s*\(", p.title)[0]
+        core = re.sub(r"\b(senior|sr\.?|junior|jr\.?|lead|principal|staff|head of|associate|entry[- ]level|graduate|trainee|intern|i{1,3}|[1-3])\b", " ", core, flags=re.I)
+        core = re.sub(r"\s+", " ", core).strip() or p.title.strip()
+        title_ids[core.lower()].append(p.id)
+        shown[core.lower()][core] += 1
+    titles = []
+    for key, pids in sorted(title_ids.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]:
+        t = shown[key].most_common(1)[0][0]
+        sid = f"title:{slug(t)}"
+        add(Stat(id=sid, label=f"Postings titled '{t}' (any level)", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
+        titles.append(TitleCount(title=t, count=len(pids), stat_id=sid))
+
+    flex = [pid for pid, f in fact_by_id.items() if f.work_mode in ("remote", "hybrid")]
+    if analysed:
+        add(Stat(id="flexible_share", label="Share offering remote or hybrid work", value=_pct(len(flex) / analysed), display=f"{len(flex) / analysed:.0%}", n=analysed, posting_ids=flex, alt_values=[len(flex)]))
 
     known = sum(v for k, v in sen.items() if k != "unspecified")
     senior_share = sum(sen[k] for k in SENIOR) / known if known else 0.0
@@ -115,6 +183,11 @@ def compute_stats(
         pay=pay,
         seniority_mix=dict(sen),
         work_mode_mix=dict(mode),
+        pay_histogram=hist,
+        pay_by_level=by_level,
+        weekly=weekly,
+        titles=titles,
+        n_not_stated=len(pay_res.undisclosed),
         outlook_signals=signals,
         outlook_score=total,
         outlook=rating,

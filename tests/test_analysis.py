@@ -111,3 +111,22 @@ def test_stats_every_number_has_ids_and_postings():
 def test_stats_with_no_postings_does_not_crash():
     st = compute_stats([], 0, [], "gb", 30)
     assert st.relevant == 0 and st.pay.median is None and st.skills == []
+
+
+def test_dashboard_stats_and_actions():
+    """Histogram, pay by level, weekly buckets, titles and actions are all built from traceable stats."""
+    from scout.analysis.stats import compute_stats
+    from scout.brief import actions
+    from scout.offline import facts_for
+    from scout.tools import adzuna
+
+    posts = adzuna.search("in", "Data Analyst", "Bangalore", page=1)[1] + adzuna.search("in", "Data Analyst", "Bangalore", page=2)[1]
+    st = compute_stats(posts, len(posts), facts_for(posts).facts, "in", 30)
+    paid = sum(b.count for b in st.pay_histogram)
+    assert paid == st.pay.n_disclosed
+    assert all(b.lo < b.hi for b in st.pay_histogram)
+    assert sum(w.count for w in st.weekly) <= st.relevant
+    assert [lv.level for lv in st.pay_by_level] == sorted([lv.level for lv in st.pay_by_level], key=["intern", "junior", "mid", "senior", "lead"].index)
+    assert st.titles and not any(w in st.titles[0].title.lower() for w in ("senior", "junior", "lead"))
+    for a in actions(st):
+        assert a.stat_ids and all(sid in st.stats for sid in a.stat_ids)

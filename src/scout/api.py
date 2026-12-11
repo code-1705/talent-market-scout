@@ -150,6 +150,15 @@ srv: Server | None = None
 app = FastAPI(title="Talent Market Scout")
 
 
+@app.middleware("http")
+async def no_stale_ui(request, call_next):
+    # The UI has no build step; make browsers re-check it so a new version shows up on reload.
+    resp = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 def server() -> Server:
     global srv
     if srv is None:

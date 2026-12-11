@@ -1,50 +1,70 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-11T21:16:30+00:00",
-  "summary": "There are 14 relevant Underwater Welder postings in Aberdeen from 11 employers. The market reads as competitive.",
+  "generated_at": "2026-12-11T21:48:42+00:00",
+  "summary": "There are 14 relevant Underwater Welder postings in Aberdeen from 11 employers. The market reads as competitive, driven by posting freshness.",
   "insights": [
     {
-      "claim": "14 relevant postings from 11 employers in the last 60 days.",
+      "headline": "Thin demand",
+      "claim": "14 relevant postings from 11 employers in the last 60 days; 43% went up in the last 7 days.",
+      "so_what": "Little market data: treat every number here as directional and confirm with the client.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
-        "window_days"
-      ],
-      "confidence": "Medium",
-      "n": 14
-    },
-    {
-      "claim": "43% of postings went up in the last 7 days.",
-      "stat_ids": [
+        "window_days",
         "fresh_7d_share"
       ],
       "confidence": "Medium",
       "n": 14
     },
     {
-      "claim": "Median stated pay is £64k a year (middle half £56k to £73k); only 57% of postings state pay.",
+      "headline": "Pay centres on £64k",
+      "claim": "Median stated pay is £64k a year; the middle half of offers sits between £56k and £73k.",
+      "so_what": "An offer below the median will look weak next to competing ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
-        "pay_p75",
-        "pay_disclosed_share"
+        "pay_p75"
       ],
       "confidence": "Low",
-      "n": 14
+      "n": 8
     },
     {
-      "claim": "Most requested skills: Communication (100%), Customer Service (100%), Welding (100%).",
+      "headline": "Pay is usually shown",
+      "claim": "57% of postings state pay (Adzuna's own estimates are not counted).",
+      "so_what": "Leaving pay out of the ad would look unusual here.",
       "stat_ids": [
-        "skill:communication",
-        "skill:customer-service",
-        "skill:welding"
+        "pay_disclosed_share"
       ],
       "confidence": "Medium",
       "n": 14
     },
     {
+      "headline": "Welding is the entry ticket",
+      "claim": "Most requested skills: Welding (100%), Communication (100%) and Customer Service (100%).",
+      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
+      "stat_ids": [
+        "skill:welding",
+        "skill:communication",
+        "skill:customer-service"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    },
+    {
+      "headline": "Hybrid is common",
+      "claim": "50% of postings offer remote or hybrid work.",
+      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "stat_ids": [
+        "flexible_share"
+      ],
+      "confidence": "Medium",
+      "n": 14
+    },
+    {
+      "headline": "A few employers dominate",
       "claim": "Top hiring employer is Contoso (synthetic) with 2 postings; the top 5 employers hold 57% of postings.",
+      "so_what": "Know these employers' offers: candidates will compare against them.",
       "stat_ids": [
         "employer:contoso-synthetic",
         "top5_employer_share"
@@ -58,15 +78,50 @@
     "salary_band": "£56k – £73k per year",
     "salary_band_note": "Middle 50% of 8 postings that state pay; Adzuna estimates excluded.",
     "top_skills": [
+      "Welding",
       "Communication",
-      "Customer Service",
-      "Welding"
+      "Customer Service"
     ],
-    "jd_opener": "Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Communication, Customer Service, Welding."
+    "jd_opener": "Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Welding, Communication and Customer Service.",
+    "actions": [
+      {
+        "text": "Offer at least £64k a year to match the market median; £73k puts the offer in the top quarter.",
+        "stat_ids": [
+          "pay_median",
+          "pay_p75"
+        ]
+      },
+      {
+        "text": "Lead the ad with Welding (100%), Communication (100%) and Customer Service (100%).",
+        "stat_ids": [
+          "skill:welding",
+          "skill:communication",
+          "skill:customer-service"
+        ]
+      },
+      {
+        "text": "Advertise as \"Underwater Welder\", the most used title (8 postings).",
+        "stat_ids": [
+          "title:underwater-welder"
+        ]
+      },
+      {
+        "text": "Offer hybrid or remote work if the client can: 50% of competing ads already do.",
+        "stat_ids": [
+          "flexible_share"
+        ]
+      },
+      {
+        "text": "Move fast on good candidates: 11 employers are hiring for this role.",
+        "stat_ids": [
+          "distinct_employers"
+        ]
+      }
+    ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "posting freshness: many new ads: employers are hiring now.",
+    "reason": "Many new ads: employers are hiring now.",
     "signals": [
       {
         "name": "Posting freshness",
@@ -670,6 +725,85 @@
       ],
       "alt_values": [
         5.0
+      ],
+      "consistent": true
+    },
+    "pay_median:mid": {
+      "id": "pay_median:mid",
+      "label": "Median annual pay at mid level (GBP)",
+      "value": 64500.0,
+      "display": "£64k",
+      "n": 8,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "dbdc8d1db3",
+        "4652b15461",
+        "7f96afe906",
+        "680e4b8af5",
+        "3b6af622bb",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "title:underwater-welder": {
+      "id": "title:underwater-welder",
+      "label": "Postings titled 'Underwater Welder' (any level)",
+      "value": 8.0,
+      "display": "8",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4652b15461",
+        "51ea286349",
+        "680e4b8af5",
+        "3b6af622bb",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        57.1
+      ],
+      "consistent": true
+    },
+    "title:welder": {
+      "id": "title:welder",
+      "label": "Postings titled 'Welder' (any level)",
+      "value": 6.0,
+      "display": "6",
+      "n": 14,
+      "posting_ids": [
+        "8e35ce3b80",
+        "4a36cdc21b",
+        "7f96afe906",
+        "0d8d9f2670",
+        "c394493c67",
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        42.9
+      ],
+      "consistent": true
+    },
+    "flexible_share": {
+      "id": "flexible_share",
+      "label": "Share offering remote or hybrid work",
+      "value": 50.0,
+      "display": "50%",
+      "n": 14,
+      "posting_ids": [
+        "8e35ce3b80",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "0d8d9f2670",
+        "c394493c67"
+      ],
+      "alt_values": [
+        7.0
       ],
       "consistent": true
     }

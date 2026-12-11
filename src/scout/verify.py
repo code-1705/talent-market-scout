@@ -73,7 +73,8 @@ def verify_draft(draft: BriefDraft, stats: MarketStats) -> list[str]:
         bad = [s for s in ins.stat_ids if s not in known_ids]
         if bad:
             issues.append(f"insight {i}: unknown stat ids {bad}")
-        issues += check_text(ins.claim, allowed, f"insight {i}")
+        for part in (ins.headline, ins.claim, ins.so_what):
+            issues += check_text(part, allowed, f"insight {i}")
 
     if stats.skills:
         observed = {s.skill.lower() for s in stats.skills}

@@ -1,40 +1,48 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-11T21:16:29+00:00",
-  "summary": "There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive.",
+  "generated_at": "2026-12-11T21:48:41+00:00",
+  "summary": "There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive, driven by posting freshness.",
   "insights": [
     {
-      "claim": "132 relevant postings from 53 employers in the last 30 days.",
+      "headline": "Active, broad demand",
+      "claim": "132 relevant postings from 53 employers in the last 30 days; 57% went up in the last 7 days.",
+      "so_what": "Candidates have options, so the ad must stand out on pay and clarity.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
-        "window_days"
-      ],
-      "confidence": "High",
-      "n": 132
-    },
-    {
-      "claim": "57% of postings went up in the last 7 days.",
-      "stat_ids": [
+        "window_days",
         "fresh_7d_share"
       ],
       "confidence": "High",
       "n": 132
     },
     {
-      "claim": "Median stated pay is $130k a year (middle half $98k to $150k); only 52% of postings state pay.",
+      "headline": "Pay centres on $130k",
+      "claim": "Median stated pay is $130k a year; the middle half of offers sits between $98k and $150k.",
+      "so_what": "An offer below the median will look weak next to competing ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
-        "pay_p75",
+        "pay_p75"
+      ],
+      "confidence": "High",
+      "n": 68
+    },
+    {
+      "headline": "Pay is usually shown",
+      "claim": "52% of postings state pay (Adzuna's own estimates are not counted).",
+      "so_what": "Leaving pay out of the ad would look unusual here.",
+      "stat_ids": [
         "pay_disclosed_share"
       ],
       "confidence": "High",
       "n": 132
     },
     {
-      "claim": "Most requested skills: Kubernetes (42%), AWS (32%), TypeScript (30%).",
+      "headline": "Kubernetes leads the skills list",
+      "claim": "Most requested skills: Kubernetes (42%), AWS (32%) and TypeScript (30%).",
+      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
       "stat_ids": [
         "skill:kubernetes",
         "skill:aws",
@@ -44,7 +52,30 @@
       "n": 132
     },
     {
+      "headline": "Seniority drives pay",
+      "claim": "Median pay rises from $109k at mid level to $162k at lead level.",
+      "so_what": "Fix the level with the client first; it moves the budget more than anything else.",
+      "stat_ids": [
+        "pay_median:mid",
+        "pay_median:lead"
+      ],
+      "confidence": "Medium",
+      "n": 38
+    },
+    {
+      "headline": "Hybrid is common",
+      "claim": "41% of postings offer remote or hybrid work.",
+      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "stat_ids": [
+        "flexible_share"
+      ],
+      "confidence": "High",
+      "n": 132
+    },
+    {
+      "headline": "Competition is spread out",
       "claim": "Top hiring employer is Coho Vineyard (synthetic) with 5 postings; the top 5 employers hold 18% of postings.",
+      "so_what": "Expect candidates to be talking to several employers at once.",
       "stat_ids": [
         "employer:coho-vineyard-synthetic",
         "top5_employer_share"
@@ -62,11 +93,46 @@
       "AWS",
       "TypeScript"
     ],
-    "jd_opener": "Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS, TypeScript."
+    "jd_opener": "Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS and TypeScript.",
+    "actions": [
+      {
+        "text": "Offer at least $130k a year to match the market median; $150k puts the offer in the top quarter.",
+        "stat_ids": [
+          "pay_median",
+          "pay_p75"
+        ]
+      },
+      {
+        "text": "Lead the ad with Kubernetes (42%), AWS (32%) and TypeScript (30%).",
+        "stat_ids": [
+          "skill:kubernetes",
+          "skill:aws",
+          "skill:typescript"
+        ]
+      },
+      {
+        "text": "Advertise as \"Software Engineer\", the most used title (83 postings).",
+        "stat_ids": [
+          "title:software-engineer"
+        ]
+      },
+      {
+        "text": "Offer hybrid or remote work if the client can: 41% of competing ads already do.",
+        "stat_ids": [
+          "flexible_share"
+        ]
+      },
+      {
+        "text": "Move fast on good candidates: 53 employers are hiring for this role.",
+        "stat_ids": [
+          "distinct_employers"
+        ]
+      }
+    ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "posting freshness: many new ads: employers are hiring now.",
+    "reason": "Many new ads: employers are hiring now.",
     "signals": [
       {
         "name": "Posting freshness",
@@ -2242,6 +2308,345 @@
       ],
       "alt_values": [
         23.0
+      ],
+      "consistent": true
+    },
+    "pay_median:mid": {
+      "id": "pay_median:mid",
+      "label": "Median annual pay at mid level (USD)",
+      "value": 109060.0,
+      "display": "$109k",
+      "n": 38,
+      "posting_ids": [
+        "510ee04d53",
+        "b83961c3de",
+        "5e356559d0",
+        "e3c63a9475",
+        "92f4f89cf4",
+        "361fbc1630",
+        "b83cf30fcc",
+        "f2063488d5",
+        "a093a347cb",
+        "33b115dcbf",
+        "5b39a42a09",
+        "2eab6d1806",
+        "49d19aff38",
+        "5dd629c1d2",
+        "269c300e26",
+        "7da2914ff7",
+        "4e4d24c5de",
+        "f13e70fb0e",
+        "41fd322005",
+        "3c7162b94d",
+        "3ba91aff73",
+        "7da09de8c9",
+        "e9e7af821a",
+        "66fe1bee9e",
+        "efa29cfe87",
+        "0062efaf42",
+        "9be0f600c6",
+        "1773b7c879",
+        "a6d89487a4",
+        "46af5844c8",
+        "5ead2e89d9",
+        "31007e6baf",
+        "f4831e129a",
+        "74fa0e9e7b",
+        "2d0e749d26",
+        "e9f038018a",
+        "ca33d21d74",
+        "604c5a3a23"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_median:senior": {
+      "id": "pay_median:senior",
+      "label": "Median annual pay at senior level (USD)",
+      "value": 160750.0,
+      "display": "$161k",
+      "n": 14,
+      "posting_ids": [
+        "a67243c29e",
+        "8fbe3cedcb",
+        "d7d9bbbb25",
+        "a051fac9bf",
+        "24a9c2b5d4",
+        "8883029f38",
+        "407a640a80",
+        "7ba466a1fa",
+        "aaaf8bec79",
+        "f17dc8b7eb",
+        "e7fcbaa001",
+        "55175a0a43",
+        "c6bf06bdc5",
+        "6c8233911e"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_median:lead": {
+      "id": "pay_median:lead",
+      "label": "Median annual pay at lead level (USD)",
+      "value": 161500.0,
+      "display": "$162k",
+      "n": 16,
+      "posting_ids": [
+        "2fe8631375",
+        "2929f0a82f",
+        "454d30f012",
+        "73b0e54df7",
+        "d00a931b72",
+        "d84a676e92",
+        "808cdb829b",
+        "4311ff8117",
+        "ef39d0d509",
+        "5aae8fa500",
+        "891a16b587",
+        "4500084321",
+        "db614af0e5",
+        "840462fe54",
+        "66d75a76f5",
+        "4073bb2893"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "title:software-engineer": {
+      "id": "title:software-engineer",
+      "label": "Postings titled 'Software Engineer' (any level)",
+      "value": 83.0,
+      "display": "83",
+      "n": 132,
+      "posting_ids": [
+        "a67243c29e",
+        "c6200f1719",
+        "8fbe3cedcb",
+        "2fe8631375",
+        "d7d9bbbb25",
+        "2929f0a82f",
+        "a6ad8e0fd7",
+        "454d30f012",
+        "d410e3513a",
+        "92f4f89cf4",
+        "f93cd0626c",
+        "73b0e54df7",
+        "1775ba8d3b",
+        "d61f7e3f34",
+        "9ef8cc7b68",
+        "b83cf30fcc",
+        "3a0375e881",
+        "f2063488d5",
+        "de11a8cfa6",
+        "b963d181d8",
+        "d00a931b72",
+        "7466948276",
+        "d84a676e92",
+        "817c6bc724",
+        "808cdb829b",
+        "a051fac9bf",
+        "77bc899be6",
+        "4311ff8117",
+        "e82ac01046",
+        "99cf18fd0f",
+        "4e4d24c5de",
+        "23d31300f7",
+        "f13e70fb0e",
+        "ef39d0d509",
+        "41fd322005",
+        "361f214b65",
+        "50b63dd46e",
+        "df155cb5b6",
+        "99557a8e9d",
+        "7da09de8c9",
+        "5aae8fa500",
+        "fe8e2b7ba4",
+        "24a9c2b5d4",
+        "c8cbe51a87",
+        "8883029f38",
+        "fe6652a9db",
+        "9ccc8ade2e",
+        "891a16b587",
+        "4500084321",
+        "efa29cfe87",
+        "0062efaf42",
+        "3d9e87f003",
+        "db614af0e5",
+        "b7661dc5b6",
+        "117f145edb",
+        "deb952ee09",
+        "407a640a80",
+        "9d275c7057",
+        "7ba466a1fa",
+        "aaaf8bec79",
+        "4e9bebc8f8",
+        "f17dc8b7eb",
+        "a6d89487a4",
+        "bb56c77521",
+        "840462fe54",
+        "66d75a76f5",
+        "eb82c93699",
+        "1e174fc039",
+        "7adeb4ae73",
+        "e7fcbaa001",
+        "74fa0e9e7b",
+        "e9f038018a",
+        "55175a0a43",
+        "fbbfa86539",
+        "6d1411e8a1",
+        "738ab896d2",
+        "823c2254a1",
+        "4073bb2893",
+        "5ff3bfb5f4",
+        "c6bf06bdc5",
+        "6c8233911e",
+        "5d2ab82bc7",
+        "2b91c12173"
+      ],
+      "alt_values": [
+        62.9
+      ],
+      "consistent": true
+    },
+    "title:backend-engineer": {
+      "id": "title:backend-engineer",
+      "label": "Postings titled 'Backend Engineer' (any level)",
+      "value": 27.0,
+      "display": "27",
+      "n": 132,
+      "posting_ids": [
+        "7d7759917a",
+        "b83961c3de",
+        "5e356559d0",
+        "e3c63a9475",
+        "5e951a1fb4",
+        "1706232bfb",
+        "361fbc1630",
+        "2f9e9f68ba",
+        "07caa9e8a9",
+        "dc59f118c4",
+        "1b3b9049af",
+        "2eab6d1806",
+        "5dd629c1d2",
+        "269c300e26",
+        "7da2914ff7",
+        "73bd415598",
+        "bc842589ea",
+        "2174033c16",
+        "683e60d986",
+        "9be0f600c6",
+        "31007e6baf",
+        "f4831e129a",
+        "789d4f70e0",
+        "666479ef93",
+        "36f732bca1",
+        "604c5a3a23",
+        "6e1a151414"
+      ],
+      "alt_values": [
+        20.5
+      ],
+      "consistent": true
+    },
+    "title:software-developer": {
+      "id": "title:software-developer",
+      "label": "Postings titled 'Software Developer' (any level)",
+      "value": 22.0,
+      "display": "22",
+      "n": 132,
+      "posting_ids": [
+        "9c40972509",
+        "510ee04d53",
+        "1ec9800672",
+        "a093a347cb",
+        "33b115dcbf",
+        "5b39a42a09",
+        "165cd0495c",
+        "e03fea1b70",
+        "49d19aff38",
+        "106dd01b71",
+        "3c7162b94d",
+        "3ba91aff73",
+        "e9e7af821a",
+        "66fe1bee9e",
+        "0b6631666e",
+        "1773b7c879",
+        "46af5844c8",
+        "5ead2e89d9",
+        "76d8f7730b",
+        "2d0e749d26",
+        "ca33d21d74",
+        "7d0fd58b1f"
+      ],
+      "alt_values": [
+        16.7
+      ],
+      "consistent": true
+    },
+    "flexible_share": {
+      "id": "flexible_share",
+      "label": "Share offering remote or hybrid work",
+      "value": 40.9,
+      "display": "41%",
+      "n": 132,
+      "posting_ids": [
+        "a67243c29e",
+        "9c40972509",
+        "2fe8631375",
+        "2929f0a82f",
+        "b83961c3de",
+        "454d30f012",
+        "5e356559d0",
+        "f93cd0626c",
+        "73b0e54df7",
+        "d61f7e3f34",
+        "9ef8cc7b68",
+        "a093a347cb",
+        "d84a676e92",
+        "07caa9e8a9",
+        "dc59f118c4",
+        "77bc899be6",
+        "e03fea1b70",
+        "49d19aff38",
+        "5dd629c1d2",
+        "7da2914ff7",
+        "23d31300f7",
+        "f13e70fb0e",
+        "41fd322005",
+        "50b63dd46e",
+        "106dd01b71",
+        "3c7162b94d",
+        "3ba91aff73",
+        "7da09de8c9",
+        "e9e7af821a",
+        "fe6652a9db",
+        "9ccc8ade2e",
+        "4500084321",
+        "b7661dc5b6",
+        "deb952ee09",
+        "407a640a80",
+        "bb56c77521",
+        "66d75a76f5",
+        "46af5844c8",
+        "5ead2e89d9",
+        "31007e6baf",
+        "f4831e129a",
+        "1e174fc039",
+        "e7fcbaa001",
+        "74fa0e9e7b",
+        "76d8f7730b",
+        "2d0e749d26",
+        "e9f038018a",
+        "36f732bca1",
+        "6d1411e8a1",
+        "738ab896d2",
+        "823c2254a1",
+        "4073bb2893",
+        "6c8233911e",
+        "6e1a151414"
+      ],
+      "alt_values": [
+        54.0
       ],
       "consistent": true
     }

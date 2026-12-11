@@ -1,14 +1,65 @@
 # Talent market brief: Software Engineer, Austin
 
-_Generated 2026-12-11T21:16:29+00:00 · 132 postings analysed · data: SYNTHETIC offline data (not real postings)_
+_Generated 2026-12-11T21:48:41+00:00 · 132 postings analysed · data: SYNTHETIC offline data (not real postings)_
+
+## At a glance
+
+| | |
+|---|---|
+| **Hiring outlook** | **Competitive** — Many new ads: employers are hiring now. |
+| **Suggested title** | Software Engineer |
+| **Salary band** | $98k – $150k per year |
+| **Lead skills** | Kubernetes, AWS, TypeScript |
 
 ## Summary
 
-There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive.
+There are 132 relevant Software Engineer postings in Austin from 53 employers. The market reads as competitive, driven by posting freshness.
 
-## Hiring outlook
+## What to do
 
-**Competitive** — posting freshness: many new ads: employers are hiring now.
+1. Offer at least $130k a year to match the market median; $150k puts the offer in the top quarter.
+2. Lead the ad with Kubernetes (42%), AWS (32%) and TypeScript (30%).
+3. Advertise as "Software Engineer", the most used title (83 postings).
+4. Offer hybrid or remote work if the client can: 41% of competing ads already do.
+5. Move fast on good candidates: 53 employers are hiring for this role.
+
+## Key insights
+
+**Active, broad demand** · _High confidence, 132 postings_  
+132 relevant postings from 53 employers in the last 30 days; 57% went up in the last 7 days.  
+→ Candidates have options, so the ad must stand out on pay and clarity.
+
+**Pay centres on $130k** · _High confidence, 68 postings_  
+Median stated pay is $130k a year; the middle half of offers sits between $98k and $150k.  
+→ An offer below the median will look weak next to competing ads.
+
+**Pay is usually shown** · _High confidence, 132 postings_  
+52% of postings state pay (Adzuna's own estimates are not counted).  
+→ Leaving pay out of the ad would look unusual here.
+
+**Kubernetes leads the skills list** · _High confidence, 132 postings_  
+Most requested skills: Kubernetes (42%), AWS (32%) and TypeScript (30%).  
+→ Put these in the first lines of the ad; candidates scan for them.
+
+**Seniority drives pay** · _Medium confidence, 38 postings_  
+Median pay rises from $109k at mid level to $162k at lead level.  
+→ Fix the level with the client first; it moves the budget more than anything else.
+
+**Hybrid is common** · _High confidence, 132 postings_  
+41% of postings offer remote or hybrid work.  
+→ An on-site-only role will need a stronger pay or brand pitch.
+
+**Competition is spread out** · _High confidence, 132 postings_  
+Top hiring employer is Coho Vineyard (synthetic) with 5 postings; the top 5 employers hold 18% of postings.  
+→ Expect candidates to be talking to several employers at once.
+
+## Job ad opener
+
+> Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS and TypeScript.
+
+_Salary band: Middle 50% of 68 postings that state pay; Adzuna estimates excluded._
+
+## Why this outlook
 
 | Signal | Value | Points | Why |
 |---|---|---|---|
@@ -16,26 +67,6 @@ There are 132 relevant Software Engineer postings in Austin from 53 employers. T
 | Employer competition | 53 employers, top 5 hold 18% | +0 | Mixed employer base |
 | Seniority asked | Mostly mid-level or mixed | +0 | Neutral |
 | Demand volume | 132 relevant postings | +0 | Moderate volume |
-
-## Insights
-
-| Finding | Confidence | Postings |
-|---|---|---|
-| 132 relevant postings from 53 employers in the last 30 days. | High | 132 |
-| 57% of postings went up in the last 7 days. | High | 132 |
-| Median stated pay is $130k a year (middle half $98k to $150k); only 52% of postings state pay. | High | 132 |
-| Most requested skills: Kubernetes (42%), AWS (32%), TypeScript (30%). | High | 132 |
-| Top hiring employer is Coho Vineyard (synthetic) with 5 postings; the top 5 employers hold 18% of postings. | High | 132 |
-
-## Recommendations
-
-- **Job title:** Software Engineer
-- **Salary band:** $98k – $150k per year (Middle 50% of 68 postings that state pay; Adzuna estimates excluded.)
-- **Lead skills:** Kubernetes, AWS, TypeScript
-
-**Job ad opener**
-
-> Software Engineer, Austin. Pay: $98k to $150k a year. You will work with Kubernetes, AWS, TypeScript.
 
 ## Run notes
 
@@ -101,3 +132,10 @@ There are 132 relevant Software Engineer postings in Austin from 53 employers. T
 | Share hybrid | 23% | 132 | 31 |
 | Share unspecified | 33% | 132 | 44 |
 | Share remote | 17% | 132 | 23 |
+| Median annual pay at mid level (USD) | $109k | 38 | 38 |
+| Median annual pay at senior level (USD) | $161k | 14 | 14 |
+| Median annual pay at lead level (USD) | $162k | 16 | 16 |
+| Postings titled 'Software Engineer' (any level) | 83 | 132 | 83 |
+| Postings titled 'Backend Engineer' (any level) | 27 | 132 | 27 |
+| Postings titled 'Software Developer' (any level) | 22 | 132 | 22 |
+| Share offering remote or hybrid work | 41% | 132 | 54 |

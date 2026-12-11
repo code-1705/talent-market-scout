@@ -13,7 +13,7 @@ def _stats():
 
 
 def _draft(**kw):
-    base = dict(summary="There are 40 relevant postings.", insights=[DraftInsight(claim="40 postings.", stat_ids=["relevant_postings"])] * 3, suggested_title="Data Analyst", lead_skills=["SQL"], jd_opener="Data Analyst.", outlook_reason="Fresh ads.")
+    base = dict(summary="There are 40 relevant postings.", insights=[DraftInsight(headline="Busy market", claim="40 postings.", so_what="Act fast.", stat_ids=["relevant_postings"])] * 3, suggested_title="Data Analyst", lead_skills=["SQL"], jd_opener="Data Analyst.", outlook_reason="Fresh ads.")
     base.update(kw)
     return BriefDraft(**base)
 
@@ -40,7 +40,7 @@ def test_invented_number_is_caught():
 
 def test_unknown_stat_id_and_unseen_skill_are_caught():
     st = _stats()
-    issues = verify_draft(_draft(insights=[DraftInsight(claim="x", stat_ids=["made_up"])] * 3, lead_skills=["Rust"]), st)
+    issues = verify_draft(_draft(insights=[DraftInsight(headline="x", claim="x", so_what="x", stat_ids=["made_up"])] * 3, lead_skills=["Rust"]), st)
     assert any("unknown stat ids" in i for i in issues)
     assert any("Rust" in i for i in issues)
 

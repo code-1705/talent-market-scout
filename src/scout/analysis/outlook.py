@@ -52,7 +52,7 @@ def score(
         s.append(OutlookSignal(name="Demand volume", value=f"{relevant} relevant postings", points=0, why="Moderate volume"))
 
     if pay_spread is not None and pay_spread >= 0.6:
-        s.append(OutlookSignal(name="Pay spread", value=f"IQR is {pay_spread:.0%} of the median", points=1, why="Wide pay range: some employers pay a premium to win talent"))
+        s.append(OutlookSignal(name="Pay spread", value=f"Middle half of pay spans {pay_spread:.0%} of the median", points=1, why="Wide pay range: some employers pay a premium to win talent"))
 
     total = sum(x.points for x in s)
     rating: OutlookRating = "Hard to fill" if total >= 2 else ("Competitive" if total >= 0 else "Favourable")

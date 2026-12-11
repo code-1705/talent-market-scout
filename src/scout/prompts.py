@@ -73,9 +73,15 @@ counting words like "three" or "top 5" are fine. Money: copy the `display` strin
 
 Write:
 - summary: 2-3 plain sentences on the market for this role and place.
-- insights: 3-6 findings, each one sentence, each citing the stat ids it uses in `stat_ids`. Cover demand,
-  pay, skills and employers where data exists. Be specific (name skills and employers).
-- suggested_title: the clearest job title to advertise, based on the titles searched.
+- insights: 4-6 findings. Each has:
+    headline: the finding in at most 8 words, written for a busy recruitment head ("SQL is the entry ticket",
+      "Most ads hide pay", "Hybrid is now the norm"). Not a label like "Pay" or "Skills".
+    claim: the evidence in one sentence, with the numbers.
+    so_what: one sentence on what it means for the client's hiring or job ad. Concrete, no fluff.
+    stat_ids: the stat ids the numbers come from.
+  Cover demand, pay (including pay by seniority if present), skills, employers, titles and work mode where data
+  exists. Be specific: name skills, employers and titles. Prefer surprising or decision-relevant findings.
+- suggested_title: the clearest job title to advertise; the `title:` stats show what employers actually use.
 - lead_skills: 3-5 skills to lead the job ad with, chosen ONLY from skills in the stats table.
 - jd_opener: 2-3 lines a recruiter can paste at the top of the job ad: title, pay line if pay data exists, the lead
   skills. Same number rules.

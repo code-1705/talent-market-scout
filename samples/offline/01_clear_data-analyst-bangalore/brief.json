@@ -1,40 +1,48 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-11T21:16:29+00:00",
-  "summary": "There are 130 relevant Data Analyst postings in Bangalore from 53 employers. The market reads as hard to fill.",
+  "generated_at": "2026-12-11T21:48:41+00:00",
+  "summary": "There are 130 relevant Data Analyst postings in Bangalore from 53 employers. The market reads as hard to fill, driven by posting freshness and pay spread.",
   "insights": [
     {
-      "claim": "130 relevant postings from 53 employers in the last 30 days.",
+      "headline": "Active, broad demand",
+      "claim": "130 relevant postings from 53 employers in the last 30 days; 50% went up in the last 7 days.",
+      "so_what": "Candidates have options, so the ad must stand out on pay and clarity.",
       "stat_ids": [
         "relevant_postings",
         "distinct_employers",
-        "window_days"
-      ],
-      "confidence": "High",
-      "n": 130
-    },
-    {
-      "claim": "50% of postings went up in the last 7 days.",
-      "stat_ids": [
+        "window_days",
         "fresh_7d_share"
       ],
       "confidence": "High",
       "n": 130
     },
     {
-      "claim": "Median stated pay is ₹12.8L a year (middle half ₹9.1L to ₹17.5L); only 42% of postings state pay.",
+      "headline": "Pay centres on ₹12.8L",
+      "claim": "Median stated pay is ₹12.8L a year; the middle half of offers sits between ₹9.1L and ₹17.5L.",
+      "so_what": "An offer below the median will look weak next to competing ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
-        "pay_p75",
-        "pay_disclosed_share"
+        "pay_p75"
       ],
       "confidence": "Medium",
+      "n": 55
+    },
+    {
+      "headline": "Most ads hide pay",
+      "claim": "Only 42% of postings state pay (Adzuna's own estimates are not counted).",
+      "so_what": "Stating a range is an easy way to stand out.",
+      "stat_ids": [
+        "pay_disclosed_share"
+      ],
+      "confidence": "High",
       "n": 130
     },
     {
-      "claim": "Most requested skills: PostgreSQL (55%), ETL (33%), Looker (29%).",
+      "headline": "PostgreSQL is the entry ticket",
+      "claim": "Most requested skills: PostgreSQL (55%), ETL (33%) and Looker (29%).",
+      "so_what": "Put these in the first lines of the ad; candidates scan for them.",
       "stat_ids": [
         "skill:postgresql",
         "skill:etl",
@@ -44,7 +52,30 @@
       "n": 130
     },
     {
+      "headline": "Seniority drives pay",
+      "claim": "Median pay rises from ₹9.5L at junior level to ₹17.6L at lead level.",
+      "so_what": "Fix the level with the client first; it moves the budget more than anything else.",
+      "stat_ids": [
+        "pay_median:junior",
+        "pay_median:lead"
+      ],
+      "confidence": "Low",
+      "n": 10
+    },
+    {
+      "headline": "Hybrid is common",
+      "claim": "39% of postings offer remote or hybrid work.",
+      "so_what": "An on-site-only role will need a stronger pay or brand pitch.",
+      "stat_ids": [
+        "flexible_share"
+      ],
+      "confidence": "High",
+      "n": 130
+    },
+    {
+      "headline": "Competition is spread out",
       "claim": "Top hiring employer is Northwind (synthetic) with 5 postings; the top 5 employers hold 19% of postings.",
+      "so_what": "Expect candidates to be talking to several employers at once.",
       "stat_ids": [
         "employer:northwind-synthetic",
         "top5_employer_share"
@@ -62,11 +93,53 @@
       "ETL",
       "Looker"
     ],
-    "jd_opener": "Data Analyst, Bangalore. Pay: ₹9.1L to ₹17.5L a year. You will work with PostgreSQL, ETL, Looker."
+    "jd_opener": "Data Analyst, Bangalore. Pay: ₹9.1L to ₹17.5L a year. You will work with PostgreSQL, ETL and Looker.",
+    "actions": [
+      {
+        "text": "Offer at least ₹12.8L a year to match the market median; ₹17.5L puts the offer in the top quarter.",
+        "stat_ids": [
+          "pay_median",
+          "pay_p75"
+        ]
+      },
+      {
+        "text": "Show the pay range in the ad. Only 42% of competing ads do, so it stands out.",
+        "stat_ids": [
+          "pay_disclosed_share"
+        ]
+      },
+      {
+        "text": "Lead the ad with PostgreSQL (55%), ETL (33%) and Looker (29%).",
+        "stat_ids": [
+          "skill:postgresql",
+          "skill:etl",
+          "skill:looker"
+        ]
+      },
+      {
+        "text": "Advertise as \"Data Analyst\", the most used title (108 postings).",
+        "stat_ids": [
+          "title:data-analyst"
+        ]
+      },
+      {
+        "text": "Offer hybrid or remote work if the client can: 39% of competing ads already do.",
+        "stat_ids": [
+          "flexible_share"
+        ]
+      },
+      {
+        "text": "Plan for a longer search or premium pay: 50% of ads are under a week old and 53 employers are hiring.",
+        "stat_ids": [
+          "fresh_7d_share",
+          "distinct_employers"
+        ]
+      }
+    ]
   },
   "hiring_outlook": {
     "rating": "Hard to fill",
-    "reason": "posting freshness: many new ads: employers are hiring now; pay spread: wide pay range: some employers pay a premium to win talent.",
+    "reason": "Many new ads: employers are hiring now; wide pay range: some employers pay a premium to win talent.",
     "signals": [
       {
         "name": "Posting freshness",
@@ -94,7 +167,7 @@
       },
       {
         "name": "Pay spread",
-        "value": "IQR is 66% of the median",
+        "value": "Middle half of pay spans 66% of the median",
         "points": 1,
         "why": "Wide pay range: some employers pay a premium to win talent"
       }
@@ -2142,6 +2215,325 @@
       ],
       "alt_values": [
         23.0
+      ],
+      "consistent": true
+    },
+    "pay_median:junior": {
+      "id": "pay_median:junior",
+      "label": "Median annual pay at junior level (INR)",
+      "value": 953500.0,
+      "display": "₹9.5L",
+      "n": 6,
+      "posting_ids": [
+        "bdf2d82f33",
+        "471394e80f",
+        "f63a1c0327",
+        "2e608742e2",
+        "05077fe8b0",
+        "0ae542112e"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "pay_median:mid": {
+      "id": "pay_median:mid",
+      "label": "Median annual pay at mid level (INR)",
+      "value": 1135500.0,
+      "display": "₹11.4L",
+      "n": 31,
+      "posting_ids": [
+        "9a2e3a2d06",
+        "a34b0432c9",
+        "dc91d13095",
+        "3151b71008",
+        "af436e5d09",
+        "693f7e9e6d",
+        "2a133efd9a",
+        "9f4e159196",
+        "6d2cc07681",
+        "372a53f734",
+        "a267141b08",
+        "6bf2fe66cd",
+        "3640ceceba",
+        "3ee971536c",
+        "ae2b354e08",
+        "e9593b1a00",
+        "20a67e1233",
+        "c4f9f8f092",
+        "7483949df4",
+        "033fab8982",
+        "92c848c4ba",
+        "86ac595191",
+        "4ee3253fa7",
+        "fed8041c29",
+        "48d433e150",
+        "bb1e7ff9cc",
+        "2a6f7ec794",
+        "73c258287b",
+        "a2e1aa25c8",
+        "3da227a22f",
+        "1b69297e4c"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_median:senior": {
+      "id": "pay_median:senior",
+      "label": "Median annual pay at senior level (INR)",
+      "value": 1646250.0,
+      "display": "₹16.5L",
+      "n": 8,
+      "posting_ids": [
+        "ed86900efa",
+        "844024803a",
+        "b77f71d770",
+        "cc3b336726",
+        "bf412a2f8a",
+        "da1332ffd9",
+        "b68d14804f",
+        "8c1be10178"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "pay_median:lead": {
+      "id": "pay_median:lead",
+      "label": "Median annual pay at lead level (INR)",
+      "value": 1755000.0,
+      "display": "₹17.6L",
+      "n": 10,
+      "posting_ids": [
+        "e053fbf515",
+        "0948b3d7ac",
+        "2f841ad902",
+        "c11e67f7d8",
+        "071fe6ef8e",
+        "70f3e9860d",
+        "06d710af4b",
+        "abbb5ee189",
+        "5b972cc0c7",
+        "d6c9f78e8f"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "title:data-analyst": {
+      "id": "title:data-analyst",
+      "label": "Postings titled 'Data Analyst' (any level)",
+      "value": 108.0,
+      "display": "108",
+      "n": 130,
+      "posting_ids": [
+        "9bd8bb2e42",
+        "e5d44024eb",
+        "bbd36cebc3",
+        "9a2e3a2d06",
+        "339eaf5907",
+        "a34b0432c9",
+        "e053fbf515",
+        "dc91d13095",
+        "9da151ca76",
+        "5a2c36a6f2",
+        "bdf2d82f33",
+        "3b488b472e",
+        "5c93c0dc2d",
+        "7453e2e304",
+        "1f43054d94",
+        "4bfcbb0599",
+        "2eb05e7cb2",
+        "0c844b0da6",
+        "a5f262c761",
+        "12ae703dd5",
+        "5b242b7b8b",
+        "e0651d3391",
+        "896f759ebf",
+        "455d25a078",
+        "2a133efd9a",
+        "55660ccc8c",
+        "0948b3d7ac",
+        "9fc8147c70",
+        "9dee9f6589",
+        "ed86900efa",
+        "5ac040a6f1",
+        "cc766e0015",
+        "abeaa7a234",
+        "875ff5f992",
+        "9f4e159196",
+        "2f841ad902",
+        "844024803a",
+        "af60b393c9",
+        "6d692cc61c",
+        "5f8d73ff13",
+        "372a53f734",
+        "a267141b08",
+        "b77f71d770",
+        "1c26996e4a",
+        "471394e80f",
+        "6bf2fe66cd",
+        "cc3b336726",
+        "1624f35dcf",
+        "3640ceceba",
+        "3ee971536c",
+        "1e48b53d1b",
+        "25f712fb28",
+        "ae2b354e08",
+        "f63a1c0327",
+        "75d2bea13d",
+        "c11e67f7d8",
+        "071fe6ef8e",
+        "ebebba3dc5",
+        "70f3e9860d",
+        "06d710af4b",
+        "a1ecc2294b",
+        "59e36d89cc",
+        "e9593b1a00",
+        "0f5f160f19",
+        "bbe628aa51",
+        "198a3aab54",
+        "bf412a2f8a",
+        "634cbc937a",
+        "da1332ffd9",
+        "64d1898f71",
+        "f054bbf1af",
+        "8402cec121",
+        "987fe832fd",
+        "64b0036eee",
+        "b68d14804f",
+        "9437a2779e",
+        "a62e66f899",
+        "abbb5ee189",
+        "7483949df4",
+        "033fab8982",
+        "92c848c4ba",
+        "2e608742e2",
+        "33e3d0949f",
+        "86ac595191",
+        "e781f6bf85",
+        "d31031cade",
+        "fed8041c29",
+        "48d433e150",
+        "5b972cc0c7",
+        "8fe2fcc445",
+        "6c645e8210",
+        "f5a0e583f3",
+        "b95e9d14c7",
+        "05077fe8b0",
+        "4630aa7dce",
+        "c66734c4b0",
+        "bb1e7ff9cc",
+        "a35d030da3",
+        "a1c081ffbb",
+        "0ae542112e",
+        "6479bbeea7",
+        "c916fcab35",
+        "a2e1aa25c8",
+        "3da227a22f",
+        "d6c9f78e8f",
+        "8c1be10178",
+        "11df698122",
+        "1b69297e4c"
+      ],
+      "alt_values": [
+        83.1
+      ],
+      "consistent": true
+    },
+    "title:business-data-analyst": {
+      "id": "title:business-data-analyst",
+      "label": "Postings titled 'Business Data Analyst' (any level)",
+      "value": 22.0,
+      "display": "22",
+      "n": 130,
+      "posting_ids": [
+        "3151b71008",
+        "af436e5d09",
+        "693f7e9e6d",
+        "3eb355e415",
+        "b1f6a66ac1",
+        "ea71f5c11b",
+        "cfbc2206ea",
+        "6d2cc07681",
+        "0e3e4784af",
+        "fb7d4992ae",
+        "b31bd657f3",
+        "23fb2743c5",
+        "20a67e1233",
+        "e2ca992f08",
+        "c4f9f8f092",
+        "b96c8d059f",
+        "0d0174921f",
+        "4ee3253fa7",
+        "5da7f60116",
+        "2a6f7ec794",
+        "73c258287b",
+        "ab20847986"
+      ],
+      "alt_values": [
+        16.9
+      ],
+      "consistent": true
+    },
+    "flexible_share": {
+      "id": "flexible_share",
+      "label": "Share offering remote or hybrid work",
+      "value": 39.2,
+      "display": "39%",
+      "n": 130,
+      "posting_ids": [
+        "e053fbf515",
+        "5a2c36a6f2",
+        "2eb05e7cb2",
+        "0c844b0da6",
+        "a5f262c761",
+        "e0651d3391",
+        "ed86900efa",
+        "5ac040a6f1",
+        "cc766e0015",
+        "875ff5f992",
+        "844024803a",
+        "af60b393c9",
+        "cfbc2206ea",
+        "372a53f734",
+        "a267141b08",
+        "b77f71d770",
+        "1c26996e4a",
+        "cc3b336726",
+        "3ee971536c",
+        "1e48b53d1b",
+        "25f712fb28",
+        "59e36d89cc",
+        "c4f9f8f092",
+        "634cbc937a",
+        "da1332ffd9",
+        "64d1898f71",
+        "f054bbf1af",
+        "b96c8d059f",
+        "987fe832fd",
+        "9437a2779e",
+        "a62e66f899",
+        "abbb5ee189",
+        "92c848c4ba",
+        "2e608742e2",
+        "d31031cade",
+        "5da7f60116",
+        "5b972cc0c7",
+        "6c645e8210",
+        "f5a0e583f3",
+        "b95e9d14c7",
+        "4630aa7dce",
+        "bb1e7ff9cc",
+        "a35d030da3",
+        "a1c081ffbb",
+        "2a6f7ec794",
+        "73c258287b",
+        "6479bbeea7",
+        "ab20847986",
+        "a2e1aa25c8",
+        "3da227a22f",
+        "d6c9f78e8f"
+      ],
+      "alt_values": [
+        51.0
       ],
       "consistent": true
     }
