@@ -1,0 +1,113 @@
+from datetime import date
+
+import pytest
+
+from scout.analysis import confidence, outlook, salary, skills
+from scout.analysis.countries import format_money
+from scout.analysis.stats import compute_stats
+from scout.schemas import Posting, PostingFacts
+
+
+def P(i, **kw):
+    return Posting(id=str(i), title=kw.pop("title", "Data Analyst"), **kw)
+
+
+# ---------------------------------------------------------------- salary
+
+
+def test_predicted_salaries_are_excluded_from_pay_and_disclosure():
+    ps = [P(1, salary_min=800_000, salary_max=1_000_000), P(2, salary_min=2_000_000, salary_max=2_000_000, salary_is_predicted=True), P(3)]
+    res = salary.normalise(ps, "in")
+    assert [p.posting_id for p in res.points] == ["1"]
+    assert res.predicted_excluded == ["2"]
+    st = salary.pay_stats(res, 3, "INR")
+    assert st.n_disclosed == 1 and st.share_disclosed == pytest.approx(1 / 3)
+    assert st.median == 900_000
+
+
+def test_us_hourly_pay_is_annualised():
+    res = salary.normalise([P(1, salary_min=40, salary_max=50)], "us")
+    assert res.points[0].period == "hour"
+    assert res.points[0].annual == 45 * 2080
+
+
+def test_period_hint_from_text_wins_over_magnitude():
+    res = salary.normalise([P(1, salary_min=60_000, salary_max=60_000)], "in", {"1": "month"})
+    assert res.points[0].annual == 720_000
+
+
+def test_implausible_values_are_dropped_and_counted():
+    res = salary.normalise([P(1, salary_min=99_000_000, salary_max=99_000_000)], "us")
+    assert res.points == [] and res.dropped == ["1"]
+
+
+def test_percentiles():
+    assert salary.percentile([1, 2, 3, 4, 5], 0.25) == 2
+    assert salary.percentile([10.0], 0.75) == 10.0
+
+
+def test_money_format():
+    assert format_money(850_000, "in") == "₹8.5L"
+    assert format_money(95_400, "us") == "$95k"
+    assert format_money(25_000_000, "in") == "₹2.50Cr"
+
+
+# ---------------------------------------------------------------- skills
+
+
+@pytest.mark.parametrize("raw,want", [("Postgres", "PostgreSQL"), ("postgresql", "PostgreSQL"), ("MS Excel", "Excel"), ("k8s", "Kubernetes"), ("PowerBI", "Power BI"), ("node.js", "Node.js")])
+def test_aliases(raw, want):
+    assert skills.canonicalize(raw) == want
+
+
+def test_skill_counted_once_per_posting():
+    counted = skills.count_skills({"a": ["Postgres", "PostgreSQL", "SQL"], "b": ["postgresql"]})
+    assert counted["PostgreSQL"] == {"a", "b"}
+    assert counted["SQL"] == {"a"}
+
+
+def test_keyword_extractor_does_not_read_nodejs_as_javascript():
+    assert "JavaScript" not in skills.keyword_skills("We use Node.js and Python")
+
+
+# ---------------------------------------------------------------- confidence & outlook
+
+
+def test_confidence_thresholds():
+    assert confidence.tag(30) == "High"
+    assert confidence.tag(30, consistent=False) == "Medium"
+    assert confidence.tag(10) == "Medium"
+    assert confidence.tag(9) == "Low"
+    assert confidence.weakest(["High", "Low", "Medium"]) == "Low"
+
+
+def test_outlook_hard_when_fresh_competitive_senior():
+    _, score, rating = outlook.score(200, 0.5, 150, 0.1, 0.6, 0.1, 0.3)
+    assert rating == "Hard to fill" and score >= 2
+
+
+def test_outlook_favourable_when_slow_concentrated_junior():
+    _, _, rating = outlook.score(40, 0.1, 5, 0.8, 0.1, 0.7, 0.2)
+    assert rating == "Favourable"
+
+
+# ---------------------------------------------------------------- stats table
+
+
+def test_stats_every_number_has_ids_and_postings():
+    today = date(2026, 12, 12)
+    ps = [P(i, company=f"Co{i % 3}", created="2026-12-10T00:00:00Z", salary_min=900_000 + i * 10_000, salary_max=1_100_000) for i in range(12)]
+    facts = [PostingFacts(posting_id=str(i), skills=["SQL", "Postgres"] if i % 2 else ["SQL"], seniority="mid") for i in range(12)]
+    st = compute_stats(ps, 15, facts, "in", 30, today)
+    assert st.relevant == 12
+    assert st.stats["skill:sql"].alt_values == [12]
+    assert st.stats["skill:postgresql"].alt_values == [6]
+    assert st.stats["fresh_7d_share"].value == 100.0
+    assert st.pay.n_disclosed == 12
+    for s in st.stats.values():
+        assert s.id and s.display
+
+
+def test_stats_with_no_postings_does_not_crash():
+    st = compute_stats([], 0, [], "gb", 30)
+    assert st.relevant == 0 and st.pay.median is None and st.skills == []

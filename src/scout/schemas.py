@@ -1,0 +1,258 @@
+"""Pydantic models. Every LLM output and the final brief go through one of these; nothing is parsed from free text."""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Seniority = Literal["intern", "junior", "mid", "senior", "lead", "unspecified"]
+WorkMode = Literal["remote", "hybrid", "onsite", "unspecified"]
+Confidence = Literal["High", "Medium", "Low"]
+OutlookRating = Literal["Favourable", "Competitive", "Hard to fill"]
+PayPeriod = Literal["hour", "day", "week", "month", "year", "unknown"]
+
+
+# ---------------------------------------------------------------- intake & clarification
+
+
+class HiringRequest(BaseModel):
+    """What the user wants to hire. Filled by the intake node, refined by clarification."""
+
+    role: str | None = Field(None, description="Job role as the user means it, e.g. 'Data Analyst'. None if not given.")
+    location: str | None = Field(None, description="City, region or country as given, e.g. 'Bangalore'. None if not given.")
+    country: str | None = Field(
+        None, description="Two-letter Adzuna country code for the location, lowercase, e.g. 'in', 'us', 'gb'. None if unknown."
+    )
+    seniority: Seniority = "unspecified"
+    work_mode: WorkMode = "unspecified"
+    currency: str | None = Field(None, description="ISO currency the user wants pay in, e.g. 'INR'. None = local currency.")
+    notes: str | None = Field(None, description="Any other detail from the request worth keeping.")
+
+
+class ClarifyQuestion(BaseModel):
+    id: str = Field(description="Short slug, e.g. 'role_type' or 'location_scope'.")
+    question: str = Field(description="One short question in plain words.")
+    options: list[str] = Field(default_factory=list, description="2-4 likely answers the user can pick from.")
+
+
+class AmbiguityReport(BaseModel):
+    """The assess_clarity node's verdict. Questions are only asked when the answer would change the search."""
+
+    is_clear: bool
+    issues: list[str] = Field(default_factory=list, description="What is unclear and why it matters for the search.")
+    questions: list[ClarifyQuestion] = Field(default_factory=list, max_length=3)
+    request: HiringRequest = Field(description="The request with everything that is already clear filled in.")
+    assumptions: list[str] = Field(
+        default_factory=list, description="Safe defaults taken instead of asking, e.g. 'Pay in INR (local currency)'."
+    )
+
+
+class QA(BaseModel):
+    id: str = ""
+    question: str
+    answer: str
+
+
+# ---------------------------------------------------------------- search
+
+
+class SearchPlan(BaseModel):
+    title_variants: list[str] = Field(min_length=1, max_length=5, description="Job titles to search, most specific first.")
+    where: str = Field(description="Location string for the jobs API, e.g. 'Bangalore'. Empty string = whole country.")
+    country: str = Field(description="Two-letter Adzuna country code.")
+    distance_km: int = Field(25, ge=0, le=200)
+    max_days_old: int = Field(30, ge=1, le=90)
+    target_postings: int = Field(150, ge=20, le=400)
+    broader_where: str = Field("", description="A wider area to use if the first area is too thin. Empty = whole country.")
+    broader_titles: list[str] = Field(default_factory=list, max_length=4, description="Wider but still relevant titles.")
+
+
+class Posting(BaseModel):
+    id: str
+    title: str
+    company: str | None = None
+    location: str | None = None
+    created: str | None = None  # ISO date
+    salary_min: float | None = None
+    salary_max: float | None = None
+    salary_is_predicted: bool = False
+    contract_time: str | None = None
+    contract_type: str | None = None
+    category: str | None = None
+    description: str = ""
+    url: str | None = None
+    found_by: str = ""  # which search query found it
+
+
+class BroadenStep(BaseModel):
+    rung: int
+    action: str
+    relevant_before: int
+
+
+class SearchLog(BaseModel):
+    query: str
+    where: str
+    returned: int
+    new: int
+    total_available: int | None = None
+    error: str | None = None
+
+
+class TitleVerdict(BaseModel):
+    title: str
+    relevant: bool
+
+
+class TitleVerdicts(BaseModel):
+    verdicts: list[TitleVerdict]
+
+
+# ---------------------------------------------------------------- extraction
+
+
+class PostingFacts(BaseModel):
+    posting_id: str
+    skills: list[str] = Field(default_factory=list, description="Skills the posting asks for, canonical names, max 12.")
+    seniority: Seniority = "unspecified"
+    work_mode: WorkMode = "unspecified"
+    pay_period: PayPeriod = Field("unknown", description="Pay period if the text states one (per hour, per month...).")
+
+
+class BatchFacts(BaseModel):
+    facts: list[PostingFacts]
+
+
+# ---------------------------------------------------------------- stats (computed in Python, never by the LLM)
+
+
+class Stat(BaseModel):
+    """One number in the brief, with the postings it came from."""
+
+    id: str
+    label: str
+    value: float | None
+    display: str
+    n: int = Field(description="Size of the sample this number is computed over.")
+    posting_ids: list[str] = Field(default_factory=list, description="Postings that support the number.")
+    alt_values: list[float] = Field(default_factory=list, description="Other numbers that may be quoted for it, e.g. a count.")
+    consistent: bool = True
+
+
+class SkillCount(BaseModel):
+    skill: str
+    count: int
+    share: float
+    stat_id: str
+
+
+class EmployerCount(BaseModel):
+    company: str
+    count: int
+    stat_id: str
+
+
+class PayStats(BaseModel):
+    currency: str
+    period: Literal["year"] = "year"
+    n_disclosed: int
+    n_predicted_excluded: int
+    n_dropped_outliers: int
+    share_disclosed: float
+    median: float | None
+    p25: float | None
+    p75: float | None
+    min: float | None
+    max: float | None
+    hourly_converted: int = 0
+    monthly_converted: int = 0
+
+
+class OutlookSignal(BaseModel):
+    name: str
+    value: str
+    points: int
+    why: str
+
+
+class MarketStats(BaseModel):
+    relevant: int
+    fetched: int
+    stats: dict[str, Stat]
+    skills: list[SkillCount]
+    employers: list[EmployerCount]
+    pay: PayStats
+    seniority_mix: dict[str, int]
+    work_mode_mix: dict[str, int]
+    outlook_signals: list[OutlookSignal]
+    outlook_score: int
+    outlook: OutlookRating
+
+
+# ---------------------------------------------------------------- brief
+
+
+class DraftInsight(BaseModel):
+    claim: str = Field(description="One finding in one sentence. Every number in it must come from the stats table.")
+    stat_ids: list[str] = Field(min_length=1, description="IDs of the stats this claim is based on.")
+
+
+class BriefDraft(BaseModel):
+    """What the LLM writes. Confidence, n, salary band and the outlook rating are filled in by code, not the LLM."""
+
+    summary: str = Field(description="2-3 sentences on the market for this role and location.")
+    insights: list[DraftInsight] = Field(min_length=3, max_length=7)
+    suggested_title: str
+    lead_skills: list[str] = Field(min_length=1, max_length=5, description="Skills to lead the job description with.")
+    jd_opener: str = Field(description="2-3 lines a recruiter can paste at the top of the job ad.")
+    outlook_reason: str = Field(description="One line explaining the hiring outlook, citing the signals.")
+
+
+class Insight(BaseModel):
+    claim: str
+    stat_ids: list[str]
+    confidence: Confidence
+    n: int
+
+
+class Recommendations(BaseModel):
+    job_title: str
+    salary_band: str | None
+    salary_band_note: str
+    top_skills: list[str]
+    jd_opener: str
+
+
+class HiringOutlook(BaseModel):
+    rating: OutlookRating
+    reason: str
+    signals: list[OutlookSignal]
+
+
+class RunNotes(BaseModel):
+    questions_asked: list[QA]
+    assumptions: list[str]
+    search_plan: SearchPlan | None
+    searches: list[SearchLog]
+    broaden_steps: list[BroadenStep]
+    postings_fetched: int
+    postings_relevant: int
+    postings_analysed: int
+    data_source: str
+    llm: str
+    errors: list[str]
+    brief_attempts: int
+    verifier: str
+
+
+class MarketBrief(BaseModel):
+    role: str
+    location: str
+    generated_at: str
+    summary: str
+    insights: list[Insight]
+    recommendations: Recommendations
+    hiring_outlook: HiringOutlook
+    run_notes: RunNotes
+    stats: dict[str, Stat]

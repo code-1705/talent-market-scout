@@ -1,0 +1,93 @@
+"""Nodes for the brief: the LLM writes, Python verifies, then the final brief is assembled and saved."""
+
+from __future__ import annotations
+
+import json
+
+from langgraph.runtime import Runtime
+
+from scout import llm, prompts
+from scout.brief import assemble, template_draft, to_markdown
+from scout.config import settings
+from scout.nodes.intake import PREFS_NS, _user_id
+from scout.schemas import BriefDraft, RunNotes
+from scout.state import ScoutState
+from scout.tools import adzuna
+from scout.verify import verify_draft
+
+
+def _stats_table(state: ScoutState) -> str:
+    st = state["stats"]
+    table = [{"id": s.id, "label": s.label, "display": s.display, "value": s.value, "alt_values": s.alt_values, "sample_n": s.n} for s in st.stats.values()]
+    return json.dumps(
+        {
+            "request": state["request"].model_dump(),
+            "titles_searched": state["plan"].title_variants,
+            "outlook_rating": st.outlook,
+            "outlook_signals": [x.model_dump() for x in st.outlook_signals],
+            "stats": table,
+        },
+        ensure_ascii=False,
+    )
+
+
+def write_brief(state: ScoutState) -> dict:
+    attempts = state.get("brief_attempts", 0) + 1
+    req, stats = state["request"], state["stats"]
+    user = _stats_table(state)
+    issues = state.get("verify_issues") or []
+    if issues:
+        user += "\n\nYour previous draft was rejected by the number checker. Fix these and keep everything else:\n- " + "\n- ".join(issues[:12])
+    try:
+        draft = llm.structured(BriefDraft, prompts.WRITE, user, offline=lambda: template_draft(stats, req), effort="medium")
+    except llm.LLMError as e:
+        return {"draft": template_draft(stats, req), "brief_attempts": attempts, "errors": [f"brief writer failed, template used: {e}"]}
+    return {"draft": draft, "brief_attempts": attempts}
+
+
+def verify_brief(state: ScoutState) -> dict:
+    return {"verify_issues": verify_draft(state["draft"], state["stats"])}
+
+
+def route_after_verify(state: ScoutState) -> str:
+    if state.get("verify_issues") and state.get("brief_attempts", 0) < settings().max_brief_attempts:
+        return "write_brief"
+    return "finalize"
+
+
+def finalize(state: ScoutState) -> dict:
+    req, stats = state["request"], state["stats"]
+    issues = state.get("verify_issues") or []
+    draft = state["draft"]
+    verifier = "passed: every number matches the stats table"
+    if issues:
+        draft = template_draft(stats, req)
+        leftover = verify_draft(draft, stats)
+        verifier = f"LLM draft failed {state.get('brief_attempts', 0)} times ({len(issues)} issues); deterministic template used" + (f"; template issues: {leftover}" if leftover else "")
+    elif llm.is_stub():
+        verifier = "passed (offline template brief)"
+    notes = RunNotes(
+        questions_asked=state.get("qa_log", []),
+        assumptions=state.get("assumptions", []),
+        search_plan=state.get("plan"),
+        searches=state.get("searches", []),
+        broaden_steps=state.get("broaden_steps", []),
+        postings_fetched=state.get("fetched_count", 0),
+        postings_relevant=len(state.get("relevant_ids", [])),
+        postings_analysed=len({f.posting_id for f in state.get("facts", [])}),
+        data_source="SYNTHETIC offline data (not real postings)" if settings().use_offline_jobs else "Adzuna API (live)",
+        llm=llm.describe(),
+        errors=state.get("errors", []) + ([f"jobs API stats: {adzuna.stats}"] if adzuna.stats.get("retries") else []),
+        brief_attempts=state.get("brief_attempts", 0),
+        verifier=verifier,
+    )
+    brief = assemble(draft, stats, req, notes)
+    return {"brief": brief, "markdown": to_markdown(brief)}
+
+
+def save_prefs(state: ScoutState, runtime: Runtime) -> dict:
+    """Long-term memory: remember this user's country and currency for the next run."""
+    req = state["request"]
+    if runtime.store is not None and req.country:
+        runtime.store.put((PREFS_NS, _user_id()), "defaults", {"country": req.country, "currency": req.currency})
+    return {}

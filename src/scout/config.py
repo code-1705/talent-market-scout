@@ -1,0 +1,81 @@
+"""All tunable settings in one place. Values come from the environment (.env) with safe defaults."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, default))
+    except ValueError:
+        return default
+
+
+def _float(name: str, default: float) -> float:
+    try:
+        return float(os.getenv(name, default))
+    except ValueError:
+        return default
+
+
+@dataclass(frozen=True)
+class Settings:
+    # LLM
+    llm_mode: str = field(default_factory=lambda: os.getenv("SCOUT_LLM", "auto"))  # auto | anthropic | stub
+    model: str = field(default_factory=lambda: os.getenv("SCOUT_MODEL", "claude-opus-5-5"))
+    extract_model: str = field(default_factory=lambda: os.getenv("SCOUT_EXTRACT_MODEL", "") or os.getenv("SCOUT_MODEL", "claude-opus-5-5"))
+
+    # Jobs data
+    adzuna_app_id: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_ID", ""))
+    adzuna_app_key: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_KEY", ""))
+    jobs_mode: str = field(default_factory=lambda: os.getenv("SCOUT_JOBS", "auto"))  # auto | live | offline
+    chaos: float = field(default_factory=lambda: _float("SCOUT_CHAOS", 0.0))  # 0..1 chance of an injected API failure
+    cache_ttl_hours: int = field(default_factory=lambda: _int("SCOUT_CACHE_TTL_HOURS", 24))
+
+    # Agent limits (each one is a decision documented in the README)
+    enough_relevant: int = field(default_factory=lambda: _int("SCOUT_ENOUGH_RELEVANT", 30))
+    max_broaden: int = 2
+    max_clarify_rounds: int = 2
+    max_scout_steps: int = 6
+    max_postings: int = field(default_factory=lambda: _int("SCOUT_MAX_POSTINGS", 400))
+    batch_size: int = 25
+    max_brief_attempts: int = 2
+
+    # Storage
+    data_dir: Path = field(default_factory=lambda: Path(os.getenv("SCOUT_DATA_DIR", ROOT / ".scout")))
+
+    @property
+    def anthropic_ready(self) -> bool:
+        return bool(os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"))
+
+    @property
+    def use_stub_llm(self) -> bool:
+        if self.llm_mode == "stub":
+            return True
+        if self.llm_mode == "anthropic":
+            return False
+        return not self.anthropic_ready
+
+    @property
+    def use_offline_jobs(self) -> bool:
+        if self.jobs_mode == "offline":
+            return True
+        if self.jobs_mode == "live":
+            return False
+        return not (self.adzuna_app_id and self.adzuna_app_key)
+
+
+def settings() -> Settings:
+    """Read settings fresh each call so tests and the CLI can change env vars at runtime."""
+    s = Settings()
+    s.data_dir.mkdir(parents=True, exist_ok=True)
+    return s
