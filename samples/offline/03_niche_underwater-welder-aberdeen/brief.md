@@ -1,6 +1,6 @@
 # Talent market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-11T21:57:46+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T04:15:55+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
@@ -120,4 +120,8 @@ _Salary band: Half of the 8 job ads that show a salary fall in this range. Salar
 | Typical yearly pay at mid level (GBP) | £64k | 8 | 8 |
 | Job ads titled 'Underwater Welder' (any level) | 8 | 14 | 8 |
 | Job ads titled 'Welder' (any level) | 6 | 14 | 6 |
+| Job ads that are permanent | 64% | 14 | 9 |
+| Job ads that are part-time | 21% | 14 | 3 |
+| Job ads that are contract | 14% | 14 | 2 |
+| Typical age of a job ad (days) | 10 days | 14 | 14 |
 | Job ads offering remote or hybrid work | 50% | 14 | 7 |

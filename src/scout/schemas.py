@@ -214,6 +214,9 @@ class MarketStats(BaseModel):
     pay_by_level: list[LevelPay] = Field(default_factory=list)
     weekly: list[Bucket] = Field(default_factory=list)
     titles: list[TitleCount] = Field(default_factory=list)
+    areas: list[TitleCount] = Field(default_factory=list, description="Where the job ads are, most first (title = area).")
+    contract_mix: dict[str, int] = Field(default_factory=dict, description="permanent / contract / part-time / not stated.")
+    median_age_days: float | None = None
     n_not_stated: int = 0
     outlook_signals: list[OutlookSignal]
     outlook_score: int

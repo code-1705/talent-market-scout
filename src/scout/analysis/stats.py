@@ -165,6 +165,38 @@ def compute_stats(
         add(Stat(id=sid, label=f"Job ads titled '{t}' (any level)", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
         titles.append(TitleCount(title=t, count=len(pids), stat_id=sid))
 
+    # ---- where the jobs are (area = first part of the location, e.g. "Whitefield, Bangalore" -> "Whitefield")
+    area_ids: dict[str, list[str]] = defaultdict(list)
+    for p in relevant:
+        a = (p.location or "").split(",")[0].strip() or "Not stated"
+        area_ids[a].append(p.id)
+    areas = []
+    if len(area_ids) > 1:
+        for a, pids in sorted(area_ids.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]:
+            sid = f"area:{slug(a)}"
+            add(Stat(id=sid, label=f"Job ads in {a}", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
+            areas.append(TitleCount(title=a, count=len(pids), stat_id=sid))
+
+    # ---- type of job
+    kinds: dict[str, list[str]] = defaultdict(list)
+    for p in relevant:
+        if p.contract_time == "part_time":
+            kinds["Part-time"].append(p.id)
+        elif p.contract_type == "contract":
+            kinds["Contract"].append(p.id)
+        elif p.contract_type == "permanent" or p.contract_time == "full_time":
+            kinds["Permanent"].append(p.id)
+        else:
+            kinds["Not stated"].append(p.id)
+    for k, pids in kinds.items():
+        add(Stat(id=f"job_type:{slug(k)}", label=f"Job ads that are {k.lower()}", value=_pct(len(pids) / n), display=f"{len(pids) / n:.0%}", n=n, posting_ids=pids, alt_values=[len(pids)]))
+
+    # ---- how long ads have been up
+    known_ages = sorted(a for a in ages.values() if a is not None)
+    med_age = statistics.median(known_ages) if known_ages else None
+    if med_age is not None:
+        add(Stat(id="median_age_days", label="Typical age of a job ad (days)", value=round(med_age), display=f"{round(med_age)} days", n=len(known_ages), posting_ids=[pid for pid, a in ages.items() if a is not None]))
+
     flex = [pid for pid, f in fact_by_id.items() if f.work_mode in ("remote", "hybrid")]
     if analysed:
         add(Stat(id="flexible_share", label="Job ads offering remote or hybrid work", value=_pct(len(flex) / analysed), display=f"{len(flex) / analysed:.0%}", n=analysed, posting_ids=flex, alt_values=[len(flex)]))
@@ -188,6 +220,9 @@ def compute_stats(
         pay_by_level=by_level,
         weekly=weekly,
         titles=titles,
+        areas=areas,
+        contract_mix={k: len(v) for k, v in kinds.items()},
+        median_age_days=med_age,
         n_not_stated=len(pay_res.undisclosed),
         outlook_signals=signals,
         outlook_score=total,

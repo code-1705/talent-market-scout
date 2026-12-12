@@ -1,6 +1,6 @@
 # Talent market brief: Software Engineer, Austin
 
-_Generated 2026-12-11T21:57:46+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T04:15:54+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 
@@ -138,4 +138,8 @@ _Salary band: Half of the 68 job ads that show a salary fall in this range. Sala
 | Job ads titled 'Software Engineer' (any level) | 83 | 132 | 83 |
 | Job ads titled 'Backend Engineer' (any level) | 27 | 132 | 27 |
 | Job ads titled 'Software Developer' (any level) | 22 | 132 | 22 |
+| Job ads that are permanent | 86% | 132 | 114 |
+| Job ads that are contract | 8% | 132 | 10 |
+| Job ads that are part-time | 6% | 132 | 8 |
+| Typical age of a job ad (days) | 5 days | 132 | 132 |
 | Job ads offering remote or hybrid work | 41% | 132 | 54 |

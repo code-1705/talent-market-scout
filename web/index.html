@@ -7,23 +7,28 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="brand-mark">S</span>Talent Market Scout</div>
-    <div id="mode" class="mode"></div>
-    <button id="newBtn" class="btn primary">New brief</button>
-  </header>
-
-  <div class="layout">
-    <aside class="side">
-      <div class="side-title">Past briefs</div>
-      <ul id="history" class="history"></ul>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+      <button id="newBtn" class="btn primary">+ New brief</button>
+      <div class="nav-group" id="sectionNav"></div>
+      <div class="nav-group">
+        <div class="nav-title">Recent briefs</div>
+        <ul id="history" class="history"></ul>
+      </div>
+      <div id="mode" class="mode"></div>
     </aside>
 
     <main id="main">
       <section id="empty" class="empty">
-        <h1>Know the market before you write the ad.</h1>
-        <p>Say or type the role you are hiring for and where. The assistant asks what it needs, reads the live job ads for that role, and gives you a one-page brief: pay, skills, competition and how hard the role will be to fill. Every number links to the job ads behind it.</p>
-        <button class="btn primary" onclick="openIntake()">New brief</button>
+        <h1>Know the hiring market before you write the job ad.</h1>
+        <p>Say or type the role and the place. The assistant asks what it needs, reads the current job ads, and builds a market dashboard: pay, skills, competitors, where the jobs are, and how hard the role will be to fill. Every number links to the job ads behind it.</p>
+        <button class="btn primary" onclick="openIntake()">+ New brief</button>
+        <div class="empty-grid">
+          <div><b>What to pay</b>Typical pay, the usual range, and pay by experience level.</div>
+          <div><b>How hard the hire is</b>Easy, competitive or hard to fill, and why.</div>
+          <div><b>What to write</b>Job title, skills to lead with, and a ready job ad opening.</div>
+        </div>
       </section>
 
       <section id="progress" class="card progress hidden">
@@ -33,7 +38,7 @@
 
       <section id="planCard" class="card plan hidden"></section>
 
-      <section id="brief" class="report hidden"></section>
+      <section id="brief" class="dash hidden"></section>
     </main>
   </div>
 

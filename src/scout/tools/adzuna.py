@@ -22,6 +22,7 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ex
 
 from scout.config import settings
 from scout.schemas import Posting
+from scout.tools import synthetic
 
 BASE = "https://api.adzuna.com/v1/api/jobs"
 
@@ -132,7 +133,7 @@ def search(country: str, title: str, where: str = "", distance_km: int = 25, max
         params["where"] = where
         params["distance"] = distance_km
     offline = settings().use_offline_jobs
-    key = hashlib.sha1(json.dumps([offline, country, page, params], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha1(json.dumps([offline and synthetic.VERSION, country, page, params], sort_keys=True).encode()).hexdigest()
     cache = _get_cache()
     hit = cache.get(key)
     if hit is not None:

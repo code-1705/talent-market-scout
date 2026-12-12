@@ -1,7 +1,7 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-11T21:57:46+00:00",
+  "generated_at": "2026-12-12T04:15:55+00:00",
   "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
@@ -785,6 +785,84 @@
       "alt_values": [
         42.9
       ],
+      "consistent": true
+    },
+    "job_type:permanent": {
+      "id": "job_type:permanent",
+      "label": "Job ads that are permanent",
+      "value": 64.3,
+      "display": "64%",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4a36cdc21b",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "c394493c67",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        9.0
+      ],
+      "consistent": true
+    },
+    "job_type:part-time": {
+      "id": "job_type:part-time",
+      "label": "Job ads that are part-time",
+      "value": 21.4,
+      "display": "21%",
+      "n": 14,
+      "posting_ids": [
+        "4e0707128f",
+        "dbdc8d1db3",
+        "3b6af622bb"
+      ],
+      "alt_values": [
+        3.0
+      ],
+      "consistent": true
+    },
+    "job_type:contract": {
+      "id": "job_type:contract",
+      "label": "Job ads that are contract",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "4652b15461",
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "median_age_days": {
+      "id": "median_age_days",
+      "label": "Typical age of a job ad (days)",
+      "value": 10.0,
+      "display": "10 days",
+      "n": 14,
+      "posting_ids": [
+        "8e6e4ca51b",
+        "8e35ce3b80",
+        "4e0707128f",
+        "dbdc8d1db3",
+        "4a36cdc21b",
+        "4652b15461",
+        "7f96afe906",
+        "51ea286349",
+        "680e4b8af5",
+        "0d8d9f2670",
+        "3b6af622bb",
+        "c394493c67",
+        "d1ff017f29",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [],
       "consistent": true
     },
     "flexible_share": {

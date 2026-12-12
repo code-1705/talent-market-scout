@@ -13,6 +13,8 @@ import hashlib
 import random
 from datetime import date, timedelta
 
+VERSION = 2  # bump when the generator changes, so cached sample results are not reused
+
 ROLE_POOLS = {
     "data analyst": {
         "titles": ["Data Analyst", "Senior Data Analyst", "Junior Data Analyst", "Business Data Analyst", "Data Analyst - Marketing", "Lead Data Analyst"],
@@ -57,6 +59,21 @@ CITIES = {"us": ["Austin", "Seattle", "New York", "Chicago", "Boston", "Denver"]
 # annual pay ranges (min, max) by country, used for mid-level; seniority scales it
 PAY = {"in": (350_000, 1_800_000), "us": (60_000, 140_000), "gb": (30_000, 75_000), "ca": (60_000, 120_000), "au": (70_000, 140_000)}
 HOURLY_US = (22, 65)
+
+# sub-areas so the "where are the jobs" chart has something to show; keys are lower-case search locations
+AREAS = {
+    "bangalore": ["Whitefield", "Koramangala", "Electronic City", "Outer Ring Road", "HSR Layout", "Manyata Tech Park"],
+    "bengaluru": ["Whitefield", "Koramangala", "Electronic City", "Outer Ring Road", "HSR Layout", "Manyata Tech Park"],
+    "texas": ["Austin", "Dallas", "Houston", "San Antonio", "Plano", "Fort Worth"],
+    "aberdeen": ["Aberdeen", "Dyce", "Altens"],
+}
+
+
+def _area(r: random.Random, where: str, country: str) -> str:
+    areas = AREAS.get(where.strip().lower())
+    if areas:  # skewed, like real markets: the first areas get most ads
+        return f"{areas[min(len(areas) - 1, int(r.random() ** 1.8 * len(areas)))]}, {where.title()}"
+    return where.title() or r.choice(CITIES.get(country, [country.upper()]))
 
 
 def _rng(*parts) -> random.Random:
@@ -137,7 +154,7 @@ def search(country: str, page: int, params: dict) -> dict:
                 "id": rid,
                 "title": t,
                 "company": {"display_name": company},
-                "location": {"display_name": where.title() or r.choice(CITIES.get(country, [country.upper()]))},
+                "location": {"display_name": _area(r, where, country)},
                 "created": (today - timedelta(days=age)).isoformat() + "T00:00:00Z",
                 "salary_min": sal_min,
                 "salary_max": sal_max,
@@ -145,6 +162,8 @@ def search(country: str, page: int, params: dict) -> dict:
                 "description": desc,
                 "redirect_url": f"https://example.com/synthetic/{rid}",
                 "category": {"label": "Synthetic"},
+                "contract_type": "contract" if r.random() < 0.14 else "permanent",
+                "contract_time": "part_time" if r.random() < 0.06 else "full_time",
             }
         )
     return {"count": total, "results": results}
