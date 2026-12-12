@@ -397,6 +397,35 @@ function renderMarket(st, b, s, has, payOk, R) {
   return out;
 }
 
+// ------------------------------------------------------------------ client budget: where does it sit among real offers?
+const CUR_SYM = { USD: "$", GBP: "£", EUR: "€", CAD: "C$", AUD: "A$", INR: "₹" };
+function parseBudget(v) {
+  const t = String(v || "").toLowerCase().replace(/[, ]/g, "");
+  const m = t.match(/^[^\d]*(\d+(?:\.\d+)?)(k|l|lakh|lac)?/);
+  if (!m) return null;
+  let n = parseFloat(m[1]);
+  if (m[2] === "k") n *= 1e3; else if (m[2]) n *= 1e5;
+  return n > 0 ? n : null;
+}
+function budgetVerdict(n) {
+  const st = S.data.stats, pts = st.pay_points || [];
+  if (!n || pts.length < 5) return null;
+  const below = pts.filter((v) => v < n).length, share = below / pts.length;
+  const pctl = Math.round(share * 100);
+  const word = n < st.pay.p25 ? ["low", "var(--bad-ink)", "Below most offers: expect few strong candidates unless the role has other pulls."]
+    : n < st.pay.median ? ["below typical", "var(--warn-ink, #8a5a00)", "Inside the usual range but under the typical offer: workable, with a strong pitch."]
+    : n <= st.pay.p75 ? ["competitive", "var(--good-ink)", "At or above the typical offer: competitive."]
+    : ["strong", "var(--good-ink)", "Above 3 out of 4 offers: a strong position."];
+  return { n, pctl, below, total: pts.length, word: word[0], color: word[1], text: `${money(n)} is more than ${pctl}% of offers (${below} of ${pts.length} ads with a salary). ${word[2]}` };
+}
+function renderBudget() {
+  const inp = $("budgetIn"), out = $("budgetOut");
+  if (!inp) return;
+  const v = budgetVerdict(parseBudget(inp.value));
+  S.budget = inp.value.trim();
+  out.innerHTML = v ? `<b style="color:${v.color}">${esc(cap(v.word))}.</b> ${esc(v.text)}` : `<span class="muted">Type the budget to see where it sits among the ${(S.data.stats.pay_points || []).length} offers.</span>`;
+}
+
 function money(v) {
   const c = (S.data && S.data.stats.pay.currency) || "";
   if (c === "INR") return `₹${(v / 1e5).toFixed(1)}L`;
@@ -517,7 +546,8 @@ function renderBrief() {
   const mini = [
     has("median_age_days") ? `<button data-stat="median_age_days">Typical ad age<b>${esc(s.median_age_days.display)}</b></button>` : "",
     perm ? `<button data-stat="job_type:permanent">Permanent jobs<b>${esc(perm.display)}</b></button>` : "",
-    flex ? `<button data-stat="flexible_share">Remote or hybrid<b>${esc(flex.display)}</b></button>` : "",
+    flex ? `<button data-stat="flexible_share" data-tip="Out of the ${flex.n} ads that say where people work">Remote or hybrid<b>${esc(flex.display)}</b></button>` : "",
+    has("work_mode_stated_share") && s.work_mode_stated_share.value < 50 ? `<button data-stat="work_mode_stated_share" data-tip="Most ads do not say whether the job is remote, hybrid or in the office">Say where people work<b>${esc(s.work_mode_stated_share.display)}</b></button>` : "",
     has("fresh_7d_share") ? `<button data-stat="fresh_7d_share">Posted this week<b>${esc(s.fresh_7d_share.display)}</b></button>` : "",
     has("applicants_median") ? `<button data-stat="applicants_median" data-tip="How many people applied, from job boards that report it">People applying<b>${esc(s.applicants_median.display)}</b></button>` : "",
     has("reposted_share") ? `<button data-stat="reposted_share" data-tip="The same job posted again usually means it has not been filled yet">Posted more than once<b>${esc(s.reposted_share.display)}</b></button>` : "",
@@ -550,6 +580,8 @@ function renderBrief() {
     if (lv.length >= 2 && lv[0].median) lvSub = `A ${LEVEL_NAME[lv[lv.length - 1].level].toLowerCase()} earns about ${(lv[lv.length - 1].median / lv[0].median).toFixed(1)}× a ${LEVEL_NAME[lv[0].level].toLowerCase()}.`;
   }
   const payNotes = [st.pay.n_predicted_excluded ? `${st.pay.n_predicted_excluded} salary guesses added by the job site are not counted` : "", st.pay.hourly_converted + st.pay.monthly_converted ? `${st.pay.hourly_converted + st.pay.monthly_converted} hourly or monthly salaries changed to yearly` : ""].filter(Boolean).join(" · ");
+  const pts = st.pay_points || [];
+  if (payOk && pts.length >= 5) histBody += `<div class="budget"><label for="budgetIn">Check the client's budget</label><div class="budget-row"><span class="budget-cur">${esc(CUR_SYM[st.pay.currency] || st.pay.currency)}</span><input id="budgetIn" inputmode="numeric" placeholder="${esc(Math.round(st.pay.median).toLocaleString())}" value="${S.budget ? esc(S.budget) : ""}" aria-describedby="budgetOut"><span class="muted">a year</span></div><p id="budgetOut" class="budget-out" aria-live="polite"></p></div>`;
   html += `<div class="row r-75">${panel("pay", "What companies pay", payOk ? `Half of all offers fall between <b>${esc(s.pay_p25.display)}</b> and <b>${esc(s.pay_p75.display)}</b> a year. From ${st.pay.n_disclosed} ads that show a salary.` : "Too few job ads show a salary to set a pay range.", histBody + (payNotes ? `<div class="legend internal" style="margin-top:8px">${esc(payNotes)}.</div>` : ""), `Yearly, ${esc(st.pay.currency)}`)}
     ${panel("", "Pay by experience level", esc(lvSub), lvBody)}</div>`;
 
@@ -600,7 +632,7 @@ function renderBrief() {
   }
   const dm = st.degree_mix || {};
   if (dm.required || dm.preferred) expBody += segBar("University degree", dm, ["required", "preferred", "not mentioned"], { required: "Required", preferred: "Preferred", "not mentioned": "Not mentioned" }, "not mentioned").replace('class="seg-row"', 'class="seg-row" style="margin-top:16px"');
-  else if (Object.keys(dm).length) expBody += `<p class="note-line">No job ads ask for a university degree.</p>`;
+  else if (Object.keys(dm).length) expBody += `<p class="note-line">University degree: not stated in the ads read.</p>`;
   html += `<div class="row r-2">${panel("perks", "Benefits competitors offer", pk.length ? `${esc(pk[0].title)} is the most common benefit, in ${esc(s[pk[0].stat_id].display)} of ads.` : "", perkBody, "Share of ads")}
     ${panel("experience", "Experience asked for", has("years_median") ? `Most ads ask for about ${esc(s.years_median.display)} of experience.` : "", expBody)}</div>`;
 
@@ -640,12 +672,14 @@ function renderBrief() {
         <h3>${esc(ad.title)}</h3>
         <div class="ad-meta"><span>${fill(ad.location)}</span><span>${fill(ad.work_pattern)}</span><span>${fill(ad.job_type)}</span><span>${fill(ad.level)}</span></div>
         <p><b>Salary:</b> ${fill(ad.salary)}</p>
+        ${ad.reports_to ? `<div class="ad-meta"><span>${fill(ad.reports_to)}</span><span>${fill(ad.visa)}</span><span>${fill(ad.closing)}</span></div>` : ""}
         <h4>About the role</h4><p>${fill(ad.about)}</p>
         <h4>What you will do</h4>${list(ad.duties)}
         <h4>What you need</h4>${list(ad.must_have.concat(ad.experience ? [ad.experience] : []))}
         ${ad.nice_to_have.length ? `<h4>Nice to have</h4>${list(ad.nice_to_have)}` : ""}
         <h4>What we offer</h4>${list(["Salary: " + ad.salary].concat(ad.benefits))}
         <h4>How to apply</h4><p>${fill(ad.apply)}</p>
+        ${ad.fair_hiring ? `<p class="ad-fair">${fill(ad.fair_hiring)}</p>` : ""}
       </article>
       <aside class="ad-side">
         <div class="src-head">Checks before posting</div>
@@ -681,7 +715,6 @@ function renderBrief() {
     <div class="source">Source: ${esc(n.data_source)}. Click any number, bar or row to see the job ads behind it.</div>`;
   }
 
-  html += `<div class="present-bar"><span id="slideNo"></span><button id="prevSlide">← Back</button><button id="nextSlide">Next →</button><button id="exitPresent">Exit (Esc)</button></div>`;
   const root = $("brief");
   root.innerHTML = html;
   root.querySelectorAll("[data-stat]").forEach((el) => (el.onclick = () => openEvidence(el.dataset.stat)));
@@ -695,13 +728,11 @@ function renderBrief() {
     $("shareBtn").onclick = () => $("exportDlg").showModal();
     $("clientView").onchange = (e) => setClientView(e.target.checked);
     $("presentBtn").onclick = startPresent;
-    $("prevSlide").onclick = () => slide(-1);
-    $("nextSlide").onclick = () => slide(1);
-    $("exitPresent").onclick = stopPresent;
     const cj = $("copyJd");
     cj.onclick = () => { navigator.clipboard.writeText($("jd").textContent); cj.textContent = "Copied"; };
     if ($("copyAd")) $("copyAd").onclick = () => { navigator.clipboard.writeText(b.recommendations.job_ad.text); $("copyAd").textContent = "Copied"; };
   }
+  if ($("budgetIn")) { $("budgetIn").oninput = renderBudget; renderBudget(); }
   bindTips(root);
   renderNav();
 }
@@ -723,29 +754,120 @@ function spy() {
 }
 window.addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
 
-// ------------------------------------------------------------------ presentation mode (one row per screen)
+// ------------------------------------------------------------------ presentation: a real 16:9 deck, one takeaway per slide
 let slideIdx = 0;
-function slides() {
-  // Slide 1 = title, note and the key numbers; then every row of panels, then the job ad kit.
-  const kids = [...$("brief").children].filter((e) => !e.matches("details, .source, .present-bar"));
-  const k = kids.findIndex((e) => e.classList.contains("kpis"));
-  return k >= 0 ? [kids.slice(0, k + 1), ...kids.slice(k + 1).map((e) => [e])] : kids.map((e) => [e]);
+function deckSlides() {
+  const b = S.data.brief, st = S.data.stats, s = st.stats, r = b.recommendations, V = VERDICT[st.outlook] || VERDICT.Competitive;
+  const date = new Date(b.generated_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  const client = ($("expClient") && $("expClient").value.trim()) || "";
+  const payOk = st.pay.n_disclosed >= 5 && s.pay_median && s.pay_median.display;
+  const out = [];
+  const slideH = (kicker, title, body, cls = "") => `<section class="slide ${cls}"><div class="s-kicker">${esc(kicker)}</div><h2 class="s-title">${title}</h2><div class="s-body">${body}</div></section>`;
+  const bars = (rows, max) => `<div class="s-bars">${rows.map((x) => `<div class="s-bar"><span class="s-bar-name">${esc(x.name)}${x.tag ? ` <em>${esc(x.tag)}</em>` : ""}</span><span class="s-bar-track"><span style="width:${Math.max(2, (x.value / (max || 1)) * 100)}%;${x.muted ? "background:#cbd5e1" : ""}"></span></span><b>${esc(x.label)}</b></div>`).join("")}</div>`;
+
+  // 1. title
+  out.push(`<section class="slide s-cover"><div class="s-brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+    <div><div class="s-kicker">Hiring market brief</div><h1>${esc(b.role)}</h1><div class="s-place">${esc(b.location)}</div></div>
+    <div class="s-meta">${client ? `Prepared for <b>${esc(client)}</b> · ` : ""}${esc(date)} · ${esc(b.run_notes.postings_relevant)} current job ads</div></section>`);
+
+  // 2. in one minute
+  const tiles = [
+    ["How hard to hire", `<i class="s-dot" style="background:${V.color}"></i>${esc(V.word)}`],
+    ["Typical yearly pay", payOk ? esc(s.pay_median.display) : "Not enough data"],
+    ["Most offers", payOk ? `${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "–"],
+    ["Companies hiring", esc(s.distinct_employers.display)],
+  ];
+  const first = r.actions[0];
+  out.push(slideH("In one minute", esc(b.summary), `<div class="s-tiles">${tiles.map(([k, v]) => `<div class="s-tile"><span>${esc(k)}</span><b>${v}</b></div>`).join("")}</div>
+    ${first ? `<div class="s-callout"><span>First step</span>${esc(first.text.split(". ").slice(0, 2).join(". ").replace(/\.?$/, "."))}</div>` : ""}`, "s-onemin"));
+
+  // 3. difficulty
+  const sig = b.hiring_outlook.signals.filter((x) => x.points !== 0).concat(b.hiring_outlook.signals.filter((x) => x.points === 0)).slice(0, 4);
+  const ORDER = ["Favourable", "Competitive", "Hard to fill"], oi = ORDER.indexOf(st.outlook);
+  out.push(slideH("How hard is this hire?", `${esc(V.word)}. ${esc(b.hiring_outlook.reason.split(". ")[0])}.`,
+    `<div class="s-scale">${ORDER.map((o, k) => `<div class="${k === oi ? "on" : ""}" style="${k === oi ? `--c:${V.color}` : ""}"><span></span>${esc(VERDICT[o].word)}</div>`).join("")}</div>
+     <ul class="s-signals">${sig.map((x) => `<li><span class="s-chip ${x.points > 0 ? "up" : x.points < 0 ? "down" : ""}">${x.points > 0 ? "Harder" : x.points < 0 ? "Easier" : "Neutral"}</span><div><b>${esc(x.name)}</b> · ${esc(x.value)}<small>${esc(x.why)}</small></div></li>`).join("")}</ul>`));
+
+  // 4. pay
+  if (payOk) {
+    const pts = st.pay_points || [];
+    // Axis from the 5th to 95th percentile so one outlier does not squash the picture; dots beyond sit at the edge.
+    const q = (f) => pts.length ? pts[Math.min(pts.length - 1, Math.max(0, Math.round(f * (pts.length - 1))))] : null;
+    const lo = Math.min(st.pay.p25 * 0.8, q(0.05) ?? st.pay.p25), hi = Math.max(st.pay.p75 * 1.2, q(0.95) ?? st.pay.p75);
+    const at = (v) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+    const bv = S.budget && budgetVerdict(parseBudget(S.budget));
+    const dots = pts.map((v) => `<i style="left:${at(v)}%"></i>`).join("");
+    out.push(slideH("What to pay", `Half of all offers sit between <span class="hl">${esc(s.pay_p25.display)}</span> and <span class="hl">${esc(s.pay_p75.display)}</span> a year.`,
+      `<div class="s-range"><div class="s-range-track"><div class="s-range-band" style="left:${at(st.pay.p25)}%;width:${at(st.pay.p75) - at(st.pay.p25)}%"></div><div class="s-range-dots">${dots}</div>
+         <div class="s-range-mid" style="left:${at(st.pay.median)}%"><b>Typical ${esc(s.pay_median.display)}</b></div>
+         ${bv ? `<div class="s-range-budget" style="left:${at(bv.n)}%"><b>Client budget ${esc(money(bv.n))}</b></div>` : ""}</div>
+         <div class="s-range-axis"><span>${esc(money(lo))}</span><span>${esc(money(hi))}</span></div></div>
+       <p class="s-note">${bv ? `${esc(cap(bv.word))}: ${esc(bv.text)}` : `Each dot is one job ad that shows a salary (${pts.length || st.pay.n_disclosed} ads). ${esc(s.pay_p75.display)} would beat 3 out of 4 of them.`}</p>`));
+  }
+
+  // 5. competition
+  const emp = st.employers.slice(0, 6);
+  if (emp.length) {
+    const ag = s.agency_share;
+    out.push(slideH("Who you are competing with", `${esc(s.distinct_employers.display)} companies are hiring.${ag && ag.value >= 10 ? ` ${esc(ag.display)} of the ads are from recruitment agencies.` : ""}`,
+      bars(emp.map((e) => ({ name: e.company, value: e.count, label: `${e.count} ads`, tag: e.agency ? "Agency" : "", muted: e.agency })), emp[0].count)));
+  }
+
+  // 6. skills
+  const lead = (st.skills || []).filter((k) => !k.niche && k.share >= 0.1).slice(0, 6);
+  if (lead.length) out.push(slideH("Skills to lead with", `Companies most often ask for ${esc(lead.slice(0, 3).map((k) => k.skill).join(", "))}.`, bars(lead.map((k) => ({ name: k.skill, value: k.share, label: s[k.stat_id].display })), lead[0].share)));
+  else if ((st.skills || []).length) {
+    const named = (st.skills || []).filter((k) => !k.niche).slice(0, 5);
+    out.push(slideH("Skills", "Few job ads name specific skills, so agree the must-haves with the hiring manager.",
+      `${bars(named.map((k) => ({ name: k.skill, value: k.share, label: s[k.stat_id].display, muted: true })), 1)}<p class="s-note">Share of all ${esc(b.run_notes.postings_relevant)} ads naming each skill. Under 10% is too rare to call a must-have.</p>`));
+  }
+
+  // 7. market trend
+  const mk = b.market || {}, tr = (mk.trends || [])[0];
+  if (tr && tr.change_12m != null) {
+    out.push(slideH("The wider market", `${esc(tr.name)} are <span class="hl">${tr.change_12m >= 0 ? "up" : "down"} ${Math.abs(tr.change_12m)}%</span> on a year ago.`,
+      `<div class="s-chart">${trendChart((mk.trends || []).filter((x) => x.points.length))}</div><p class="s-note">Indeed Hiring Lab, national figures, week of ${esc(tr.latest_date)}.</p>`));
+  }
+
+  // 8. what to do
+  out.push(slideH("What to do", "Recommended next steps", `<ol class="s-steps">${r.actions.slice(0, 4).map((a) => `<li>${esc(a.text)}</li>`).join("")}</ol>`));
+
+  // 9. job ad
+  const ad = r.job_ad;
+  if (ad) out.push(slideH("The job ad", esc(ad.title), `<div class="s-ad"><div><span>Salary</span><b>${esc(ad.salary)}</b></div><div><span>Where and how</span><b>${esc(ad.location)} · ${esc(ad.work_pattern.replace(/\[|\]/g, ""))}</b></div>
+      <div><span>Must-have skills</span><b>${esc(ad.must_have.join(", ").replace(/\[|\]/g, ""))}</b></div><div><span>Level</span><b>${esc(ad.level.replace(/\[|\]/g, ""))}</b></div></div>`));
+
+  // 10. close
+  const used = (mk.sources || []).filter((x) => x.status === "used").map((x) => x.label);
+  out.push(`<section class="slide s-end"><div class="s-kicker">Thank you</div><h2 class="s-title">Every number comes from current job ads${used.length ? " and public data" : ""}.</h2>
+    <p class="s-note">${used.length ? `Sources: ${esc(used.join(", "))}.` : esc(b.run_notes.data_source)}</p><div class="s-brand"><span class="brand-mark">TS</span>Talent Market Scout</div></section>`);
+  return out;
 }
 function showSlide() {
-  const all = slides();
+  const all = $("deck").querySelectorAll(".slide");
   slideIdx = Math.max(0, Math.min(all.length - 1, slideIdx));
-  all.forEach((grp, i) => grp.forEach((el) => el.classList.toggle("slide-on", i === slideIdx)));
-  $("slideNo").textContent = `${slideIdx + 1} / ${all.length}`;
-  window.scrollTo(0, 0);
+  all.forEach((el, k) => el.classList.toggle("on", k === slideIdx));
+  $("deckNo").textContent = `${slideIdx + 1} / ${all.length}`;
+  $("deckProg").style.width = `${((slideIdx + 1) / all.length) * 100}%`;
 }
 function slide(d) { slideIdx += d; showSlide(); }
 function startPresent() {
-  document.body.classList.add("present"); slideIdx = 0; showSlide();
+  let deck = $("deck");
+  if (!deck) { deck = document.createElement("div"); deck.id = "deck"; deck.className = "deck"; document.body.appendChild(deck); }
+  deck.innerHTML = `<div class="deck-stage">${deckSlides().join("")}</div>
+    <div class="deck-bar"><button id="deckPrev" aria-label="Previous slide">←</button><span id="deckNo"></span><button id="deckNext" aria-label="Next slide">→</button><button id="deckExit">Exit</button></div>
+    <div class="deck-prog"><span id="deckProg"></span></div>`;
+  $("deckPrev").onclick = () => slide(-1);
+  $("deckNext").onclick = () => slide(1);
+  $("deckExit").onclick = stopPresent;
+  deck.querySelector(".deck-stage").onclick = (e) => { if (!e.target.closest("button")) slide(e.clientX < innerWidth / 3 ? -1 : 1); };
+  document.body.classList.add("present");
+  slideIdx = 0; showSlide();
   document.documentElement.requestFullscreen?.().catch(() => {});
 }
 function stopPresent() {
   document.body.classList.remove("present");
-  slides().flat().forEach((el) => el.classList.remove("slide-on"));
+  if ($("deck")) $("deck").remove();
   if (document.fullscreenElement) document.exitFullscreen?.();
 }
 document.addEventListener("keydown", (e) => {
@@ -823,6 +945,7 @@ function coverHtml(client) {
     <div class="cover-meta">${client ? `Prepared for <b>${esc(client)}</b> · ` : ""}${esc(date)}</div>
     <div class="cover-facts">${facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
     <p class="cover-summary">${esc(b.summary)}</p>
+    ${(() => { const v = S.budget && budgetVerdict(parseBudget(S.budget)); return v ? `<p class="cover-budget"><b>Client budget ${esc(money(v.n))}:</b> ${esc(v.word)}. More than ${v.pctl}% of offers.</p>` : ""; })()}
     <div class="cover-actions"><div class="cover-kicker">First steps</div><ol>${r.actions.slice(0, 3).map((a) => `<li>${esc(a.text)}</li>`).join("")}</ol></div>
     <div class="cover-foot">Every number comes from current job ads or named public data. ${esc(b.run_notes.postings_relevant)} job ads analysed.</div>`;
 }
@@ -837,20 +960,38 @@ function setupExport() {
     location.href = `/api/runs/${S.runId}/brief.md?${q}`;
     $("exportDlg").close();
   };
-  $("expPdf").onclick = () => {
+  // Print layout: a cover page in front, chosen version applied. Used for the on-screen preview and for printing.
+  let undo = null;
+  const enterPrintLayout = () => {
+    if (undo) return;
     const { client, view } = exportChoice();
-    $("exportDlg").close();
-    const was = S.clientView;
+    const was = S.clientView, t = document.title;
     setClientView(view === "client");
-    let cov = $("cover");
-    if (!cov) { cov = document.createElement("section"); cov.id = "cover"; cov.className = "cover"; $("brief").prepend(cov); }
+    const cov = document.createElement("section");
+    cov.id = "cover"; cov.className = "cover";
     cov.innerHTML = coverHtml(client);
-    const t = document.title;
+    $("brief").prepend(cov);
     document.title = `${S.data.brief.role} ${S.data.brief.location} hiring market brief${client ? " for " + client : ""}`;
-    const done = () => { cov.remove(); document.title = t; setClientView(was); window.removeEventListener("afterprint", done); };
+    undo = () => { cov.remove(); document.title = t; setClientView(was); document.body.classList.remove("previewing"); $("previewBar").classList.add("hidden"); undo = null; };
+  };
+  const printNow = () => {
+    enterPrintLayout();
+    const previewing = document.body.classList.contains("previewing");
+    const done = () => { window.removeEventListener("afterprint", done); if (!previewing && undo) undo(); };
     window.addEventListener("afterprint", done);
     setTimeout(() => window.print(), 50);
   };
+  $("expPdf").onclick = () => { $("exportDlg").close(); printNow(); };
+  $("expPreview").onclick = () => {
+    $("exportDlg").close();
+    enterPrintLayout();
+    document.body.classList.add("previewing");
+    $("previewBar").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  };
+  $("pvSave").onclick = printNow;
+  $("pvClose").onclick = () => undo && undo();
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("previewing") && undo) undo(); });
 }
 
 boot();

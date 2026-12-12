@@ -1,7 +1,7 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-12T06:14:55+00:00",
+  "generated_at": "2026-12-12T06:25:40+00:00",
   "summary": "There are 132 job ads for Software Engineer in Austin, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
@@ -20,7 +20,7 @@
     {
       "headline": "Typical pay is $124k a year",
       "claim": "Half of all offers fall between $105k and $164k a year.",
-      "so_what": "An offer below $124k will look weak next to other ads.",
+      "so_what": "Offers near $105k will struggle against other ads; $124k is the norm.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
@@ -74,13 +74,13 @@
     },
     {
       "headline": "Hybrid work is common",
-      "claim": "41% of job ads offer remote or hybrid work.",
+      "claim": "64% of the job ads that say where people work offer remote or hybrid work.",
       "so_what": "An office-only job will need better pay or a stronger pitch.",
       "stat_ids": [
         "flexible_share"
       ],
       "confidence": "High",
-      "n": 132
+      "n": 85
     }
   ],
   "recommendations": {
@@ -95,10 +95,12 @@
     "jd_opener": "Software Engineer, Austin. Pay: $105k to $164k a year. You will work with Kubernetes, Java and JavaScript.",
     "actions": [
       {
-        "text": "Offer at least $124k a year. That is the typical offer here; $164k would beat 3 out of 4 competing ads.",
+        "text": "Budget within $105k to $164k a year: half of all offers sit there and $124k is typical. $164k would beat 3 out of 4 competing ads. For a mid-level hire, ads typically pay $122k.",
         "stat_ids": [
+          "pay_p25",
+          "pay_p75",
           "pay_median",
-          "pay_p75"
+          "pay_median:mid"
         ]
       },
       {
@@ -131,13 +133,13 @@
         ]
       },
       {
-        "text": "Ask for about 5 years of experience: that is what most competing ads ask. Asking for much more shrinks the pool.",
+        "text": "For a mid-level role, ask for about 2 years of experience: that is what competing ads at this level ask. Asking for more shrinks the pool.",
         "stat_ids": [
-          "years_median"
+          "years_median:mid"
         ]
       },
       {
-        "text": "Offer hybrid or remote work if possible: 41% of competing ads already do.",
+        "text": "Offer hybrid or remote work if possible: 64% of the competing ads that say where people work offer it.",
         "stat_ids": [
           "flexible_share"
         ]
@@ -153,7 +155,7 @@
     "job_ad": {
       "title": "Software Engineer",
       "location": "Austin",
-      "work_pattern": "Hybrid or remote [agree office days] (41% of competing ads offer it)",
+      "work_pattern": "Hybrid or remote [agree office days]",
       "job_type": "Permanent",
       "level": "Mid-level",
       "salary": "$105k – $164k a year",
@@ -177,7 +179,7 @@
         "TypeScript",
         "Microservices"
       ],
-      "experience": "About 5 years of experience: what most competing ads ask for. Asking for more shrinks the pool.",
+      "experience": "About 2 years of experience.",
       "benefits": [
         "Health insurance [give the details]",
         "Relocation support [give the details]",
@@ -187,10 +189,18 @@
       ],
       "benefits_note": "Competitors most often offer health insurance (26%), relocation support (17%), extra leave (17%) and meals (17%). Name yours: 11% of ads name none, so listing them helps you stand out.",
       "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "reports_to": "[Reports to: job title of the manager]",
+      "visa": "[Visa sponsorship: yes / no]",
+      "closing": "[Closing date]",
+      "fair_hiring": "[Company name] is an equal opportunity employer. We consider all qualified applicants without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veteran status or any other protected characteristic.",
       "checks": [
         {
           "ok": true,
           "text": "The salary range is in the ad: only 57% of competing ads show one, so this stands out."
+        },
+        {
+          "ok": true,
+          "text": "Pay range included: several US states (such as California, Colorado, New York and Washington) require it in the ad."
         },
         {
           "ok": true,
@@ -209,7 +219,7 @@
           "text": "Fill in the parts in [square brackets] with the client before posting."
         }
       ],
-      "text": "Software Engineer\nAustin · Hybrid or remote [agree office days] (41% of competing ads offer it) · Permanent · Mid-level\nSalary: $105k – $164k a year\n\nAbout the role\n[Company name] is hiring a Software Engineer in Austin. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Kubernetes, Java and JavaScript.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Kubernetes\n- Java\n- JavaScript\n- REST APIs\n- AWS\n- About 5 years of experience: what most competing ads ask for. Asking for more shrinks the pool.\n\nNice to have\n- CI/CD\n- Python\n- TypeScript\n- Microservices\n\nWhat we offer\n- Salary: $105k – $164k a year\n- Health insurance [give the details]\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Meals [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
+      "text": "Software Engineer\nAustin · Hybrid or remote [agree office days] · Permanent · Mid-level\nSalary: $105k – $164k a year\n[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]\n\nAbout the role\n[Company name] is hiring a Software Engineer in Austin. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Kubernetes, Java and JavaScript.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Kubernetes\n- Java\n- JavaScript\n- REST APIs\n- AWS\n- About 2 years of experience.\n\nNice to have\n- CI/CD\n- Python\n- TypeScript\n- Microservices\n\nWhat we offer\n- Salary: $105k – $164k a year\n- Health insurance [give the details]\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Meals [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]\n\n[Company name] is an equal opportunity employer. We consider all qualified applicants without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veteran status or any other protected characteristic."
     }
   },
   "hiring_outlook": {
@@ -3032,12 +3042,110 @@
       "alt_values": [],
       "consistent": true
     },
+    "work_mode_stated_share": {
+      "id": "work_mode_stated_share",
+      "label": "Job ads that say whether the job is remote, hybrid or in the office",
+      "value": 64.4,
+      "display": "64%",
+      "n": 132,
+      "posting_ids": [
+        "ad7fde0fa1",
+        "9c40972509",
+        "b83961c3de",
+        "3c7162b94d",
+        "7da2914ff7",
+        "2174033c16",
+        "73b0e54df7",
+        "bb56c77521",
+        "d61f7e3f34",
+        "a051fac9bf",
+        "853f881590",
+        "3d9e87f003",
+        "5dd629c1d2",
+        "cd097ba1a2",
+        "5b39a42a09",
+        "3c6104d844",
+        "d00a931b72",
+        "738ab896d2",
+        "36f732bca1",
+        "99557a8e9d",
+        "23d31300f7",
+        "31007e6baf",
+        "a67243c29e",
+        "9ef8cc7b68",
+        "eb82c93699",
+        "9ccc8ade2e",
+        "ef39d0d509",
+        "9c81b161fd",
+        "74fa0e9e7b",
+        "deb952ee09",
+        "b7661dc5b6",
+        "8d4c3861b7",
+        "792ec5ca88",
+        "36c0ea6ddb",
+        "ffdb767586",
+        "99cf18fd0f",
+        "6e1a151414",
+        "604c5a3a23",
+        "6c8233911e",
+        "33b115dcbf",
+        "db614af0e5",
+        "2eab6d1806",
+        "f93cd0626c",
+        "3ba91aff73",
+        "50b63dd46e",
+        "407a640a80",
+        "2f9e9f68ba",
+        "66d75a76f5",
+        "2cf37494a7",
+        "fe6652a9db",
+        "61fd2170bf",
+        "1e174fc039",
+        "8883029f38",
+        "e7fcbaa001",
+        "9d275c7057",
+        "7ba466a1fa",
+        "76d8f7730b",
+        "9f2d4a6933",
+        "666479ef93",
+        "2d0e749d26",
+        "f17dc8b7eb",
+        "543ba324a3",
+        "4073bb2893",
+        "b963d181d8",
+        "1b3b9049af",
+        "41fd322005",
+        "7da09de8c9",
+        "6d1411e8a1",
+        "2929f0a82f",
+        "823c2254a1",
+        "e03fea1b70",
+        "d84a676e92",
+        "a6d89487a4",
+        "454d30f012",
+        "ca33d21d74",
+        "f4831e129a",
+        "98eac20c22",
+        "a093a347cb",
+        "f13e70fb0e",
+        "4500084321",
+        "e9f038018a",
+        "e9e7af821a",
+        "fe8e2b7ba4",
+        "5d2ab82bc7",
+        "49d19aff38"
+      ],
+      "alt_values": [
+        85.0
+      ],
+      "consistent": true
+    },
     "flexible_share": {
       "id": "flexible_share",
-      "label": "Job ads offering remote or hybrid work",
-      "value": 40.9,
-      "display": "41%",
-      "n": 132,
+      "label": "Remote or hybrid, out of the job ads that say where people work",
+      "value": 63.5,
+      "display": "64%",
+      "n": 85,
       "posting_ids": [
         "ad7fde0fa1",
         "9c40972509",
@@ -4332,6 +4440,129 @@
         "f93cd0626c",
         "fe6652a9db",
         "fe8e2b7ba4"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "years_median:mid": {
+      "id": "years_median:mid",
+      "label": "Typical years of experience asked for at mid level",
+      "value": 2.0,
+      "display": "2 years",
+      "n": 20,
+      "posting_ids": [
+        "0062efaf42",
+        "1706232bfb",
+        "269c300e26",
+        "31007e6baf",
+        "3c6104d844",
+        "5d2ab82bc7",
+        "663136cea6",
+        "738ab896d2",
+        "7da09de8c9",
+        "86cdf9afb4",
+        "9c40972509",
+        "9fe1afb7da",
+        "ad7fde0fa1",
+        "b963d181d8",
+        "bc842589ea",
+        "cd097ba1a2",
+        "d410e3513a",
+        "de11a8cfa6",
+        "e9f038018a",
+        "f4831e129a"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "years_median:senior": {
+      "id": "years_median:senior",
+      "label": "Typical years of experience asked for at senior level",
+      "value": 5.0,
+      "display": "5 years",
+      "n": 42,
+      "posting_ids": [
+        "117f145edb",
+        "1775ba8d3b",
+        "24a9c2b5d4",
+        "2b91c12173",
+        "2cf37494a7",
+        "32db618a11",
+        "36f732bca1",
+        "3d9e87f003",
+        "407a640a80",
+        "49d19aff38",
+        "4e9bebc8f8",
+        "543ba324a3",
+        "5ff3bfb5f4",
+        "604c5a3a23",
+        "666479ef93",
+        "66fe1bee9e",
+        "6886a90fa1",
+        "6c8233911e",
+        "6d1411e8a1",
+        "792ec5ca88",
+        "7ba466a1fa",
+        "7da2914ff7",
+        "817c6bc724",
+        "823c2254a1",
+        "8883029f38",
+        "99557a8e9d",
+        "a051fac9bf",
+        "a093a347cb",
+        "a67243c29e",
+        "b7661dc5b6",
+        "bb56c77521",
+        "c6bf06bdc5",
+        "c8cbe51a87",
+        "d61f7e3f34",
+        "e03fea1b70",
+        "e7fcbaa001",
+        "e82ac01046",
+        "eb82c93699",
+        "f17dc8b7eb",
+        "f2063488d5",
+        "f93cd0626c",
+        "fe8e2b7ba4"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "years_median:lead": {
+      "id": "years_median:lead",
+      "label": "Typical years of experience asked for at lead level",
+      "value": 5.0,
+      "display": "5 years",
+      "n": 28,
+      "posting_ids": [
+        "16d105d085",
+        "1e174fc039",
+        "2929f0a82f",
+        "301a62a2cc",
+        "3f225602de",
+        "4073bb2893",
+        "4311ff8117",
+        "4500084321",
+        "454d30f012",
+        "50b63dd46e",
+        "535f9af89f",
+        "5aae8fa500",
+        "61fd2170bf",
+        "66d75a76f5",
+        "73b0e54df7",
+        "840462fe54",
+        "853f881590",
+        "891a16b587",
+        "9ccc8ade2e",
+        "9ef8cc7b68",
+        "a6ad8e0fd7",
+        "c6200f1719",
+        "d00a931b72",
+        "d84a676e92",
+        "db614af0e5",
+        "deb952ee09",
+        "ef39d0d509",
+        "fe6652a9db"
       ],
       "alt_values": [],
       "consistent": true

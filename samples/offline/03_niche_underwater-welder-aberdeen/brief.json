@@ -1,7 +1,7 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-12T06:14:55+00:00",
+  "generated_at": "2026-12-12T06:25:40+00:00",
   "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.",
   "insights": [
     {
@@ -20,7 +20,7 @@
     {
       "headline": "Typical pay is £51k a year",
       "claim": "Half of all offers fall between £46k and £62k a year.",
-      "so_what": "An offer below £51k will look weak next to other ads.",
+      "so_what": "Offers near £46k will struggle against other ads; £51k is the norm.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
@@ -41,25 +41,23 @@
     },
     {
       "headline": "Welding is a must-have",
-      "claim": "Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.",
+      "claim": "Welding appears in 100% of ads.",
       "so_what": "Put these skills in the first lines of the job ad; candidates look for them first.",
       "stat_ids": [
-        "skill:welding",
-        "skill:communication",
-        "skill:customer-service"
+        "skill:welding"
       ],
       "confidence": "Medium",
       "n": 14
     },
     {
       "headline": "Hybrid work is common",
-      "claim": "50% of job ads offer remote or hybrid work.",
+      "claim": "70% of the job ads that say where people work offer remote or hybrid work.",
       "so_what": "An office-only job will need better pay or a stronger pitch.",
       "stat_ids": [
         "flexible_share"
       ],
       "confidence": "Medium",
-      "n": 14
+      "n": 10
     },
     {
       "headline": "A few companies dominate",
@@ -78,25 +76,22 @@
     "salary_band": "£46k – £62k per year",
     "salary_band_note": "Half of the 7 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
-      "Welding",
-      "Communication",
-      "Customer Service"
+      "Welding"
     ],
-    "jd_opener": "Underwater Welder, Aberdeen. Pay: £46k to £62k a year. You will work with Welding, Communication and Customer Service.",
+    "jd_opener": "Underwater Welder, Aberdeen. Pay: £46k to £62k a year. You will work with Welding.",
     "actions": [
       {
-        "text": "Offer at least £51k a year. That is the typical offer here; £62k would beat 3 out of 4 competing ads.",
+        "text": "Budget within £46k to £62k a year: half of all offers sit there and £51k is typical. £62k would beat 3 out of 4 competing ads.",
         "stat_ids": [
-          "pay_median",
-          "pay_p75"
+          "pay_p25",
+          "pay_p75",
+          "pay_median"
         ]
       },
       {
-        "text": "Open the job ad with the skills companies ask for most: Welding (100% of ads), Communication (100% of ads) and Customer Service (100% of ads).",
+        "text": "Open the job ad with the skills companies ask for most: Welding (100% of ads).",
         "stat_ids": [
-          "skill:welding",
-          "skill:communication",
-          "skill:customer-service"
+          "skill:welding"
         ]
       },
       {
@@ -114,7 +109,13 @@
         ]
       },
       {
-        "text": "Offer hybrid or remote work if possible: 50% of competing ads already do.",
+        "text": "For a mid-level role, ask for about 2 years of experience: that is what competing ads at this level ask. Asking for more shrinks the pool.",
+        "stat_ids": [
+          "years_median:mid"
+        ]
+      },
+      {
+        "text": "Offer hybrid or remote work if possible: 70% of the competing ads that say where people work offer it.",
         "stat_ids": [
           "flexible_share"
         ]
@@ -129,7 +130,7 @@
     "job_ad": {
       "title": "Underwater Welder",
       "location": "Aberdeen",
-      "work_pattern": "Hybrid or remote [agree office days] (50% of competing ads offer it)",
+      "work_pattern": "Hybrid or remote [agree office days]",
       "job_type": "Permanent",
       "level": "Mid-level",
       "salary": "£46k – £62k a year",
@@ -147,7 +148,7 @@
         "Communication",
         "Customer Service"
       ],
-      "experience": "About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.",
+      "experience": "About 2 years of experience.",
       "benefits": [
         "Relocation support [give the details]",
         "Extra leave [give the details]",
@@ -157,6 +158,10 @@
       ],
       "benefits_note": "Competitors most often offer relocation support (36%), extra leave (29%), stock options (29%) and bonus (14%). Name yours: 0% of ads name none, so listing them helps you stand out.",
       "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "reports_to": "[Reports to: job title of the manager]",
+      "visa": "[Visa sponsorship: yes / no]",
+      "closing": "[Closing date]",
+      "fair_hiring": "We welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process.",
       "checks": [
         {
           "ok": true,
@@ -179,7 +184,7 @@
           "text": "Fill in the parts in [square brackets] with the client before posting."
         }
       ],
-      "text": "Underwater Welder\nAberdeen · Hybrid or remote [agree office days] (50% of competing ads offer it) · Permanent · Mid-level\nSalary: £46k – £62k a year\n\nAbout the role\n[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Welding.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Welding\n- About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.\n\nNice to have\n- Communication\n- Customer Service\n\nWhat we offer\n- Salary: £46k – £62k a year\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Stock options [give the details]\n- Bonus [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
+      "text": "Underwater Welder\nAberdeen · Hybrid or remote [agree office days] · Permanent · Mid-level\nSalary: £46k – £62k a year\n[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]\n\nAbout the role\n[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Welding.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Welding\n- About 2 years of experience.\n\nNice to have\n- Communication\n- Customer Service\n\nWhat we offer\n- Salary: £46k – £62k a year\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Stock options [give the details]\n- Bonus [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]\n\nWe welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process."
     }
   },
   "hiring_outlook": {
@@ -951,12 +956,35 @@
       "alt_values": [],
       "consistent": true
     },
+    "work_mode_stated_share": {
+      "id": "work_mode_stated_share",
+      "label": "Job ads that say whether the job is remote, hybrid or in the office",
+      "value": 71.4,
+      "display": "71%",
+      "n": 14,
+      "posting_ids": [
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "7f96afe906",
+        "3b6af622bb",
+        "4a36cdc21b",
+        "4652b15461",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        10.0
+      ],
+      "consistent": true
+    },
     "flexible_share": {
       "id": "flexible_share",
-      "label": "Job ads offering remote or hybrid work",
-      "value": 50.0,
-      "display": "50%",
-      "n": 14,
+      "label": "Remote or hybrid, out of the job ads that say where people work",
+      "value": 70.0,
+      "display": "70%",
+      "n": 10,
       "posting_ids": [
         "8e35ce3b80",
         "c394493c67",
@@ -1123,92 +1151,18 @@
       ],
       "consistent": true
     },
-    "years:0": {
-      "id": "years:0",
-      "label": "Job ads asking for 0–1 years of experience",
-      "value": 0.0,
-      "display": "0%",
-      "n": 9,
-      "posting_ids": [],
-      "alt_values": [
-        0.0
-      ],
-      "consistent": true
-    },
-    "years:2": {
-      "id": "years:2",
-      "label": "Job ads asking for 2–3 years of experience",
-      "value": 100.0,
-      "display": "100%",
-      "n": 9,
-      "posting_ids": [
-        "8e35ce3b80",
-        "dbdc8d1db3",
-        "c394493c67",
-        "0d8d9f2670",
-        "7f96afe906",
-        "3b6af622bb",
-        "680e4b8af5",
-        "4a36cdc21b",
-        "a4dcdc68d3"
-      ],
-      "alt_values": [
-        9.0
-      ],
-      "consistent": true
-    },
-    "years:4": {
-      "id": "years:4",
-      "label": "Job ads asking for 4–5 years of experience",
-      "value": 0.0,
-      "display": "0%",
-      "n": 9,
-      "posting_ids": [],
-      "alt_values": [
-        0.0
-      ],
-      "consistent": true
-    },
-    "years:6": {
-      "id": "years:6",
-      "label": "Job ads asking for 6–8 years of experience",
-      "value": 0.0,
-      "display": "0%",
-      "n": 9,
-      "posting_ids": [],
-      "alt_values": [
-        0.0
-      ],
-      "consistent": true
-    },
-    "years:9": {
-      "id": "years:9",
-      "label": "Job ads asking for 9+ years of experience",
-      "value": 0.0,
-      "display": "0%",
-      "n": 9,
-      "posting_ids": [],
-      "alt_values": [
-        0.0
-      ],
-      "consistent": true
-    },
-    "years_median": {
-      "id": "years_median",
-      "label": "Typical years of experience asked for",
+    "years_median:mid": {
+      "id": "years_median:mid",
+      "label": "Typical years of experience asked for at mid level",
       "value": 2.0,
       "display": "2 years",
-      "n": 9,
+      "n": 5,
       "posting_ids": [
         "0d8d9f2670",
-        "3b6af622bb",
-        "4a36cdc21b",
         "680e4b8af5",
         "7f96afe906",
         "8e35ce3b80",
-        "a4dcdc68d3",
-        "c394493c67",
-        "dbdc8d1db3"
+        "c394493c67"
       ],
       "alt_values": [],
       "consistent": true

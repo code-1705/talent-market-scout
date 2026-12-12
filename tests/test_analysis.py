@@ -209,3 +209,32 @@ def test_company_legal_forms_are_merged():
 
     e = employers([P(1, company="Oracle"), P(2, company="Oracle Corporation"), P(3, company="ORACLE Inc."), P(4, company="Visa")])
     assert e == {"Oracle": ["1", "2", "3"], "Visa": ["4"]}
+
+
+def test_second_review_rules():
+    """Rare skills are not must-haves; silence is 'not stated'; experience matches the level; pay advice is a range."""
+    from scout.brief import NO_SKILLS, actions, assemble, template_draft, to_markdown
+    from scout.schemas import HiringRequest, RunNotes
+
+    posts = [P(i, company=f"Co{i % 12}", location="Austin", created="2026-12-05", salary_min=100_000 + i * 1000, salary_max=100_000 + i * 1000) for i in range(40)]
+    facts = [PostingFacts(posting_id=p.id, skills=["Java"] if i < 2 else [], seniority="mid" if i < 30 else "lead",
+                          work_mode="hybrid" if i < 4 else "unspecified", years_min=3 if i < 6 else (12 if 30 <= i < 36 else None)) for i, p in enumerate(posts)]
+    st = compute_stats(posts, 40, facts, "us", 30, today=date(2026, 12, 12))
+    assert st.stats["work_mode_stated_share"].display == "10%" and st.stats["flexible_share"].display == "100%"
+    assert "years_median" in st.stats and st.stats["years_median:mid"].display == "3 years" and st.pay_points == sorted(st.pay_points)
+
+    req = HiringRequest(role="Software Engineer", location="Austin", country="us")
+    notes = RunNotes(questions_asked=[], assumptions=[], search_plan=None, searches=[], broaden_steps=[], postings_fetched=40, postings_relevant=40, postings_analysed=40, data_source="test", llm="stub", errors=[], brief_attempts=1, verifier="passed")
+    draft = template_draft(st, req)
+    assert draft.lead_skills == [NO_SKILLS]
+    assert any(i.headline == "Few ads name specific skills" for i in draft.insights)
+    assert any(i.headline == "Most ads do not say where people work" for i in draft.insights)
+    acts = " ".join(a.text for a in actions(st))
+    assert "Budget within" in acts and "Offer at least" not in acts and "about 3 years" in acts and "12 years" not in acts
+    b = assemble(draft, st, req, notes)
+    ad = b.recommendations.job_ad
+    assert ad.must_have[0].startswith("[Key skills") and ad.experience == "About 3 years of experience."
+    assert "equal opportunity employer" in ad.text and "[Visa sponsorship" in ad.text and "[Closing date]" in ad.text
+    assert any("California" in c.text for c in ad.checks)
+    md = to_markdown(b, "client")
+    assert "## At a glance" not in md and "## Summary" not in md and "not stated" in md.lower()

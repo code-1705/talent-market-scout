@@ -4,35 +4,26 @@
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
+There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.
+
 ## In one minute
 
 - **How hard to hire:** Competitive. Companies keep re-posting, so these jobs stay open.
 - **What to pay:** typically £51k a year; most offers sit between £46k and £62k.
 - **Competition:** 14 open job ads from 11 companies.
-- **Lead the job ad with:** Welding, Communication, Customer Service.
-- **First step:** Offer at least £51k a year. That is the typical offer here; £62k would beat 3 out of 4 competing ads.
-
-## At a glance
-
-| | |
-|---|---|
-| **How hard to hire** | **Competitive** |
-| **Suggested title** | Underwater Welder |
-| **Salary range** | £46k – £62k per year |
-| **Lead skills** | Welding, Communication, Customer Service |
-
-## Summary
-
-There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.
+- **Lead the job ad with:** Welding.
+- **First step:** Budget within £46k to £62k a year: half of all offers sit there and £51k is typical. £62k would beat 3 out of 4 competing ads.
+- **Suggested title:** Underwater Welder.
 
 ## What to do
 
-1. Offer at least £51k a year. That is the typical offer here; £62k would beat 3 out of 4 competing ads.
-2. Open the job ad with the skills companies ask for most: Welding (100% of ads), Communication (100% of ads) and Customer Service (100% of ads).
+1. Budget within £46k to £62k a year: half of all offers sit there and £51k is typical. £62k would beat 3 out of 4 competing ads.
+2. Open the job ad with the skills companies ask for most: Welding (100% of ads).
 3. Use the job title "Underwater Welder". It is the one candidates search for: 8 competing ads use it.
 4. List the benefits in the job ad. Competitors most often offer relocation support (36%), extra leave (29%) and stock options (29%).
-5. Offer hybrid or remote work if possible: 50% of competing ads already do.
-6. Move fast on good candidates: 11 companies are hiring for this role.
+5. For a mid-level role, ask for about 2 years of experience: that is what competing ads at this level ask. Asking for more shrinks the pool.
+6. Offer hybrid or remote work if possible: 70% of the competing ads that say where people work offer it.
+7. Move fast on good candidates: 11 companies are hiring for this role.
 
 ## Key findings
 
@@ -42,18 +33,18 @@ There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hirin
 
 **Typical pay is £51k a year** · _Low confidence, based on 7 job ads_  
 Half of all offers fall between £46k and £62k a year.  
-→ An offer below £51k will look weak next to other ads.
+→ Offers near £46k will struggle against other ads; £51k is the norm.
 
 **Most ads show the salary** · _Medium confidence, based on 14 job ads_  
 50% of job ads show a salary.  
 → Leaving the salary out would look unusual here.
 
 **Welding is a must-have** · _Medium confidence, based on 14 job ads_  
-Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.  
+Welding appears in 100% of ads.  
 → Put these skills in the first lines of the job ad; candidates look for them first.
 
-**Hybrid work is common** · _Medium confidence, based on 14 job ads_  
-50% of job ads offer remote or hybrid work.  
+**Hybrid work is common** · _Medium confidence, based on 10 job ads_  
+70% of the job ads that say where people work offer remote or hybrid work.  
 → An office-only job will need better pay or a stronger pitch.
 
 **A few companies dominate** · _Medium confidence, based on 14 job ads_  
@@ -89,17 +80,9 @@ Contoso (synthetic) is the busiest employer (2 ads); the 5 busiest companies pos
 
 ## Experience asked for
 
-Typical ask: **2 years** (from 9 ads that state it).
+Too few job ads state the years of experience to show a typical ask.
 
-| Years | Share of ads |
-|---|---|
-| 0–1 years | 0% |
-| 2–3 years | 100% |
-| 4–5 years | 0% |
-| 6–8 years | 0% |
-| 9+ years | 0% |
-
-**University degree:** required in 29% of ads, preferred in 14%.
+**University degree:** required in 29% of ads, preferred in 14%; the rest do not say.
 
 **Posted more than once:** 29% of job ads (re-posting is a sign a job is hard to fill).
 
@@ -131,8 +114,9 @@ Typical ask: **2 years** (from 9 ads that state it).
 _Built from the market data. Fill in the parts in [square brackets] with the client before posting._
 
 **Underwater Welder**  
-Aberdeen · Hybrid or remote [agree office days] (50% of competing ads offer it) · Permanent · Mid-level  
-**Salary:** £46k – £62k a year
+Aberdeen · Hybrid or remote [agree office days] · Permanent · Mid-level  
+**Salary:** £46k – £62k a year  
+[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]
 
 **About the role**  
 [Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]
@@ -147,7 +131,7 @@ Aberdeen · Hybrid or remote [agree office days] (50% of competing ads offer it)
 **What you need**
 
 - Welding
-- About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.
+- About 2 years of experience.
 
 **Nice to have**
 
@@ -167,6 +151,8 @@ _Competitors most often offer relocation support (36%), extra leave (29%), stock
 
 **How to apply**  
 [How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]
+
+_We welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process._
 
 **Checks before posting**
 
@@ -249,7 +235,8 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 | Job ads that are permanent | 64% | 14 | 9 |
 | Job ads that are part-time | 14% | 14 | 2 |
 | Typical age of a job ad (days) | 22 days | 14 | 14 |
-| Job ads offering remote or hybrid work | 50% | 14 | 7 |
+| Job ads that say whether the job is remote, hybrid or in the office | 71% | 14 | 10 |
+| Remote or hybrid, out of the job ads that say where people work | 70% | 10 | 7 |
 | Job ads offering relocation support | 36% | 14 | 5 |
 | Job ads offering extra leave | 29% | 14 | 4 |
 | Job ads offering stock options | 29% | 14 | 4 |
@@ -260,12 +247,7 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 | Job ads offering flexible hours | 7% | 14 | 1 |
 | Job ads offering retirement plan | 7% | 14 | 1 |
 | Job ads that name no benefits | 0% | 14 | 0 |
-| Job ads asking for 0–1 years of experience | 0% | 9 | 0 |
-| Job ads asking for 2–3 years of experience | 100% | 9 | 9 |
-| Job ads asking for 4–5 years of experience | 0% | 9 | 0 |
-| Job ads asking for 6–8 years of experience | 0% | 9 | 0 |
-| Job ads asking for 9+ years of experience | 0% | 9 | 0 |
-| Typical years of experience asked for | 2 years | 9 | 9 |
+| Typical years of experience asked for at mid level | 2 years | 5 | 5 |
 | Job ads where a degree is required | 29% | 14 | 4 |
 | Job ads where a degree is preferred | 14% | 14 | 2 |
 | Job ads posted more than once | 29% | 14 | 4 |

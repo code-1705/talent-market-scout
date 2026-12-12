@@ -28,6 +28,8 @@ from scout.schemas import (
 )
 
 MIN_PAY_N = 5
+LEAD_SHARE = 0.10
+NO_SKILLS = "Agree with the hiring manager (few ads name skills)"  # a skill named in fewer ads than this is not a market must-have
 # Soft skills appear in most ads and say little; prefer concrete skills when choosing what to lead an ad with.
 SOFT = {"communication", "customer service", "stakeholder management", "teamwork", "problem solving", "leadership", "time management", "attention to detail"}
 
@@ -35,6 +37,20 @@ SOFT = {"communication", "customer service", "stakeholder management", "teamwork
 def _hard_first(skills):
     """Concrete skills before soft ones; skills that only belong to a specialist version of the job are left out."""
     return sorted((s for s in skills if not s.niche), key=lambda s: s.skill.lower() in SOFT)
+
+
+def lead_skills(stats: MarketStats) -> list:
+    """Concrete skills named in at least 10% of ads: the only ones worth calling what the market asks for."""
+    return [s for s in _hard_first(stats.skills) if s.share >= LEAD_SHARE and s.skill.lower() not in SOFT][:5]
+
+
+def _job_level(stats: MarketStats) -> str | None:
+    known = {k: v for k, v in stats.seniority_mix.items() if k != "unspecified" and v}
+    total = sum(stats.seniority_mix.values())
+    if not known or not total:
+        return None
+    k = max(known, key=known.get)
+    return k if known[k] / total >= 0.4 else None
 
 
 def _employers(stats: MarketStats) -> list:
@@ -56,14 +72,22 @@ def actions(stats: MarketStats) -> list[Action]:
     S, out = stats.stats, []
     pay = stats.pay
     if pay.n_disclosed >= MIN_PAY_N:
-        out.append(Action(text=f"Offer at least {S['pay_median'].display} a year. That is the typical offer here; {S['pay_p75'].display} would beat 3 out of 4 competing ads.", stat_ids=["pay_median", "pay_p75"]))
+        lvl = _job_level(stats)
+        lp = S.get(f"pay_median:{lvl}") if lvl else None
+        line = f"Budget within {S['pay_p25'].display} to {S['pay_p75'].display} a year: half of all offers sit there and {S['pay_median'].display} is typical. {S['pay_p75'].display} would beat 3 out of 4 competing ads."
+        if lp and lp.n >= 10:
+            line += f" For a {lvl.replace('mid', 'mid-level')} hire, ads typically pay {lp.display}."
+        out.append(Action(text=line, stat_ids=["pay_p25", "pay_p75", "pay_median"] + ([lp.id] if lp and lp.n >= 10 else [])))
     else:
         out.append(Action(text=f"Agree the salary with the client using other sources: only {S['pay_disclosed_share'].display} of competing ads show a salary.", stat_ids=["pay_disclosed_share"]))
     if stats.relevant and pay.share_disclosed < 0.5:
         out.append(Action(text=f"Put the salary in the job ad. Only {S['pay_disclosed_share'].display} of competing ads do, so yours will stand out.", stat_ids=["pay_disclosed_share"]))
-    top = _hard_first([s for s in stats.skills if s.tier in ("must-have", "common")])[:3] or _hard_first(stats.skills)[:3]
+    top = lead_skills(stats)[:3]
     if top:
         out.append(Action(text="Open the job ad with the skills companies ask for most: " + _join([f"{s.skill} ({S[s.stat_id].display} of ads)" for s in top]) + ".", stat_ids=[s.stat_id for s in top]))
+    elif _hard_first(stats.skills):
+        s0 = _hard_first(stats.skills)[0]
+        out.append(Action(text=f"Agree the must-have skills with the hiring manager: few ads name any, and the most named, {s0.skill}, appears in only {S[s0.stat_id].display} of ads.", stat_ids=[s0.stat_id]))
     if stats.titles:
         t = stats.titles[0]
         out.append(Action(text=f"Use the job title \"{t.title}\". It is the one candidates search for: {S[t.stat_id].display} competing ads use it.", stat_ids=[t.stat_id]))
@@ -73,15 +97,16 @@ def actions(stats: MarketStats) -> list[Action]:
     common_perks = [p for p in stats.perks if (S[p.stat_id].value or 0) >= 15][:3]
     if common_perks:
         out.append(Action(text="List the benefits in the job ad. Competitors most often offer " + _join([f"{p.title.lower()} ({S[p.stat_id].display})" for p in common_perks]) + ".", stat_ids=[p.stat_id for p in common_perks]))
-    ym = S.get("years_median")
-    if ym and ym.n >= 10:
-        out.append(Action(text=f"Ask for about {ym.display} of experience: that is what most competing ads ask. Asking for much more shrinks the pool.", stat_ids=["years_median"]))
+    lvl = _job_level(stats)
+    ym = S.get(f"years_median:{lvl}") if lvl else None
+    if ym:
+        out.append(Action(text=f"For a {lvl.replace('mid', 'mid-level')} role, ask for about {ym.display} of experience: that is what competing ads at this level ask. Asking for more shrinks the pool.", stat_ids=[ym.id]))
     om, gap = S.get("ext:official_median"), S.get("ext:ads_vs_official")
     if om and stats.market and stats.market.official_pay:
         o = stats.market.official_pay[0]
         line = f"Check the offer against official pay: the US government's figure for {o.occupation} in {o.area} is {om.display} a year ({o.year})"
         if gap and pay.n_disclosed >= MIN_PAY_N:
-            line += f"; the job ads here typically pay {gap.display} {'more' if (gap.value or 0) >= 0 else 'less'}"
+            line += f"; the job ads here typically pay {gap.display.lstrip('+−')} {'more' if (gap.value or 0) >= 0 else 'less'}"
         out.append(Action(text=line + ".", stat_ids=["ext:official_median"] + (["ext:ads_vs_official"] if gap and pay.n_disclosed >= MIN_PAY_N else [])))
     tr = S.get("ext:trend_12m")
     if tr and tr.value is not None and abs(tr.value) >= 10 and stats.market and stats.market.trends:
@@ -97,9 +122,11 @@ def actions(stats: MarketStats) -> list[Action]:
     if ag and ag.value is not None and ag.value >= 20:
         real = _employers(stats)[:3]
         out.append(Action(text=f"Read the competition with care: {ag.display} of the ads come from recruitment agencies filling jobs for their clients" + (", so the employers to watch are " + _join([e.company for e in real]) + "." if real else "."), stat_ids=["agency_share"] + [e.stat_id for e in real]))
-    flex = S.get("flexible_share")
-    if flex and flex.value is not None and flex.value >= 30:
-        out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of competing ads already do.", stat_ids=["flexible_share"]))
+    flex, said = S.get("flexible_share"), S.get("work_mode_stated_share")
+    if flex and said and (said.value or 0) >= 50 and flex.value is not None and flex.value >= 30:
+        out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of the competing ads that say where people work offer it.", stat_ids=["flexible_share"]))
+    elif said and (said.value or 0) < 50:
+        out.append(Action(text=f"State the work pattern clearly: only {said.display} of competing ads say whether the job is remote, hybrid or in the office.", stat_ids=["work_mode_stated_share"]))
     if stats.relevant:
         if stats.outlook == "Hard to fill":
             out.append(Action(text=f"Expect a longer search or a higher offer: {S['distinct_employers'].display} companies are hiring and {S['fresh_7d_share'].display} of their ads went up this week.", stat_ids=["distinct_employers", "fresh_7d_share"]))
@@ -133,7 +160,7 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             DraftInsight(
                 headline=f"Typical pay is {S['pay_median'].display} a year",
                 claim=f"Half of all offers fall between {S['pay_p25'].display} and {S['pay_p75'].display} a year.",
-                so_what=f"An offer below {S['pay_median'].display} will look weak next to other ads.",
+                so_what=f"Offers near {S['pay_p25'].display} will struggle against other ads; {S['pay_median'].display} is the norm.",
                 stat_ids=["pay_median", "pay_p25", "pay_p75"],
             )
         )
@@ -146,8 +173,16 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             stat_ids=["pay_disclosed_share"],
         )
     )
-    if stats.skills:
-        top = _hard_first(stats.skills)[:3]
+    if stats.skills and not lead_skills(stats) and _hard_first(stats.skills):
+        s0 = _hard_first(stats.skills)[0]
+        ins.append(DraftInsight(
+            headline="Few ads name specific skills",
+            claim=f"The most named skill, {s0.skill}, appears in only {S[s0.stat_id].display} of ads.",
+            so_what="The market gives no clear must-haves here: agree them with the hiring manager.",
+            stat_ids=[s0.stat_id],
+        ))
+    elif stats.skills:
+        top = lead_skills(stats)[:3]
         lead = top[0]
         ins.append(
             DraftInsight(
@@ -157,8 +192,9 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
                 stat_ids=[s.stat_id for s in top],
             )
         )
-    if len(stats.pay_by_level) >= 2:
-        lo_l, hi_l = stats.pay_by_level[0], stats.pay_by_level[-1]
+    solid = [x for x in stats.pay_by_level if x.n >= 10]  # a finding needs 10+ salaries at each end
+    if len(solid) >= 2:
+        lo_l, hi_l = solid[0], solid[-1]
         ins.append(
             DraftInsight(
                 headline="More experience, much higher pay",
@@ -176,12 +212,19 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             so_what=f"If the job truly needs {b.skill}, budget for it; if not, leave it out of the ad.",
             stat_ids=[b.stat_id],
         ))
-    flex = S.get("flexible_share")
-    if flex and flex.value is not None and flex.n >= 10:
+    flex, said = S.get("flexible_share"), S.get("work_mode_stated_share")
+    if said and (said.value or 0) < 50:
+        ins.append(DraftInsight(
+            headline="Most ads do not say where people work",
+            claim=f"Only {said.display} of job ads say whether the job is remote, hybrid or in the office.",
+            so_what="Stating the work pattern clearly is an easy way to stand out.",
+            stat_ids=["work_mode_stated_share"],
+        ))
+    elif flex and flex.value is not None and flex.n >= 10:
         ins.append(
             DraftInsight(
                 headline="Hybrid work is common" if flex.value >= 30 else "Most jobs are in the office",
-                claim=f"{flex.display} of job ads offer remote or hybrid work.",
+                claim=f"{flex.display} of the job ads that say where people work offer remote or hybrid work.",
                 so_what="An office-only job will need better pay or a stronger pitch." if flex.value >= 30 else "Office-based work is normal here, so it is not a drawback.",
                 stat_ids=["flexible_share"],
             )
@@ -211,7 +254,7 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     if len(ins) < 3:
         ins.append(DraftInsight(headline="Small sample", claim=f"{S['fetched_postings'].display} job ads were found before filtering.", so_what="Results are based on a small sample.", stat_ids=["fetched_postings"]))
 
-    lead = [s.skill for s in _hard_first(stats.skills)[:3]]
+    lead = [s.skill for s in lead_skills(stats)[:3]]
     pay_line = f" Pay: {S['pay_p25'].display} to {S['pay_p75'].display} a year." if stats.pay.n_disclosed >= MIN_PAY_N else ""
     title = stats.titles[0].title if stats.titles else role
     opener = f"{title}, {place}.{pay_line}" + (f" You will work with {_join(lead)}." if lead else "")
@@ -228,7 +271,7 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
         summary=f"There are {S['relevant_postings'].display} job ads for {role} in {place}, from {S['distinct_employers'].display} companies. {verdict}" + (f": {reasons[0].why[0].lower() + reasons[0].why[1:]}." if reasons else "."),
         insights=ins[:7],
         suggested_title=title,
-        lead_skills=lead or ["(not enough skill data)"],
+        lead_skills=lead or [NO_SKILLS],
         jd_opener=opener,
         outlook_reason=(reason + ".") if reason else "No strong signals either way.",
     )
@@ -254,18 +297,19 @@ def job_ad(stats: MarketStats, req: HiringRequest, title: str, band: str | None)
     S = stats.stats
     place = req.location or "[Location]"
     mode, _ = _top(stats.work_mode_mix, "unspecified")
-    flex = S.get("flexible_share")
-    if flex and (flex.value or 0) >= 30:
-        work = f"Hybrid or remote [agree office days] ({flex.display} of competing ads offer it)"
+    flex, said = S.get("flexible_share"), S.get("work_mode_stated_share")
+    if flex and said and (said.value or 0) >= 50 and (flex.value or 0) >= 30:
+        work = "Hybrid or remote [agree office days]"
     else:
         work = f"{MODE_WORDS[mode]} [confirm with the client]" if mode else "[In the office / hybrid / remote]"
     kind, _ = _top(stats.contract_mix, "Not stated")
-    level, _ = _top(stats.seniority_mix, "unspecified")
+    level = _job_level(stats)
     hard = _hard_first(stats.skills)
-    must = [s.skill for s in hard if s.tier in ("must-have", "common") and s.skill.lower() not in SOFT][:5] or [s.skill for s in hard if s.skill.lower() not in SOFT][:3]
-    nice = [s.skill for s in hard if s.skill not in must][:4]
-    ym = S.get("years_median")
-    exp = f"About {ym.display} of experience: what most competing ads ask for. Asking for more shrinks the pool." if ym else None
+    market_must = [s.skill for s in lead_skills(stats)]
+    must = market_must or ["[Key skills: agree 3 to 5 with the hiring manager]"]
+    nice = [s.skill for s in hard if s.skill not in market_must and s.count >= 2][:4]
+    ym = S.get(f"years_median:{level}") if level else None
+    exp = f"About {ym.display} of experience." if ym else "[Years of experience, if any: keep it modest, high asks shrink the pool]"
     dr = S.get("degree_required_share")
     if dr and (dr.value or 0) >= 30:
         exp = (exp + " " if exp else "") + f"A degree in a related subject, or equal experience ({dr.display} of ads ask for a degree)."
@@ -273,18 +317,24 @@ def job_ad(stats: MarketStats, req: HiringRequest, title: str, band: str | None)
     benefits = [f"{p.title} [give the details]" for p in perks] + ["[Holiday days and other benefits]"]
     bnote = ("Competitors most often offer " + _join([f"{p.title.lower()} ({S[p.stat_id].display})" for p in perks]) + ". Name yours: " + (f"{S['no_perks_share'].display} of ads name none, so listing them helps you stand out." if "no_perks_share" in S else "it helps you stand out.")) if perks else "Few competing ads name benefits, so listing yours helps you stand out."
     salary = (band or "").replace(" per year", " a year") or "[Salary: too few competing ads show pay, agree it with the client]"
-    lead = must[:3]
+    lead = market_must[:3]
     about = f"[Company name] is hiring a {title} in {place}. [Two lines on the team, what it does, and why this role matters.]"
     duties = (["Work every day with " + _join(lead) + "."] if lead else []) + ["[Main task 1, agreed with the hiring manager]", "[Main task 2]", "[Main task 3]"]
     apply = "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
     level_word = LEVEL_WORDS.get(level or "", "[Level]")
     kind_word = kind or "[Permanent / contract]"
 
-    lines = [title, f"{place} · {work} · {kind_word} · {level_word}", f"Salary: {salary}", "", "About the role", about, "", "What you will do"]
-    lines += [f"- {d}" for d in duties] + ["", "What you need"] + [f"- {m}" for m in must] + ([f"- {exp}"] if exp else [])
+    country = (req.country or "").lower()
+    fair = {
+        "us": "[Company name] is an equal opportunity employer. We consider all qualified applicants without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veteran status or any other protected characteristic.",
+        "gb": "We welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process.",
+    }.get(country, "We welcome applications from everyone. Tell us if you need any adjustments during the hiring process.")
+    reports, visa, closing = "[Reports to: job title of the manager]", "[Visa sponsorship: yes / no]", "[Closing date]"
+    lines = [title, f"{place} · {work} · {kind_word} · {level_word}", f"Salary: {salary}", f"{reports} · {visa} · {closing}", "", "About the role", about, "", "What you will do"]
+    lines += [f"- {d}" for d in duties] + ["", "What you need"] + [f"- {m}" for m in must] + [f"- {exp}"]
     if nice:
         lines += ["", "Nice to have"] + [f"- {x}" for x in nice]
-    lines += ["", "What we offer", f"- Salary: {salary}"] + [f"- {b}" for b in benefits] + ["", "How to apply", apply]
+    lines += ["", "What we offer", f"- Salary: {salary}"] + [f"- {b}" for b in benefits] + ["", "How to apply", apply, "", fair]
     text = "\n".join(lines)
 
     pd = S.get("pay_disclosed_share")
@@ -295,8 +345,10 @@ def job_ad(stats: MarketStats, req: HiringRequest, title: str, band: str | None)
         AdCheck(ok=not BIASED.search(text), text="No words that put some groups off (such as 'rockstar', 'ninja', 'young')." if not BIASED.search(text) else f"Remove '{BIASED.search(text).group(0)}': it puts some groups off."),
         AdCheck(ok="[" not in text, text="Fill in the parts in [square brackets] with the client before posting."),
     ]
+    if country == "us":
+        checks.insert(1, AdCheck(ok=bool(band), text="Pay range included: several US states (such as California, Colorado, New York and Washington) require it in the ad."))
     return JobAd(title=title, location=place, work_pattern=work, job_type=kind_word, level=level_word, salary=salary, about=about, duties=duties,
-                 must_have=must, nice_to_have=nice, experience=exp, benefits=benefits, benefits_note=bnote, apply=apply, checks=checks, text=text)
+                 must_have=must, nice_to_have=nice, experience=exp, benefits=benefits, benefits_note=bnote, apply=apply, reports_to=reports, visa=visa, closing=closing, fair_hiring=fair, checks=checks, text=text)
 
 
 def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: RunNotes) -> MarketBrief:
@@ -346,7 +398,7 @@ def _market_shape(b: MarketBrief) -> list[str]:
     if areas:
         out += ["## Where the jobs are", "", "| Area | Job ads | Share of all ads |", "|---|---|---|"]
         out += [f"| {st.label.removeprefix('Job ads in ')} | {st.display} | {st.alt_values[0]:.0f}% |" if st.alt_values else f"| {st.label.removeprefix('Job ads in ')} | {st.display} | |" for st in areas]
-        out += [""]
+        out += ["", "_Areas as the job sites name them. One employer's office can make an area look big._", ""]
     boost = sorted((st for k, st in b.stats.items() if k.startswith("skill_pay:") and (st.value or 0) >= 5 and st.alt_values and st.alt_values[0] >= 10), key=lambda st: -(st.value or 0))
     if boost:
         out += ["## Skills that pay more", "", "| Skill | Pay vs ads without it | Ads with a salary asking for it |", "|---|---|---|"]
@@ -369,7 +421,7 @@ def _market_shape(b: MarketBrief) -> list[str]:
         out += ["## Experience asked for", "", "Too few job ads state the years of experience to show a typical ask.", ""]
     dr, dp = b.stats.get("degree_required_share"), b.stats.get("degree_preferred_share")
     if dr and dp:
-        out += ["No job ads ask for a university degree." if not (dr.value or dp.value) else f"**University degree:** required in {dr.display} of ads, preferred in {dp.display}.", ""]
+        out += ["**University degree:** not stated in the ads read." if not (dr.value or dp.value) else f"**University degree:** required in {dr.display} of ads, preferred in {dp.display}; the rest do not say.", ""]
     rp = b.stats.get("reposted_share")
     if rp:
         out += [f"**Posted more than once:** {rp.display} of job ads (re-posting is a sign a job is hard to fill).", ""]
@@ -402,7 +454,7 @@ def _wider_market(b: MarketBrief, internal: bool = True) -> list[str]:
         money = lambda v: "–" if v is None else f"${v:,.0f}"  # noqa: E731
         out += [f"| {o.area} | {o.year} | {money(o.p25)} | {money(o.median)} | {money(o.p75)} | {o.employment:,} |" if o.employment else f"| {o.area} | {o.year} | {money(o.p25)} | {money(o.median)} | {money(o.p75)} | – |" for o in m.official_pay]
         gap = b.stats.get("ext:ads_vs_official")
-        out += ["", f"Typical pay in the job ads is {gap.display} compared with the official median." if gap else "", ""]
+        out += ["", f"Typical pay in the job ads is {gap.display.lstrip('+−')} {'above' if (gap.value or 0) >= 0 else 'below'} the official median." if gap else "", ""]
     if m.tech_skills and m.tech_skills.skills:
         out += [f"**Software and tools asked for** (O*NET, {m.tech_skills.occupation}): " + ", ".join(f"{s.name}" + (f" ({s.share}% of ads)" if s.share is not None else "") + (" (hot)" if s.hot else "") for s in m.tech_skills.skills), ""]
     if m.talent_pool:
@@ -436,8 +488,10 @@ def _one_minute(b: MarketBrief) -> list[str]:
     if ag and (ag.value or 0) > 0:
         comp += f" ({ag.display} of ads are from recruitment agencies)"
     out.append(comp + ".")
-    if r.top_skills and r.top_skills[0] != "(not enough skill data)":
+    if r.top_skills and r.top_skills[0] != NO_SKILLS:
         out.append(f"- **Lead the job ad with:** {', '.join(r.top_skills)}.")
+    else:
+        out.append("- **Skills:** few ads name specific skills, so agree the must-haves with the hiring manager.")
     if r.actions:
         out.append(f"- **First step:** {r.actions[0].text}")
     return out
@@ -463,12 +517,12 @@ def _job_ad(b: MarketBrief) -> list[str]:
     if not ad:
         return ["## Job ad opener", "", f"> {b.recommendations.jd_opener}", ""]
     out = ["## Job ad draft", "", "_Built from the market data. Fill in the parts in [square brackets] with the client before posting._", ""]
-    out += [f"**{ad.title}**  ", f"{ad.location} · {ad.work_pattern} · {ad.job_type} · {ad.level}  ", f"**Salary:** {ad.salary}", ""]
+    out += [f"**{ad.title}**  ", f"{ad.location} · {ad.work_pattern} · {ad.job_type} · {ad.level}  ", f"**Salary:** {ad.salary}  ", f"{ad.reports_to} · {ad.visa} · {ad.closing}", ""]
     out += ["**About the role**  ", ad.about, "", "**What you will do**", ""] + [f"- {d}" for d in ad.duties]
     out += ["", "**What you need**", ""] + [f"- {m}" for m in ad.must_have] + ([f"- {ad.experience}"] if ad.experience else [])
     if ad.nice_to_have:
         out += ["", "**Nice to have**", ""] + [f"- {x}" for x in ad.nice_to_have]
-    out += ["", "**What we offer**", "", f"- Salary: {ad.salary}"] + [f"- {x}" for x in ad.benefits] + ["", f"_{ad.benefits_note}_", "", "**How to apply**  ", ad.apply, ""]
+    out += ["", "**What we offer**", "", f"- Salary: {ad.salary}"] + [f"- {x}" for x in ad.benefits] + ["", f"_{ad.benefits_note}_", "", "**How to apply**  ", ad.apply, ""] + ([f"_{ad.fair_hiring}_", ""] if ad.fair_hiring else [])
     out += ["**Checks before posting**", ""] + [f"- {'✔' if c.ok else '✘'} {c.text}" for c in ad.checks] + [""]
     return out
 
@@ -482,9 +536,7 @@ def to_markdown(b: MarketBrief, view: str = "internal", client: str | None = Non
     L = [f"# Hiring market brief: {b.role}, {b.location}", "", f"{by}{_nice_date(b.generated_at)} · based on {rn.postings_relevant} current job ads · Talent Market Scout", ""]
     if rn.postings_relevant < 30:
         L += [f"> **Limited data.** Only {rn.postings_relevant} matching job ads were found" + (f", even after widening the search {len(rn.broaden_steps)} times" if rn.broaden_steps else "") + ". Treat the numbers as a rough guide.", ""]
-    L += ["## In one minute", ""] + _one_minute(b) + [""]
-    L += ["## At a glance", "", "| | |", "|---|---|", f"| **How hard to hire** | **{b.hiring_outlook.rating}** |", f"| **Suggested title** | {r.job_title} |", f"| **Salary range** | {r.salary_band or 'not enough data'} |", f"| **Lead skills** | {', '.join(r.top_skills)} |", ""]
-    L += ["## Summary", "", b.summary, ""]
+    L += [b.summary, "", "## In one minute", ""] + _one_minute(b) + [f"- **Suggested title:** {r.job_title}.", ""]
     if r.actions:
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]
     L += ["## Key findings", ""]

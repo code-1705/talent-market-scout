@@ -46,9 +46,10 @@ written in plain English for a recruiting head or a board, not for analysts.
 - `/` is the public front page (what the product does, with real example results); the app itself is at `/dashboard`. Typing a role on the front page starts that brief in the dashboard.
 - Every brief has its own link (`/brief/<id>`): share it, bookmark it, or use the browser's back button.
   The side menu jumps between panels; the list of recent briefs only shows on the start page.
-- Side menu jumps between panels. **Present** shows one row per screen (arrow keys, Esc to leave).
+- Side menu jumps between panels. **Present** opens a 10-slide 16:9 deck (cover, one minute, difficulty, pay, competition, skills, wider market, next steps, job ad); arrow keys or click to move, Esc to leave.
+- **Check the client's budget**: type a figure ("150k", "14L") under the pay chart to see where it sits among real offers. It also appears on the PDF cover and the pay slide.
 - **Client view** hides internal notes (how the brief was made, data notes, sources that were not used).
-  **Share / export** asks who the brief is for and which version (client-ready or full internal), then saves a PDF
+  **Share / export** can **Preview PDF** on screen first, and asks who the brief is for and which version (client-ready or full internal), then saves a PDF
   with a cover page or downloads the document (Markdown).
 - Recruitment agencies are marked in the competitor list and left out of "Employers that pay the most"; skills
   that only appear in specialist job titles (e.g. SAP in "SAP Data Migration Analyst") are never suggested as lead
@@ -72,7 +73,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 61 tests, all offline
+uv run pytest                                         # 62 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;

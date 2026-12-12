@@ -85,6 +85,12 @@
 
   <div id="tip" class="tip hidden"></div>
 
+  <div id="previewBar" class="preview-bar hidden" role="toolbar" aria-label="PDF preview">
+    <span><b>PDF preview</b> · this is how the saved PDF will look</span>
+    <button class="btn small" id="pvClose">Close preview</button>
+    <button class="btn small primary" id="pvSave">Save as PDF</button>
+  </div>
+
   <!-- export: who it is for, which version, PDF or document -->
   <dialog id="exportDlg" class="dlg" aria-labelledby="exportTitle">
     <form method="dialog">
@@ -97,6 +103,7 @@
       <div class="dlg-actions">
         <button type="button" class="btn" id="expCancel">Cancel</button>
         <button type="button" class="btn" id="expDoc">Download document</button>
+        <button type="button" class="btn" id="expPreview">Preview PDF</button>
         <button type="button" class="btn primary" id="expPdf">Save as PDF</button>
       </div>
     </form>

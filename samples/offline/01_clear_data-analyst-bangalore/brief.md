@@ -2,38 +2,27 @@
 
 12 December 2026 · based on 180 current job ads · Talent Market Scout
 
+There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.
+
 ## In one minute
 
 - **How hard to hire:** Hard to fill. Lots of new ads, so companies are hiring right now. Experienced people are harder to find.
 - **What to pay:** typically ₹15.3L a year; most offers sit between ₹10.0L and ₹17.9L.
 - **Competition:** 180 open job ads from 53 companies.
 - **Lead the job ad with:** PostgreSQL, Tableau, Looker.
-- **First step:** Offer at least ₹15.3L a year. That is the typical offer here; ₹17.9L would beat 3 out of 4 competing ads.
-
-## At a glance
-
-| | |
-|---|---|
-| **How hard to hire** | **Hard to fill** |
-| **Suggested title** | Data Analyst |
-| **Salary range** | ₹10.0L – ₹17.9L per year |
-| **Lead skills** | PostgreSQL, Tableau, Looker |
-
-## Summary
-
-There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.
+- **First step:** Budget within ₹10.0L to ₹17.9L a year: half of all offers sit there and ₹15.3L is typical. ₹17.9L would beat 3 out of 4 competing ads.
+- **Suggested title:** Data Analyst.
 
 ## What to do
 
-1. Offer at least ₹15.3L a year. That is the typical offer here; ₹17.9L would beat 3 out of 4 competing ads.
+1. Budget within ₹10.0L to ₹17.9L a year: half of all offers sit there and ₹15.3L is typical. ₹17.9L would beat 3 out of 4 competing ads.
 2. Put the salary in the job ad. Only 45% of competing ads do, so yours will stand out.
 3. Open the job ad with the skills companies ask for most: PostgreSQL (57% of ads), Tableau (34% of ads) and Looker (32% of ads).
 4. Use the job title "Data Analyst". It is the one candidates search for: 151 competing ads use it.
 5. Expect to pay more if the job needs Statistics (+33%) and Snowflake (+31%): ads asking for these pay more than ads that do not.
 6. List the benefits in the job ad. Competitors most often offer wellness (19%), stock options (17%) and health insurance (16%).
-7. Ask for about 3 years of experience: that is what most competing ads ask. Asking for much more shrinks the pool.
-8. Offer hybrid or remote work if possible: 41% of competing ads already do.
-9. Expect a longer search or a higher offer: 53 companies are hiring and 47% of their ads went up this week.
+7. Offer hybrid or remote work if possible: 65% of the competing ads that say where people work offer it.
+8. Expect a longer search or a higher offer: 53 companies are hiring and 47% of their ads went up this week.
 
 ## Key findings
 
@@ -43,7 +32,7 @@ There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This rol
 
 **Typical pay is ₹15.3L a year** · _Medium confidence, based on 81 job ads_  
 Half of all offers fall between ₹10.0L and ₹17.9L a year.  
-→ An offer below ₹15.3L will look weak next to other ads.
+→ Offers near ₹10.0L will struggle against other ads; ₹15.3L is the norm.
 
 **Statistics adds to the pay** · _High confidence, based on 81 job ads_  
 Ads asking for Statistics pay +33% compared with ads that do not (21 ads with a salary ask for it).  
@@ -57,12 +46,12 @@ Only 45% of job ads show a salary.
 PostgreSQL appears in 57% of ads, Tableau in 34% and Looker in 32%.  
 → Put these skills in the first lines of the job ad; candidates look for them first.
 
-**More experience, much higher pay** · _Low confidence, based on 13 job ads_  
-Typical pay goes from ₹8.9L for junior roles to ₹21.6L for lead roles.  
+**More experience, much higher pay** · _Medium confidence, based on 31 job ads_  
+Typical pay goes from ₹13.6L for mid roles to ₹21.6L for lead roles.  
 → Agree the experience level with the client first: it changes the budget more than anything else.
 
-**Hybrid work is common** · _High confidence, based on 180 job ads_  
-41% of job ads offer remote or hybrid work.  
+**Hybrid work is common** · _High confidence, based on 114 job ads_  
+65% of the job ads that say where people work offer remote or hybrid work.  
 → An office-only job will need better pay or a stronger pitch.
 
 ## Who you are competing with
@@ -88,6 +77,8 @@ Typical pay goes from ₹8.9L for junior roles to ₹21.6L for lead roles.
 | HSR Layout | 19 | 11% |
 | Manyata Tech Park | 16 | 9% |
 | Outer Ring Road | 15 | 8% |
+
+_Areas as the job sites name them. One employer's office can make an area look big._
 
 ## Skills that pay more
 
@@ -141,7 +132,7 @@ Typical ask: **3 years** (from 144 ads that state it).
 | 6–8 years | 22% |
 | 9+ years | 0% |
 
-**University degree:** required in 21% of ads, preferred in 21%.
+**University degree:** required in 21% of ads, preferred in 21%; the rest do not say.
 
 **Posted more than once:** 16% of job ads (re-posting is a sign a job is hard to fill).
 
@@ -173,8 +164,9 @@ Typical ask: **3 years** (from 144 ads that state it).
 _Built from the market data. Fill in the parts in [square brackets] with the client before posting._
 
 **Data Analyst**  
-Bangalore · Hybrid or remote [agree office days] (41% of competing ads offer it) · Permanent · [Level]  
-**Salary:** ₹10.0L – ₹17.9L a year
+Bangalore · Hybrid or remote [agree office days] · Permanent · [Level]  
+**Salary:** ₹10.0L – ₹17.9L a year  
+[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]
 
 **About the role**  
 [Company name] is hiring a Data Analyst in Bangalore. [Two lines on the team, what it does, and why this role matters.]
@@ -193,7 +185,7 @@ Bangalore · Hybrid or remote [agree office days] (41% of competing ads offer it
 - Looker
 - ETL
 - Snowflake
-- About 3 years of experience: what most competing ads ask for. Asking for more shrinks the pool.
+- [Years of experience, if any: keep it modest, high asks shrink the pool]
 
 **Nice to have**
 
@@ -215,6 +207,8 @@ _Competitors most often offer wellness (19%), stock options (17%), health insura
 
 **How to apply**  
 [How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]
+
+_We welcome applications from everyone. Tell us if you need any adjustments during the hiring process._
 
 **Checks before posting**
 
@@ -313,7 +307,8 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 | Job ads that are contract | 12% | 180 | 22 |
 | Job ads that are part-time | 3% | 180 | 5 |
 | Typical age of a job ad (days) | 9 days | 180 | 180 |
-| Job ads offering remote or hybrid work | 41% | 180 | 74 |
+| Job ads that say whether the job is remote, hybrid or in the office | 63% | 180 | 114 |
+| Remote or hybrid, out of the job ads that say where people work | 65% | 114 | 74 |
 | Pay difference for ads asking for PostgreSQL vs ads that do not | +5% | 81 | 46 |
 | Pay difference for ads asking for Tableau vs ads that do not | +1% | 81 | 27 |
 | Pay difference for ads asking for Looker vs ads that do not | −35% | 81 | 20 |
@@ -352,6 +347,10 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 | Job ads asking for 6–8 years of experience | 22% | 144 | 31 |
 | Job ads asking for 9+ years of experience | 0% | 144 | 0 |
 | Typical years of experience asked for | 3 years | 144 | 144 |
+| Typical years of experience asked for at junior level | 1 years | 23 | 23 |
+| Typical years of experience asked for at mid level | 2 years | 24 | 24 |
+| Typical years of experience asked for at senior level | 3 years | 62 | 62 |
+| Typical years of experience asked for at lead level | 5 years | 35 | 35 |
 | Job ads where a degree is required | 21% | 180 | 38 |
 | Job ads where a degree is preferred | 21% | 180 | 37 |
 | Job ads posted more than once | 16% | 180 | 29 |

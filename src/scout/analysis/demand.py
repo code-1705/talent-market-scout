@@ -56,6 +56,8 @@ def employers(postings: list[Posting]) -> dict[str, list[str]]:
         base = re.sub(r"[\s,.]+(corporation|corp|incorporated|inc|llc|l\.l\.c|ltd|limited|plc|gmbh|co)\.?$", "", e.strip(), flags=re.I)
         k = re.sub(r"[^a-z0-9]", "", base.lower()) or re.sub(r"[^a-z0-9]", "", e.lower())
         by_key[k].append(p.id)
+        if e == e.lower() and re.fullmatch(r"[a-z0-9-]+", e):  # a slug such as "base-power" -> "Base Power"
+            e = e.replace("-", " ").title()
         if k not in display or len(e) < len(display[k]):  # show the shortest form, e.g. "Oracle"
             display[k] = e
     return {display[k]: ids for k, ids in by_key.items()}

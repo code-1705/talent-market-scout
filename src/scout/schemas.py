@@ -325,6 +325,7 @@ class MarketStats(BaseModel):
     experience: list[Bucket] = Field(default_factory=list, description="Ads by least years of experience asked.")
     n_years_stated: int = 0
     degree_mix: dict[str, int] = Field(default_factory=dict)
+    pay_points: list[float] = Field(default_factory=list, description="Every yearly salary used, sorted: for the budget check.")
     reposted: int = 0
     applicants_median: float | None = None
     n_applicants: int = 0
@@ -396,6 +397,10 @@ class JobAd(BaseModel):
     benefits: list[str]
     benefits_note: str = ""
     apply: str
+    reports_to: str = "[Reports to: job title of the manager]"
+    visa: str = "[Visa sponsorship: yes / no]"
+    closing: str = "[Closing date]"
+    fair_hiring: str = ""
     checks: list[AdCheck] = Field(default_factory=list)
     text: str = ""
 

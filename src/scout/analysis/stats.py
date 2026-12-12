@@ -251,9 +251,13 @@ def compute_stats(
     if med_age is not None:
         add(Stat(id="median_age_days", label="Typical age of a job ad (days)", value=round(med_age), display=f"{round(med_age)} days", n=len(known_ages), posting_ids=[pid for pid, a in ages.items() if a is not None]))
 
+    # Remote/hybrid share is out of the ads that SAY where people work: silence is not "in the office".
     flex = [pid for pid, f in fact_by_id.items() if f.work_mode in ("remote", "hybrid")]
+    mode_known = [pid for pid, f in fact_by_id.items() if f.work_mode != "unspecified"]
     if analysed:
-        add(Stat(id="flexible_share", label="Job ads offering remote or hybrid work", value=_pct(len(flex) / analysed), display=f"{len(flex) / analysed:.0%}", n=analysed, posting_ids=flex, alt_values=[len(flex)]))
+        add(Stat(id="work_mode_stated_share", label="Job ads that say whether the job is remote, hybrid or in the office", value=_pct(len(mode_known) / analysed), display=f"{len(mode_known) / analysed:.0%}", n=analysed, posting_ids=mode_known, alt_values=[len(mode_known)]))
+    if mode_known:
+        add(Stat(id="flexible_share", label="Remote or hybrid, out of the job ads that say where people work", value=_pct(len(flex) / len(mode_known)), display=f"{len(flex) / len(mode_known):.0%}", n=len(mode_known), posting_ids=flex, alt_values=[len(flex)]))
 
     known = sum(v for k, v in sen.items() if k != "unspecified")
     senior_share = sum(sen[k] for k in SENIOR) / known if known else 0.0
@@ -307,7 +311,7 @@ def compute_stats(
     # ---- experience and degree asked for
     yrs = {pid: f.years_min for pid, f in fact_by_id.items() if f.years_min is not None}
     experience: list[Bucket] = []
-    years_ok = len(yrs) >= 5  # one or two ads stating years says nothing about the market
+    years_ok = len(yrs) >= 10  # a handful of ads stating years says little about the market
     for label, lo, hi in [("0–1 years", 0, 1), ("2–3 years", 2, 3), ("4–5 years", 4, 5), ("6–8 years", 6, 8), ("9+ years", 9, 99)]:
         pids = [pid for pid, y in yrs.items() if lo <= y <= hi]
         sid = f"years:{lo}"
@@ -317,6 +321,11 @@ def compute_stats(
     if years_ok:
         my = statistics.median(yrs.values())
         add(Stat(id="years_median", label="Typical years of experience asked for", value=my, display=f"{my:g} years", n=len(yrs), posting_ids=sorted(yrs)))
+    for level in LEVELS:  # per level, so a mid-level ad is never told to ask for a lead's years
+        ly = {pid: y for pid, y in yrs.items() if level_of.get(pid) == level}
+        if len(ly) >= 5:
+            m = statistics.median(ly.values())
+            add(Stat(id=f"years_median:{level}", label=f"Typical years of experience asked for at {level} level", value=m, display=f"{m:g} years", n=len(ly), posting_ids=sorted(ly)))
     deg = Counter(f.degree for f in fact_by_id.values())
     for d in ("required", "preferred"):
         pids = [pid for pid, f in fact_by_id.items() if f.degree == d]
@@ -364,6 +373,7 @@ def compute_stats(
         experience=experience,
         n_years_stated=len(yrs),
         degree_mix=dict(deg),
+        pay_points=sorted(round(p.annual) for p in pay_res.points),
         reposted=len(rep),
         applicants_median=appl_med,
         n_applicants=len(appl),
