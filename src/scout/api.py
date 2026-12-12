@@ -165,10 +165,16 @@ async def no_stale_ui(request, call_next):
     return resp
 
 
+_srv_lock = threading.Lock()
+
+
 def server() -> Server:
+    # Requests arrive on several threads at once; build the graph (and set up its databases) only once.
     global srv
     if srv is None:
-        srv = Server()
+        with _srv_lock:
+            if srv is None:
+                srv = Server()
     return srv
 
 
