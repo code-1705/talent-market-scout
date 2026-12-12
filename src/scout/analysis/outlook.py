@@ -25,7 +25,9 @@ def score(
 ) -> tuple[list[OutlookSignal], int, OutlookRating]:
     s: list[OutlookSignal] = []
 
-    if fresh_7d_share >= 0.40:
+    if relevant < 10:  # a share of a handful of ads says nothing about hiring speed
+        s.append(OutlookSignal(name="New job ads", value=f"{relevant} matching ads", points=0, why="Too few ads to judge how fast companies are hiring"))
+    elif fresh_7d_share >= 0.40:
         s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=1, why="Lots of new ads, so companies are hiring right now"))
     elif fresh_7d_share <= 0.15:
         s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=-1, why="Few new ads, so hiring has slowed down"))
@@ -41,9 +43,9 @@ def score(
         s.append(OutlookSignal(name="Companies competing", value=f"{distinct_employers} hiring", points=0, why="A normal mix of companies"))
 
     if senior_share >= 0.5:
-        s.append(OutlookSignal(name="Experience asked for", value=f"{senior_share:.0%} want senior people", points=1, why="Experienced people are harder to find"))
+        s.append(OutlookSignal(name="Experience asked for", value=f"{senior_share:.0%} of ads that state a level want senior people", points=1, why="Experienced people are harder to find"))
     elif junior_share >= 0.5:
-        s.append(OutlookSignal(name="Experience asked for", value=f"{junior_share:.0%} want junior people", points=-1, why="There are many more junior candidates"))
+        s.append(OutlookSignal(name="Experience asked for", value=f"{junior_share:.0%} of ads that state a level want junior people", points=-1, why="There are many more junior candidates"))
     else:
         s.append(OutlookSignal(name="Experience asked for", value="Mostly mid-level", points=0, why="No strong effect either way"))
 

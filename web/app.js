@@ -506,7 +506,7 @@ function renderBrief() {
         <button class="btn" id="shareBtn">${I("M8 2v8M5 7l3 3 3-3M3 13h10")}Share / export</button>
         <button class="btn primary" id="presentBtn">${I("M2 3h12v8H2zM8 11v3M5 14h6")}Present</button></div>` : ""}
     </div>`;
-  if (thin) html += `<div class="flag"><b>Limited data.</b> Only ${st.relevant} matching job ads were found${b && b.run_notes.broaden_steps.length ? `, even after widening the search ${b.run_notes.broaden_steps.length} times` : ""}. Treat the numbers as a rough guide.</div>`;
+  if (thin) html += `<div class="flag">${st.relevant ? `<b>Limited data.</b> Only ${st.relevant} matching job ads were found` : `<b>No matching job ads.</b> None were found`}${b && b.run_notes.broaden_steps.length ? `, even after widening the search ${b.run_notes.broaden_steps.length} times` : ""}. Treat the numbers as a rough guide.</div>`;
   else if (st.pay.share_disclosed < 0.5 && st.pay.n_disclosed >= 5) html += `<div class="flag"><span><b>About the pay numbers:</b> only ${pct(st.pay.share_disclosed)} of job ads show a salary, so pay figures come from those ${st.pay.n_disclosed} ads.</span></div>`;
 
   // ---------- KPI strip

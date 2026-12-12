@@ -1,0 +1,1790 @@
+{
+  "role": "Underwater Welder",
+  "location": "Aberdeen",
+  "generated_at": "2026-12-12T08:16:32+00:00",
+  "summary": "We found no matching ads for underwater welder roles in Aberdeen over the last 60 days, so this search gives no direct read on demand or pay. Wider job ads in Aberdeen are down 4.1% over 12 months, and across the whole United Kingdom they are down 7.1%. Treat this as a thin-evidence brief and use the wider market trends to set expectations.",
+  "insights": [
+    {
+      "headline": "No matching ads in the last 60 days",
+      "claim": "We found no matching ads for these titles in the 60 days searched, and no job ads at all before filtering.",
+      "so_what": "The client cannot rely on current ads to gauge competition, so a small direct search or a talent mapping exercise is needed.",
+      "stat_ids": [
+        "relevant_postings",
+        "window_days",
+        "fetched_postings"
+      ],
+      "confidence": "Low",
+      "n": 0
+    },
+    {
+      "headline": "No pay data to benchmark against",
+      "claim": "No ads show a salary, so there is no typical pay or pay range to quote for this role.",
+      "so_what": "The client should get pay benchmarks from recruiters or salary surveys before setting an offer range.",
+      "stat_ids": [
+        "pay_disclosed_share",
+        "pay_median"
+      ],
+      "confidence": "Low",
+      "n": 0
+    },
+    {
+      "headline": "Aberdeen job ads down over the year",
+      "claim": "All job ads in Aberdeen are down 4.1% over 12 months, though they are up 6% over the last 3 months.",
+      "so_what": "The local market has been softening over the year, with a recent short rebound that the client may want to watch.",
+      "stat_ids": [
+        "ext:trend_city_12m",
+        "ext:trend_city_3m"
+      ],
+      "confidence": "High",
+      "n": 0
+    },
+    {
+      "headline": "Whole UK job market is shrinking",
+      "claim": "All job ads in the United Kingdom are down 7.1% over 12 months, and their level now stands at 71.9 on the index.",
+      "so_what": "Broader hiring is weak, so the client should expect a slower market for most roles, not just this one.",
+      "stat_ids": [
+        "ext:trend_country_12m",
+        "ext:trend_country_index"
+      ],
+      "confidence": "High",
+      "n": 0
+    },
+    {
+      "headline": "Closest sector is holding steady",
+      "claim": "Production and manufacturing job ads in the United Kingdom are up 0.2% over 12 months and up 2% over 3 months.",
+      "so_what": "Production and manufacturing is the nearest sector for this skill set, so the client could look there for candidates and advertising reach.",
+      "stat_ids": [
+        "ext:trend_12m",
+        "ext:trend_3m"
+      ],
+      "confidence": "High",
+      "n": 0
+    }
+  ],
+  "recommendations": {
+    "job_title": "Underwater Welder",
+    "salary_band": null,
+    "salary_band_note": "No job ads show a salary, so there is no pay range.",
+    "top_skills": [
+      "Agree with the hiring manager (few ads name skills)"
+    ],
+    "jd_opener": "Underwater Welder, Aberdeen\nWe are recruiting an experienced underwater welder to join our team in Aberdeen.\nPlease apply with your certifications and details of your subsea work.",
+    "actions": [
+      {
+        "text": "Agree the salary with the client using other sources: only 0% of competing ads show a salary.",
+        "stat_ids": [
+          "pay_disclosed_share"
+        ]
+      }
+    ],
+    "job_ad": {
+      "title": "Underwater Welder",
+      "location": "Aberdeen",
+      "work_pattern": "[In the office / hybrid / remote]",
+      "job_type": "[Permanent / contract]",
+      "level": "[Level]",
+      "salary": "[Salary: too few competing ads show pay, agree it with the client]",
+      "about": "[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]",
+      "duties": [
+        "[Main task 1, agreed with the hiring manager]",
+        "[Main task 2]",
+        "[Main task 3]"
+      ],
+      "must_have": [
+        "[Key skills: agree 3 to 5 with the hiring manager]"
+      ],
+      "nice_to_have": [],
+      "experience": "[Years of experience, if any: keep it modest, high asks shrink the pool]",
+      "benefits": [
+        "[Holiday days and other benefits]"
+      ],
+      "benefits_note": "Few competing ads name benefits, so listing yours helps you stand out.",
+      "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "reports_to": "[Reports to: job title of the manager]",
+      "visa": "[Visa sponsorship: yes / no]",
+      "closing": "[Closing date]",
+      "fair_hiring": "We welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process.",
+      "checks": [
+        {
+          "ok": false,
+          "text": "The salary range is in the ad. Add it: ads with a salary get more applications."
+        },
+        {
+          "ok": true,
+          "text": "1 must-have skills. Keep it to 5 or fewer: long lists put good candidates off."
+        },
+        {
+          "ok": false,
+          "text": "The title \"Underwater Welder\" is the one candidates search for."
+        },
+        {
+          "ok": true,
+          "text": "No words that put some groups off (such as 'rockstar', 'ninja', 'young')."
+        },
+        {
+          "ok": false,
+          "text": "Fill in the parts in [square brackets] with the client before posting."
+        }
+      ],
+      "text": "Underwater Welder\nAberdeen · [In the office / hybrid / remote] · [Permanent / contract] · [Level]\nSalary: [Salary: too few competing ads show pay, agree it with the client]\n[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]\n\nAbout the role\n[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- [Key skills: agree 3 to 5 with the hiring manager]\n- [Years of experience, if any: keep it modest, high asks shrink the pool]\n\nWhat we offer\n- Salary: [Salary: too few competing ads show pay, agree it with the client]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]\n\nWe welcome applications from everyone and value a diverse team. Tell us if you need any adjustments during the application or interview process."
+    }
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Rated Competitive: no matching ads were found in 60 days, Aberdeen job ads are down 4.1% over 12 months, and United Kingdom job ads are down 7.1%.",
+    "signals": [
+      {
+        "name": "New job ads",
+        "value": "0 matching ads",
+        "points": 0,
+        "why": "Too few ads to judge how fast companies are hiring"
+      },
+      {
+        "name": "Companies competing",
+        "value": "0 hiring",
+        "points": 0,
+        "why": "A normal mix of companies"
+      },
+      {
+        "name": "Experience asked for",
+        "value": "Mostly mid-level",
+        "points": 0,
+        "why": "No strong effect either way"
+      },
+      {
+        "name": "Number of open jobs",
+        "value": "0 job ads",
+        "points": 0,
+        "why": "Very few ads, so this is a rare role; treat the numbers with care"
+      },
+      {
+        "name": "Market trend",
+        "value": "job ads up 0.2% in a year",
+        "points": 0,
+        "why": "Nationally, demand is about the same as a year ago"
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Pay in GBP (saved preference and local currency)",
+      "Seniority unspecified, all levels included",
+      "Work mode unspecified, on-site and offshore roles included"
+    ],
+    "search_plan": {
+      "title_variants": [
+        "Underwater Welder",
+        "Commercial Diver Welder",
+        "Subsea Welder",
+        "Hyperbaric Welder",
+        "Commercial Diver"
+      ],
+      "where": "Aberdeenshire",
+      "country": "gb",
+      "distance_km": 50,
+      "max_days_old": 60,
+      "target_postings": 150,
+      "broader_where": "Aberdeenshire",
+      "broader_titles": [
+        "Commercial Diver",
+        "Offshore Welder",
+        "Subsea Engineer"
+      ]
+    },
+    "searches": [
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 174,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 1,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 20,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 19,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 174,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 1,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 20,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 19,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 174,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 1,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Commercial Diver Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 20,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Subsea Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 19,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Hyperbaric Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 174,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed"
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow"
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      }
+    ],
+    "broaden_steps": [
+      {
+        "rung": 1,
+        "action": "widened date window to 60 days and radius to 50 km",
+        "relevant_before": 0
+      },
+      {
+        "rung": 2,
+        "action": "added titles ['Commercial Diver', 'Offshore Welder', 'Subsea Engineer'] and widened area from 'Aberdeen' to 'Aberdeenshire'",
+        "relevant_before": 0
+      }
+    ],
+    "postings_fetched": 0,
+    "postings_relevant": 0,
+    "postings_analysed": 0,
+    "data_source": "live job ads from no job board (none returned matching ads)",
+    "llm": "claude-haiku-5-5",
+    "errors": [],
+    "brief_attempts": 2,
+    "verifier": "passed: every number matches the stats table"
+  },
+  "stats": {
+    "relevant_postings": {
+      "id": "relevant_postings",
+      "label": "Matching job ads",
+      "value": 0.0,
+      "display": "0",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fetched_postings": {
+      "id": "fetched_postings",
+      "label": "Job ads found before filtering",
+      "value": 0.0,
+      "display": "0",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "window_days": {
+      "id": "window_days",
+      "label": "Time period searched",
+      "value": 60.0,
+      "display": "60 days",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fresh_7d_share": {
+      "id": "fresh_7d_share",
+      "label": "Job ads posted in the last 7 days",
+      "value": 0.0,
+      "display": "0%",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "fresh_30d_share": {
+      "id": "fresh_30d_share",
+      "label": "Job ads posted in the last 30 days",
+      "value": 0.0,
+      "display": "0%",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "distinct_employers": {
+      "id": "distinct_employers",
+      "label": "Companies hiring",
+      "value": 0.0,
+      "display": "0",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "top5_employer_share": {
+      "id": "top5_employer_share",
+      "label": "Share of ads from the 5 busiest companies",
+      "value": 0.0,
+      "display": "0%",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "pay_disclosed_share": {
+      "id": "pay_disclosed_share",
+      "label": "Job ads that show a salary",
+      "value": 0.0,
+      "display": "0%",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "pay_median": {
+      "id": "pay_median",
+      "label": "Typical yearly pay (middle value) (GBP)",
+      "value": null,
+      "display": "n/a",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": false
+    },
+    "pay_p25": {
+      "id": "pay_p25",
+      "label": "Lower end of the usual pay range (GBP)",
+      "value": null,
+      "display": "n/a",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": false
+    },
+    "pay_p75": {
+      "id": "pay_p75",
+      "label": "Upper end of the usual pay range (GBP)",
+      "value": null,
+      "display": "n/a",
+      "n": 0,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": false
+    },
+    "ext:trend_index": {
+      "id": "ext:trend_index",
+      "label": "Production & Manufacturing job ads in United Kingdom: level vs February 2020 (100 = Feb 2020)",
+      "value": 100.8,
+      "display": "100.8",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "ext:trend_12m": {
+      "id": "ext:trend_12m",
+      "label": "Production & Manufacturing job ads in United Kingdom: change over 12 months",
+      "value": 0.2,
+      "display": "+0.2%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        0.2
+      ],
+      "consistent": true
+    },
+    "ext:trend_3m": {
+      "id": "ext:trend_3m",
+      "label": "Production & Manufacturing job ads in United Kingdom: change over 3 months",
+      "value": 2.0,
+      "display": "+2%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "ext:trend_country_index": {
+      "id": "ext:trend_country_index",
+      "label": "All job ads in United Kingdom: level vs February 2020 (100 = Feb 2020)",
+      "value": 71.9,
+      "display": "71.9",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "ext:trend_country_12m": {
+      "id": "ext:trend_country_12m",
+      "label": "All job ads in United Kingdom: change over 12 months",
+      "value": -7.1,
+      "display": "−7.1%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        7.1
+      ],
+      "consistent": true
+    },
+    "ext:trend_country_3m": {
+      "id": "ext:trend_country_3m",
+      "label": "All job ads in United Kingdom: change over 3 months",
+      "value": -1.8,
+      "display": "−1.8%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        1.8
+      ],
+      "consistent": true
+    },
+    "ext:trend_city_index": {
+      "id": "ext:trend_city_index",
+      "label": "All job ads in Aberdeen: level vs February 2020 (100 = Feb 2020)",
+      "value": 65.3,
+      "display": "65.3",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "ext:trend_city_12m": {
+      "id": "ext:trend_city_12m",
+      "label": "All job ads in Aberdeen: change over 12 months",
+      "value": -4.1,
+      "display": "−4.1%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        4.1
+      ],
+      "consistent": true
+    },
+    "ext:trend_city_3m": {
+      "id": "ext:trend_city_3m",
+      "label": "All job ads in Aberdeen: change over 3 months",
+      "value": 6.0,
+      "display": "+6%",
+      "n": 53,
+      "posting_ids": [],
+      "alt_values": [
+        6.0
+      ],
+      "consistent": true
+    }
+  },
+  "market": {
+    "trends": [
+      {
+        "name": "Production & Manufacturing job ads in United Kingdom",
+        "scope": "job family",
+        "latest_date": "2026-12-04",
+        "latest": 100.8,
+        "change_3m": 2.0,
+        "change_12m": 0.2,
+        "points": [
+          {
+            "date": "2025-12-05",
+            "value": 100.4
+          },
+          {
+            "date": "2025-12-12",
+            "value": 100.0
+          },
+          {
+            "date": "2025-12-19",
+            "value": 101.0
+          },
+          {
+            "date": "2025-12-26",
+            "value": 102.6
+          },
+          {
+            "date": "2026-01-02",
+            "value": 102.9
+          },
+          {
+            "date": "2026-01-09",
+            "value": 97.5
+          },
+          {
+            "date": "2026-01-16",
+            "value": 100.4
+          },
+          {
+            "date": "2026-01-23",
+            "value": 102.5
+          },
+          {
+            "date": "2026-01-30",
+            "value": 102.6
+          },
+          {
+            "date": "2026-02-06",
+            "value": 99.4
+          },
+          {
+            "date": "2026-02-13",
+            "value": 101.8
+          },
+          {
+            "date": "2026-02-20",
+            "value": 104.2
+          },
+          {
+            "date": "2026-02-27",
+            "value": 102.2
+          },
+          {
+            "date": "2026-03-06",
+            "value": 102.1
+          },
+          {
+            "date": "2026-03-13",
+            "value": 101.9
+          },
+          {
+            "date": "2026-03-20",
+            "value": 100.7
+          },
+          {
+            "date": "2026-03-27",
+            "value": 99.0
+          },
+          {
+            "date": "2026-04-03",
+            "value": 97.4
+          },
+          {
+            "date": "2026-04-10",
+            "value": 96.7
+          },
+          {
+            "date": "2026-04-17",
+            "value": 94.3
+          },
+          {
+            "date": "2026-04-24",
+            "value": 96.6
+          },
+          {
+            "date": "2026-05-01",
+            "value": 95.7
+          },
+          {
+            "date": "2026-05-08",
+            "value": 95.1
+          },
+          {
+            "date": "2026-05-15",
+            "value": 97.8
+          },
+          {
+            "date": "2026-05-22",
+            "value": 100.3
+          },
+          {
+            "date": "2026-05-29",
+            "value": 96.7
+          },
+          {
+            "date": "2026-06-05",
+            "value": 95.6
+          },
+          {
+            "date": "2026-06-12",
+            "value": 96.5
+          },
+          {
+            "date": "2026-06-19",
+            "value": 98.0
+          },
+          {
+            "date": "2026-06-26",
+            "value": 97.8
+          },
+          {
+            "date": "2026-07-03",
+            "value": 97.8
+          },
+          {
+            "date": "2026-07-10",
+            "value": 99.7
+          },
+          {
+            "date": "2026-07-17",
+            "value": 100.4
+          },
+          {
+            "date": "2026-07-24",
+            "value": 102.4
+          },
+          {
+            "date": "2026-07-31",
+            "value": 103.5
+          },
+          {
+            "date": "2026-08-07",
+            "value": 100.5
+          },
+          {
+            "date": "2026-08-14",
+            "value": 102.5
+          },
+          {
+            "date": "2026-08-21",
+            "value": 102.3
+          },
+          {
+            "date": "2026-08-28",
+            "value": 100.7
+          },
+          {
+            "date": "2026-09-04",
+            "value": 98.9
+          },
+          {
+            "date": "2026-09-11",
+            "value": 98.0
+          },
+          {
+            "date": "2026-09-18",
+            "value": 99.3
+          },
+          {
+            "date": "2026-09-25",
+            "value": 100.5
+          },
+          {
+            "date": "2026-10-02",
+            "value": 100.4
+          },
+          {
+            "date": "2026-10-09",
+            "value": 99.3
+          },
+          {
+            "date": "2026-10-16",
+            "value": 102.7
+          },
+          {
+            "date": "2026-10-23",
+            "value": 104.4
+          },
+          {
+            "date": "2026-10-30",
+            "value": 105.0
+          },
+          {
+            "date": "2026-11-06",
+            "value": 103.4
+          },
+          {
+            "date": "2026-11-13",
+            "value": 103.9
+          },
+          {
+            "date": "2026-11-20",
+            "value": 104.0
+          },
+          {
+            "date": "2026-11-27",
+            "value": 101.2
+          },
+          {
+            "date": "2026-12-04",
+            "value": 100.8
+          }
+        ]
+      },
+      {
+        "name": "All job ads in United Kingdom",
+        "scope": "country",
+        "latest_date": "2026-12-04",
+        "latest": 71.9,
+        "change_3m": -1.8,
+        "change_12m": -7.1,
+        "points": [
+          {
+            "date": "2025-12-05",
+            "value": 77.5
+          },
+          {
+            "date": "2025-12-12",
+            "value": 77.2
+          },
+          {
+            "date": "2025-12-19",
+            "value": 76.9
+          },
+          {
+            "date": "2025-12-26",
+            "value": 76.7
+          },
+          {
+            "date": "2026-01-02",
+            "value": 76.3
+          },
+          {
+            "date": "2026-01-09",
+            "value": 73.7
+          },
+          {
+            "date": "2026-01-16",
+            "value": 75.5
+          },
+          {
+            "date": "2026-01-23",
+            "value": 76.3
+          },
+          {
+            "date": "2026-01-30",
+            "value": 75.7
+          },
+          {
+            "date": "2026-02-06",
+            "value": 75.2
+          },
+          {
+            "date": "2026-02-13",
+            "value": 76.7
+          },
+          {
+            "date": "2026-02-20",
+            "value": 78.0
+          },
+          {
+            "date": "2026-02-27",
+            "value": 76.9
+          },
+          {
+            "date": "2026-03-06",
+            "value": 77.3
+          },
+          {
+            "date": "2026-03-13",
+            "value": 77.6
+          },
+          {
+            "date": "2026-03-20",
+            "value": 77.8
+          },
+          {
+            "date": "2026-03-27",
+            "value": 76.9
+          },
+          {
+            "date": "2026-04-03",
+            "value": 76.5
+          },
+          {
+            "date": "2026-04-10",
+            "value": 76.1
+          },
+          {
+            "date": "2026-04-17",
+            "value": 75.1
+          },
+          {
+            "date": "2026-04-24",
+            "value": 75.2
+          },
+          {
+            "date": "2026-05-01",
+            "value": 74.0
+          },
+          {
+            "date": "2026-05-08",
+            "value": 74.5
+          },
+          {
+            "date": "2026-05-15",
+            "value": 75.3
+          },
+          {
+            "date": "2026-05-22",
+            "value": 75.2
+          },
+          {
+            "date": "2026-05-29",
+            "value": 72.5
+          },
+          {
+            "date": "2026-06-05",
+            "value": 72.0
+          },
+          {
+            "date": "2026-06-12",
+            "value": 72.1
+          },
+          {
+            "date": "2026-06-19",
+            "value": 72.1
+          },
+          {
+            "date": "2026-06-26",
+            "value": 71.5
+          },
+          {
+            "date": "2026-07-03",
+            "value": 70.2
+          },
+          {
+            "date": "2026-07-10",
+            "value": 71.5
+          },
+          {
+            "date": "2026-07-17",
+            "value": 73.0
+          },
+          {
+            "date": "2026-07-24",
+            "value": 73.6
+          },
+          {
+            "date": "2026-07-31",
+            "value": 72.8
+          },
+          {
+            "date": "2026-08-07",
+            "value": 72.3
+          },
+          {
+            "date": "2026-08-14",
+            "value": 73.7
+          },
+          {
+            "date": "2026-08-21",
+            "value": 74.3
+          },
+          {
+            "date": "2026-08-28",
+            "value": 73.3
+          },
+          {
+            "date": "2026-09-04",
+            "value": 73.3
+          },
+          {
+            "date": "2026-09-11",
+            "value": 73.1
+          },
+          {
+            "date": "2026-09-18",
+            "value": 73.5
+          },
+          {
+            "date": "2026-09-25",
+            "value": 73.6
+          },
+          {
+            "date": "2026-10-02",
+            "value": 72.7
+          },
+          {
+            "date": "2026-10-09",
+            "value": 72.7
+          },
+          {
+            "date": "2026-10-16",
+            "value": 73.6
+          },
+          {
+            "date": "2026-10-23",
+            "value": 74.1
+          },
+          {
+            "date": "2026-10-30",
+            "value": 73.6
+          },
+          {
+            "date": "2026-11-06",
+            "value": 74.0
+          },
+          {
+            "date": "2026-11-13",
+            "value": 73.9
+          },
+          {
+            "date": "2026-11-20",
+            "value": 73.2
+          },
+          {
+            "date": "2026-11-27",
+            "value": 72.8
+          },
+          {
+            "date": "2026-12-04",
+            "value": 71.9
+          }
+        ]
+      },
+      {
+        "name": "All job ads in Aberdeen",
+        "scope": "city",
+        "latest_date": "2026-12-04",
+        "latest": 65.3,
+        "change_3m": 6.0,
+        "change_12m": -4.1,
+        "points": [
+          {
+            "date": "2025-12-05",
+            "value": 67.9
+          },
+          {
+            "date": "2025-12-12",
+            "value": 66.3
+          },
+          {
+            "date": "2025-12-19",
+            "value": 68.8
+          },
+          {
+            "date": "2025-12-26",
+            "value": 68.7
+          },
+          {
+            "date": "2026-01-02",
+            "value": 68.6
+          },
+          {
+            "date": "2026-01-09",
+            "value": 64.6
+          },
+          {
+            "date": "2026-01-16",
+            "value": 66.1
+          },
+          {
+            "date": "2026-01-23",
+            "value": 66.2
+          },
+          {
+            "date": "2026-01-30",
+            "value": 67.7
+          },
+          {
+            "date": "2026-02-06",
+            "value": 65.9
+          },
+          {
+            "date": "2026-02-13",
+            "value": 66.8
+          },
+          {
+            "date": "2026-02-20",
+            "value": 68.0
+          },
+          {
+            "date": "2026-02-27",
+            "value": 68.9
+          },
+          {
+            "date": "2026-03-06",
+            "value": 66.7
+          },
+          {
+            "date": "2026-03-13",
+            "value": 64.6
+          },
+          {
+            "date": "2026-03-20",
+            "value": 64.6
+          },
+          {
+            "date": "2026-03-27",
+            "value": 62.0
+          },
+          {
+            "date": "2026-04-03",
+            "value": 61.6
+          },
+          {
+            "date": "2026-04-10",
+            "value": 61.8
+          },
+          {
+            "date": "2026-04-17",
+            "value": 61.6
+          },
+          {
+            "date": "2026-04-24",
+            "value": 63.9
+          },
+          {
+            "date": "2026-05-01",
+            "value": 63.7
+          },
+          {
+            "date": "2026-05-08",
+            "value": 64.2
+          },
+          {
+            "date": "2026-05-15",
+            "value": 65.8
+          },
+          {
+            "date": "2026-05-22",
+            "value": 64.8
+          },
+          {
+            "date": "2026-05-29",
+            "value": 61.9
+          },
+          {
+            "date": "2026-06-05",
+            "value": 59.1
+          },
+          {
+            "date": "2026-06-12",
+            "value": 59.7
+          },
+          {
+            "date": "2026-06-19",
+            "value": 59.3
+          },
+          {
+            "date": "2026-06-26",
+            "value": 58.0
+          },
+          {
+            "date": "2026-07-03",
+            "value": 58.3
+          },
+          {
+            "date": "2026-07-10",
+            "value": 60.0
+          },
+          {
+            "date": "2026-07-17",
+            "value": 63.3
+          },
+          {
+            "date": "2026-07-24",
+            "value": 66.2
+          },
+          {
+            "date": "2026-07-31",
+            "value": 66.3
+          },
+          {
+            "date": "2026-08-07",
+            "value": 65.8
+          },
+          {
+            "date": "2026-08-14",
+            "value": 63.1
+          },
+          {
+            "date": "2026-08-21",
+            "value": 62.9
+          },
+          {
+            "date": "2026-08-28",
+            "value": 61.2
+          },
+          {
+            "date": "2026-09-04",
+            "value": 61.6
+          },
+          {
+            "date": "2026-09-11",
+            "value": 62.1
+          },
+          {
+            "date": "2026-09-18",
+            "value": 65.7
+          },
+          {
+            "date": "2026-09-25",
+            "value": 64.5
+          },
+          {
+            "date": "2026-10-02",
+            "value": 64.7
+          },
+          {
+            "date": "2026-10-09",
+            "value": 66.5
+          },
+          {
+            "date": "2026-10-16",
+            "value": 64.8
+          },
+          {
+            "date": "2026-10-23",
+            "value": 64.2
+          },
+          {
+            "date": "2026-10-30",
+            "value": 62.8
+          },
+          {
+            "date": "2026-11-06",
+            "value": 62.1
+          },
+          {
+            "date": "2026-11-13",
+            "value": 62.0
+          },
+          {
+            "date": "2026-11-20",
+            "value": 62.2
+          },
+          {
+            "date": "2026-11-27",
+            "value": 62.9
+          },
+          {
+            "date": "2026-12-04",
+            "value": 65.3
+          }
+        ]
+      }
+    ],
+    "official_pay": [],
+    "tech_skills": null,
+    "talent_pool": null,
+    "sources": [
+      {
+        "name": "adzuna",
+        "label": "Adzuna",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://developer.adzuna.com",
+        "what": "job ads from many sites, 19 countries"
+      },
+      {
+        "name": "jooble",
+        "label": "Jooble",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://jooble.org/api/about",
+        "what": "ads from many job sites, most countries"
+      },
+      {
+        "name": "reed",
+        "label": "Reed",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://www.reed.co.uk/developers/jobseeker",
+        "what": "UK jobs, with how many people applied"
+      },
+      {
+        "name": "usajobs",
+        "label": "USAJOBS",
+        "kind": "job ads",
+        "status": "not for this country",
+        "count": null,
+        "url": "https://developer.usajobs.gov",
+        "what": "US government jobs"
+      },
+      {
+        "name": "arbeitnow",
+        "label": "Arbeitnow",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://www.arbeitnow.com/blog/job-board-api",
+        "what": "Germany and nearby, some UK"
+      },
+      {
+        "name": "remotive",
+        "label": "Remotive",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://remotive.com/remote-jobs",
+        "what": "remote jobs only (a small free feed)"
+      },
+      {
+        "name": "hiringlab",
+        "label": "Indeed Hiring Lab",
+        "kind": "market data",
+        "status": "used",
+        "count": 3,
+        "url": "https://github.com/hiring-lab/job_postings_tracker",
+        "what": "Trend of job ads since 2020"
+      },
+      {
+        "name": "onet",
+        "label": "O*NET",
+        "kind": "market data",
+        "status": "US jobs only",
+        "count": null,
+        "url": "https://services.onetcenter.org/",
+        "what": "Software and tools ads for this job ask for"
+      },
+      {
+        "name": "bls",
+        "label": "US Bureau of Labor Statistics",
+        "kind": "market data",
+        "status": "US jobs only",
+        "count": null,
+        "url": "https://www.bls.gov/oes/",
+        "what": "Official yearly pay for the occupation"
+      },
+      {
+        "name": "github",
+        "label": "GitHub",
+        "kind": "market data",
+        "status": "only for software jobs",
+        "count": null,
+        "url": "https://docs.github.com/en/rest/search/search#search-users",
+        "what": "Developers who list this city on GitHub"
+      }
+    ]
+  }
+}

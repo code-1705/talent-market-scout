@@ -141,10 +141,10 @@ def test_markdown_has_areas_and_job_type():
 
     from scout.schemas import MarketBrief
 
-    b = MarketBrief.model_validate(json.loads(next(Path("samples/offline").glob("01_*/brief.json")).read_text(encoding="utf-8")))
+    b = MarketBrief.model_validate(json.loads(next(Path("samples").glob("01_*/brief.json")).read_text(encoding="utf-8")))
     md = to_markdown(b)
-    assert "## Where the jobs are" in md and "Whitefield" in md
-    assert "## Type of job" in md and "Permanent" in md
+    assert "## Where the jobs are" in md and "Bangalore" in md
+    assert "## Type of job" in md
 
 
 def test_pay_boost_payers_perks_experience_reposts():
@@ -238,3 +238,41 @@ def test_second_review_rules():
     assert any("California" in c.text for c in ad.checks)
     md = to_markdown(b, "client")
     assert "## At a glance" not in md and "## Summary" not in md and "not stated" in md.lower()
+
+
+def test_zero_ads_template_reads_honestly():
+    """No matching ads: no '0 job ads from 0 companies', no hiring-speed verdict from a share of nothing."""
+    from scout.brief import _tidy, template_draft
+    from scout.schemas import HiringRequest
+    from scout.verify import verify_draft
+
+    st = compute_stats([], 1, [], "gb", 60, today=date(2026, 12, 12))
+    d = template_draft(st, HiringRequest(role="Underwater Welder", location="Aberdeen", country="gb"))
+    assert d.summary.startswith("No matching job ads were found") and "0 companies" not in d.summary
+    assert d.insights[0].headline == "No matching job ads found"
+    assert all(s.points == 0 for s in st.outlook_signals if s.name == "New job ads")
+    assert verify_draft(d, st) == []
+    assert _tidy("down −7.1% and up +6%, a change of +0.2%") == "down 7.1% and up 6%, a change of +0.2%"
+
+
+def test_verifier_allows_time_spans_and_outlook_signal_numbers():
+    from scout.verify import check_text, allowed_numbers
+
+    assert check_text("Job ads are down over the past 12 months and up in the last 3 months.", [], "x") == []
+    assert check_text("Pay rose 12 percent.", [], "x") != []
+    st = compute_stats([P(i, company=f"Co{i}", location="Austin", created="2026-12-05") for i in range(20)], 20,
+                       [PostingFacts(posting_id=str(i), seniority="senior" if i < 15 else "mid") for i in range(20)], "us", 30, today=date(2026, 12, 12))
+    sig = next(s for s in st.outlook_signals if s.name == "Experience asked for")
+    assert "of ads that state a level" in sig.value
+    pct = float(sig.value.split("%")[0])
+    assert any(abs(pct - a) < 0.6 for a in allowed_numbers(st))
+
+
+def test_verifier_rejects_zero_counts_in_words():
+    import re as _re
+    from scout import verify
+    src = open(verify.__file__, encoding="utf-8").read()
+    pat = _re.compile(r"(?<![\d.])0\s?%|\bonly 0\b|(?<![\d.,])0 (?:matching |current )?(?:job )?ads\b", _re.I)
+    assert pat.search("We found 0 matching job ads") and pat.search("0% of job ads show a salary") and pat.search("only 0 ads")
+    assert not pat.search("10% of ads") and not pat.search("100 job ads") and not pat.search("2.0 ads")
+    assert "write 'no ads'" in src

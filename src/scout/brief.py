@@ -147,14 +147,26 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     busy = n >= 30
     # The headline follows the overall verdict, so the first finding never contradicts the difficulty score.
     head = {"Hard to fill": "Strong demand for these people", "Competitive": "Steady demand, real competition", "Favourable": "Demand is modest"}[stats.outlook]
-    ins.append(
-        DraftInsight(
+    if n == 0:
+        ins.append(DraftInsight(
+            headline="No matching job ads found",
+            claim=f"No matching job ads were found in the last {S['window_days'].display}" + (f"; {S['fetched_postings'].display} job {'ad was' if stats.fetched == 1 else 'ads were'} found before filtering, and none matched the role." if stats.fetched else ", even after widening the search."),
+            so_what="There is no local evidence on pay, skills or demand: agree the offer with the client using their own data.",
+            stat_ids=["window_days", "fetched_postings"],
+        ))
+        ins.append(DraftInsight(
+            headline="No pay range for this role",
+            claim="With no matching job ads, there are no salaries to build a pay range from.",
+            so_what="Use the client's past offers or a salary survey to set the budget.",
+            stat_ids=["relevant_postings"],
+        ))
+    else:
+        ins.append(DraftInsight(
             headline=head if busy else "Very few open jobs",
             claim=f"{S['relevant_postings'].display} job ads from {S['distinct_employers'].display} companies in the last {S['window_days'].display}; {S['fresh_7d_share'].display} went up in the last week.",
             so_what=("Candidates have choices, so the job ad must stand out on pay and clarity." if stats.outlook != "Favourable" else "A clear, fairly paid job ad should attract enough candidates.") if busy else "With this little data, treat every number as a rough guide and check it with the client.",
             stat_ids=["relevant_postings", "distinct_employers", "window_days", "fresh_7d_share"],
-        )
-    )
+        ))
     if stats.pay.n_disclosed >= MIN_PAY_N:
         ins.append(
             DraftInsight(
@@ -165,14 +177,13 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             )
         )
     hidden = stats.pay.share_disclosed < 0.5
-    ins.append(
-        DraftInsight(
+    if n and "pay_disclosed_share" in S:  # with no ads, "0% show a salary" says nothing
+        ins.append(DraftInsight(
             headline="Most ads hide the salary" if hidden else "Most ads show the salary",
-            claim=("Only " if hidden else "") + f"{S['pay_disclosed_share'].display} of job ads show a salary.",
+            claim=("No job ads show a salary." if not stats.pay.n_disclosed else ("Only " if hidden else "") + f"{S['pay_disclosed_share'].display} of job ads show a salary."),
             so_what="Showing a salary range is an easy way to stand out." if hidden else "Leaving the salary out would look unusual here.",
             stat_ids=["pay_disclosed_share"],
-        )
-    )
+        ))
     if stats.skills and not lead_skills(stats) and _hard_first(stats.skills):
         s0 = _hard_first(stats.skills)[0]
         ins.append(DraftInsight(
@@ -193,8 +204,8 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             )
         )
     solid = [x for x in stats.pay_by_level if x.n >= 10]  # a finding needs 10+ salaries at each end
-    if len(solid) >= 2:
-        lo_l, hi_l = solid[0], solid[-1]
+    lo_l, hi_l = (solid[0], solid[-1]) if len(solid) >= 2 else (None, None)
+    if lo_l and hi_l.median >= lo_l.median * 1.15:  # only claim "much higher" when it is: 15%+ more
         ins.append(
             DraftInsight(
                 headline="More experience, much higher pay",
@@ -216,7 +227,7 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     if said and (said.value or 0) < 50:
         ins.append(DraftInsight(
             headline="Most ads do not say where people work",
-            claim=f"Only {said.display} of job ads say whether the job is remote, hybrid or in the office.",
+            claim=f"Only {said.display} of job ads say whether the job is remote, hybrid or in the office." if said.value else "No job ads say whether the job is remote, hybrid or in the office.",
             so_what="Stating the work pattern clearly is an easy way to stand out.",
             stat_ids=["work_mode_stated_share"],
         ))
@@ -267,8 +278,14 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
         reason = ". ".join(s.why for s in reasons[:2])
     reasons = [s for s in stats.outlook_signals if s.points > 0] or reasons
     verdict = {"Hard to fill": "This role will be hard to fill", "Competitive": "Hiring for this role is competitive", "Favourable": "This role should be easy to fill"}[stats.outlook]
+    if n == 0:
+        summary = (f"No matching job ads were found for {role} in {place} in the last {S['window_days'].display}, so there is no local "
+                   "evidence on pay, skills or demand. The wider market figures below are the best available guide.")
+        reason = "Very little local evidence; " + (reason[0].lower() + reason[1:] if reason else "no strong signals either way")
+    else:
+        summary = None
     return BriefDraft(
-        summary=f"There are {S['relevant_postings'].display} job ads for {role} in {place}, from {S['distinct_employers'].display} companies. {verdict}" + (f": {reasons[0].why[0].lower() + reasons[0].why[1:]}." if reasons else "."),
+        summary=summary or f"There are {S['relevant_postings'].display} job ads for {role} in {place}, from {S['distinct_employers'].display} companies. {verdict}" + (f": {reasons[0].why[0].lower() + reasons[0].why[1:]}." if reasons else "."),
         insights=ins[:7],
         suggested_title=title,
         lead_skills=lead or [NO_SKILLS],
@@ -351,15 +368,24 @@ def job_ad(stats: MarketStats, req: HiringRequest, title: str, band: str | None)
                  must_have=must, nice_to_have=nice, experience=exp, benefits=benefits, benefits_note=bnote, apply=apply, reports_to=reports, visa=visa, closing=closing, fair_hiring=fair, checks=checks, text=text)
 
 
+_DOUBLE_SIGN = re.compile(r"\b(up|rose|rising|grew|down|fell|falling|dropped)( by)? ([+−-])(?=\d)", re.I)
+
+
+def _tidy(text: str) -> str:
+    """'down −7.1%' -> 'down 7.1%': the word already says the direction, the sign doubles it."""
+    return _DOUBLE_SIGN.sub(lambda m: m.group(1) + (m.group(2) or "") + " ", text)
+
+
 def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: RunNotes) -> MarketBrief:
     insights = []
     for d in draft.insights:
         cited = [stats.stats[i] for i in d.stat_ids if i in stats.stats]
         tags = [confidence.stat_confidence(s) for s in cited]
         ads = [s for s in cited if not s.id.startswith("ext:")]  # public data is not job ads: n = 0 means "public data"
-        insights.append(Insight(headline=d.headline, claim=d.claim, so_what=d.so_what, stat_ids=d.stat_ids, confidence=confidence.weakest(tags), n=max((s.n for s in ads), default=0)))
-    niche = {s.skill.lower() for s in stats.skills if s.niche}
-    lead = [x for x in draft.lead_skills if x.lower() not in niche] or draft.lead_skills
+        insights.append(Insight(headline=_tidy(d.headline), claim=_tidy(d.claim), so_what=_tidy(d.so_what), stat_ids=d.stat_ids, confidence=confidence.weakest(tags), n=max((s.n for s in ads), default=0)))
+    # Lead skills must be ones the market data backs (named in 10%+ of ads): the writer may not add its own.
+    backed = {s.skill.lower(): s.skill for s in lead_skills(stats)}
+    lead = [backed[x.lower()] for x in draft.lead_skills if x.lower() in backed] or list(backed.values())[:3] or [NO_SKILLS]
 
     pay = stats.pay
     if pay.n_disclosed >= MIN_PAY_N and pay.p25 is not None:
@@ -367,13 +393,13 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
         note = f"Half of the {pay.n_disclosed} job ads that show a salary fall in this range. Salary guesses added by the job site are not counted."
     else:
         band = None
-        note = f"Only {pay.n_disclosed} job ads show a salary: not enough for a reliable range."
+        note = f"Only {pay.n_disclosed} job ads show a salary: not enough for a reliable range." if pay.n_disclosed else "No job ads show a salary, so there is no pay range."
 
     return MarketBrief(
         role=req.role or "",
         location=req.location or "",
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        summary=draft.summary,
+        summary=_tidy(draft.summary),
         insights=insights,
         recommendations=Recommendations(
             job_title=draft.suggested_title,
@@ -384,7 +410,7 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
             actions=actions(stats),
             job_ad=job_ad(stats, req, draft.suggested_title, band),
         ),
-        hiring_outlook=HiringOutlook(rating=stats.outlook, reason=draft.outlook_reason, signals=stats.outlook_signals),
+        hiring_outlook=HiringOutlook(rating=stats.outlook, reason=_tidy(draft.outlook_reason), signals=stats.outlook_signals),
         run_notes=notes,
         stats=stats.stats,
         market=stats.market,
@@ -535,7 +561,7 @@ def to_markdown(b: MarketBrief, view: str = "internal", client: str | None = Non
     by = f"Prepared for **{client}** · " if client else ""
     L = [f"# Hiring market brief: {b.role}, {b.location}", "", f"{by}{_nice_date(b.generated_at)} · based on {rn.postings_relevant} current job ads · Talent Market Scout", ""]
     if rn.postings_relevant < 30:
-        L += [f"> **Limited data.** Only {rn.postings_relevant} matching job ads were found" + (f", even after widening the search {len(rn.broaden_steps)} times" if rn.broaden_steps else "") + ". Treat the numbers as a rough guide.", ""]
+        L += [(f"> **Limited data.** Only {rn.postings_relevant} matching job ads were found" if rn.postings_relevant else "> **No matching job ads.** None were found") + (f", even after widening the search {len(rn.broaden_steps)} times" if rn.broaden_steps else "") + ". Treat the numbers as a rough guide.", ""]
     L += [b.summary, "", "## In one minute", ""] + _one_minute(b) + [f"- **Suggested title:** {r.job_title}.", ""]
     if r.actions:
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]

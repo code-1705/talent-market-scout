@@ -9,7 +9,7 @@
                                                                                 gather_market (public data: trend, official pay, skills, developer pool)
                                                                                       |
                      finalize <--(ok)-- verify_brief <-- write_brief <-- compute_stats
-                        |                    |(numbers wrong, retry once)
+                        |                    |(numbers or words wrong, up to 2 rewrites)
                     save_prefs -> END        +--> write_brief
 """
 

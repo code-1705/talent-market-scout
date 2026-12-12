@@ -59,7 +59,7 @@ class Settings:
     max_scout_steps: int = 6
     max_postings: int = field(default_factory=lambda: _int("SCOUT_MAX_POSTINGS", 400))
     batch_size: int = 25
-    max_brief_attempts: int = 2
+    max_brief_attempts: int = 3  # writer gets two chances to fix what the checks flag
 
     # Storage
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("SCOUT_DATA_DIR", ROOT / ".scout")))

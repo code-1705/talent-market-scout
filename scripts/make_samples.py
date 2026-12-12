@@ -1,7 +1,7 @@
 """Generate the sample runs in samples/.
 
     uv run python scripts/make_samples.py            # live: needs ANTHROPIC_API_KEY + Adzuna keys
-    uv run python scripts/make_samples.py --offline  # synthetic, writes to samples/offline/
+    uv run python scripts/make_samples.py --offline  # synthetic, for testing only: writes to runs/offline/ (not committed)
 
 Questions are answered by matching keywords, because a live model picks its own question ids and wording.
 """
@@ -64,7 +64,7 @@ def main() -> int:
     if not args.offline and (s.use_stub_llm or s.use_offline_jobs):
         print("Live samples need ANTHROPIC_API_KEY, ADZUNA_APP_ID and ADZUNA_APP_KEY in .env (or use --offline).")
         return 1
-    base = ROOT / "samples" / ("offline" if args.offline else "")
+    base = ROOT / "runs" / "offline" if args.offline else ROOT / "samples"
     for folder, request, groups in SAMPLES:
         print(f"\n=== {request}")
         out = run(request, answer=keyword_answerer(groups), auto_approve=True, out=base / folder, user=f"samples-{folder}")

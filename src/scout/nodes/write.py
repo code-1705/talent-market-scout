@@ -10,7 +10,7 @@ from scout import llm, prompts
 from scout.brief import assemble, template_draft, to_markdown
 from scout.config import settings
 from scout.nodes.intake import PREFS_NS, _user_id
-from scout.schemas import BriefDraft, RunNotes
+from scout.schemas import BriefDraft, MeaningReport, RunNotes
 from scout.state import ScoutState
 from scout.tools import adzuna
 from scout.verify import verify_draft
@@ -37,7 +37,7 @@ def write_brief(state: ScoutState) -> dict:
     user = _stats_table(state)
     issues = state.get("verify_issues") or []
     if issues:
-        user += "\n\nYour previous draft was rejected by the number checker. Fix these and keep everything else:\n- " + "\n- ".join(issues[:12])
+        user += "\n\nYour previous draft was rejected by the checker. Fix these and keep everything else:\n- " + "\n- ".join(issues[:12])
     try:
         draft = llm.structured(BriefDraft, prompts.WRITE, user, offline=lambda: template_draft(stats, req), effort="medium")
     except llm.LLMError as e:
@@ -45,8 +45,28 @@ def write_brief(state: ScoutState) -> dict:
     return {"draft": draft, "brief_attempts": attempts}
 
 
+def _meaning_issues(state: ScoutState) -> list[str]:
+    """Second check, after the numbers pass: does each sentence mean what its numbers say? One small LLM call."""
+    d, stats = state["draft"], state["stats"]
+    cited = lambda ids: [{"label": stats.stats[i].label, "display": stats.stats[i].display} for i in ids if i in stats.stats]
+    doc = {
+        "summary": d.summary,
+        "outlook_reason": d.outlook_reason,
+        "insights": [{"n": k, "headline": x.headline, "claim": x.claim, "so_what": x.so_what, "cited_stats": cited(x.stat_ids)} for k, x in enumerate(d.insights, 1)],
+        "all_stats": [{"id": s.id, "label": s.label, "display": s.display} for s in stats.stats.values()],
+    }
+    try:
+        rep = llm.structured(MeaningReport, prompts.CHECK_MEANING, json.dumps(doc, ensure_ascii=False), offline=lambda: MeaningReport(), effort="low")
+    except llm.LLMError:
+        return []  # the check is a safety net: if it fails, the number check still stands
+    return [f"{i.where}: words do not match the numbers: {i.problem}" for i in rep.issues]
+
+
 def verify_brief(state: ScoutState) -> dict:
-    return {"verify_issues": verify_draft(state["draft"], state["stats"])}
+    issues = verify_draft(state["draft"], state["stats"])
+    if not issues and not llm.is_stub():
+        issues = _meaning_issues(state)
+    return {"verify_issues": issues}
 
 
 def route_after_verify(state: ScoutState) -> str:
@@ -71,7 +91,7 @@ def finalize(state: ScoutState) -> dict:
     if issues:
         draft = template_draft(stats, req)
         leftover = verify_draft(draft, stats)
-        verifier = f"LLM draft failed {state.get('brief_attempts', 0)} times ({len(issues)} issues); deterministic template used" + (f"; template issues: {leftover}" if leftover else "")
+        verifier = f"LLM draft failed {state.get('brief_attempts', 0)} times ({len(issues)} issues: {'; '.join(issues[:3])}); deterministic template used" + (f"; template issues: {leftover}" if leftover else "")
     elif llm.is_stub():
         verifier = "passed (offline template brief)"
     notes = RunNotes(

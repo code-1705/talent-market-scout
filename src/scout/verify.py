@@ -41,6 +41,8 @@ def allowed_numbers(stats: MarketStats) -> list[float]:
         vals.extend(float(a) for a in s.alt_values)
     for sk in stats.skills:
         vals.append(float(sk.count))
+    for sig in stats.outlook_signals:  # the difficulty signals the writer explains ("77% of ads that state a level ...")
+        vals.extend(v for _, v, _ in extract_numbers(sig.value))
     return vals
 
 
@@ -56,6 +58,8 @@ def check_text(text: str, allowed: list[float], where: str) -> list[str]:
             continue
         if v in (this_year, this_year - 1, this_year + 1):
             continue
+        if re.search(re.escape(raw) + r"[\s-]*(?:months?|weeks?|days?|years? ago)\b", text) and v <= 24:
+            continue  # a time span such as "12 months" or "3 months", not a market figure
         if not _matches(v, allowed):
             issues.append(f"{where}: the number '{raw}' does not match any stat in the table")
     return issues
@@ -76,9 +80,17 @@ def verify_draft(draft: BriefDraft, stats: MarketStats) -> list[str]:
         for part in (ins.headline, ins.claim, ins.so_what):
             issues += check_text(part, allowed, f"insight {i}")
 
+    zero = re.compile(r"(?<![\d.])0\s?%|\bonly 0\b|(?<![\d.,])0 (?:matching |current )?(?:job )?ads\b", re.I)
+    parts = [("summary", draft.summary), ("outlook_reason", draft.outlook_reason)] + [(f"insight {i}", f"{x.headline} {x.claim} {x.so_what}") for i, x in enumerate(draft.insights, 1)]
+    for where, text in parts:
+        if zero.search(text or ""):
+            issues.append(f"{where}: write 'no ads' or 'no ads show a salary' instead of '{zero.search(text).group(0)}'")
+
     if stats.skills:
         observed = {s.skill.lower() for s in stats.skills}
+        from scout.brief import NO_SKILLS
+
         for sk in draft.lead_skills:
-            if sk.lower() not in observed:
+            if sk != NO_SKILLS and sk.lower() not in observed:
                 issues.append(f"lead_skills: '{sk}' is not among the skills found in the postings")
     return issues

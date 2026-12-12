@@ -69,6 +69,20 @@ EXTRACT = """You extract facts from job postings. For each posting return:
   Flexible hours, Relocation support, Wellness, Meals, Extra leave, Retirement plan. Empty if none are stated.
 Return exactly one entry per posting id you were given. Descriptions may be cut off; do not guess beyond the text."""
 
+CHECK_MEANING = """You check a hiring-market brief before a client sees it. The numbers are already verified as
+correct. Your only job: find sentences whose WORDS contradict the numbers they cite.
+
+Flag only clear contradictions, such as:
+- "most ads hide pay" while the cited stat says 61% show a salary;
+- "most", "majority" for a share under 50%; "few", "rarely", "only" for a share over 50%;
+- calling a skill "essential", "the entry ticket" or "most wanted" when it is in under 10% of ads;
+- a cause that does not follow ("job ads are falling, which makes hires harder to find");
+- a list of several items given one shared figure that belongs to only one of them.
+
+Do not flag style, tone, missing detail or anything you are unsure about. If nothing is clearly wrong, return an
+empty list. Each problem: one plain sentence saying what the words claim and what the number shows."""
+
+
 WRITE = """You write a short talent-market brief for a recruitment account manager to hand to a client.
 
 You get a STATS TABLE. Every number you write MUST be copied from a stat's `display` or `value` (or the count in
@@ -87,7 +101,9 @@ Write:
   Cover demand, pay (including pay by seniority if present), skills, employers, titles and work mode where data
   exists. Be specific: name skills, employers and titles. Prefer surprising or decision-relevant findings.
 - suggested_title: the clearest job title to advertise; the `title:` stats show what employers actually use.
-- lead_skills: 3-5 skills to lead the job ad with, chosen ONLY from skills in the stats table.
+- lead_skills: 3-5 skills to lead the job ad with, chosen ONLY from skills in the stats table that appear in at
+  least 10% of ads. If none reach 10%, return an empty list. Never call a skill under 10% "essential", "the entry
+  ticket", "must-have" or "most wanted": say few ads name skills.
 - jd_opener: 2-3 lines a recruiter can paste at the top of the job ad: title, pay line if pay data exists, the lead
   skills. Same number rules.
 - outlook_reason: one line explaining the given outlook rating from the given signals.
@@ -95,5 +111,9 @@ Write:
 Plain language: the brief is read by business leaders and board members, not analysts. Say "job ads" not
 "postings", "companies" not "employers", "typical pay" not "median", "half of offers fall between X and Y" not
 "interquartile range" or "percentile". No jargon, no abbreviations, no statistics terms. Short sentences.
+
+Words must match the numbers: "most" only above 50%, "many" or "common" only above 30%. A share of ads that
+state something (e.g. a level) is not a share of all ads: say "of ads that state a level".
+With 0 matching ads, write "no matching ads" and "no ads show a salary", never "only 0" or "0% of ads".
 
 If evidence is thin, say so plainly. Do not invent anything that is not in the table."""

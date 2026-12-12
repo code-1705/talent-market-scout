@@ -46,17 +46,24 @@ LangGraph `Store` remembers each user's country and currency across runs.
   employers for senior people, not a measured time-to-hire.
 - **Relevance at the edges** is a judgement call ("Analytics Engineer" for "Data Analyst"), and a wrong call shifts every number.
 - **Pay period guessing** by size can misread odd figures (a high hourly contract rate read as a daily one).
-- **The verifier checks numbers, not meaning.** A correct number attached to the wrong claim ("62% ask for Python"
-  when the stat is SQL) would pass. Small integers up to 10 are allowed without a stat.
+- **The meaning check is itself an LLM.** After the number check passes, a second Haiku call compares each sentence
+  with the numbers it cites and sends clear contradictions back (it caught "Aberdeen is softer than the UK" when
+  Aberdeen fell less). It can miss subtle ones and is told to flag only clear cases. Small integers up to 10 and
+  time spans ("12 months") are allowed without a stat.
 - **Near-duplicate merging** can merge two real openings at one employer in one city.
+- **The writer gets words wrong, not numbers.** In the first live runs Claude Haiku 5.5 (low effort) called SQL
+  "the entry ticket" at 8% of ads, wrote "most ads hide pay" when 61% showed it, and "only 0 ads". The number
+  checker passed all of them, because the numbers were right. Fixes: lead skills must be named in 10%+ of ads
+  (enforced in code), word rules in the prompt, a code rule against "0%" and "only 0", and the meaning check.
+- **A checker failure falls back to a template.** The writer gets three tries; after that a plain rule-based brief
+  is used. It is correct but flat. With Haiku at low effort this happens on some runs, most often on thin data.
 - **The automated tests run offline** (synthetic data, rule-based stand-ins for Claude), so they prove the graph,
-  pauses, routing and arithmetic, not the quality of Claude's judgements. Live behaviour is shown by the samples
-  (`scripts/make_samples.py`) and the scorecard (`scripts/scorecard.py`).
+  pauses, routing and arithmetic, not the quality of Claude's judgements. Live behaviour is shown by the three live
+  samples in `samples/`.
 
 ## What's next
 
 - Fetch full descriptions where a publisher's terms allow it, to fix skill undercounting.
-- Check claim-to-stat meaning, not only numbers: verify that the stat ids cited actually support the sentence.
 - Calibrate the outlook against real time-to-fill data from Joveo campaigns.
 - Compare mode: two locations or two titles side by side, which is how CSMs actually advise clients.
 - Track postings over time (weekly snapshots) to show trend, not just a snapshot.

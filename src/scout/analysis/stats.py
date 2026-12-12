@@ -260,7 +260,7 @@ def compute_stats(
         add(Stat(id="flexible_share", label="Remote or hybrid, out of the job ads that say where people work", value=_pct(len(flex) / len(mode_known)), display=f"{len(flex) / len(mode_known):.0%}", n=len(mode_known), posting_ids=flex, alt_values=[len(flex)]))
 
     known = sum(v for k, v in sen.items() if k != "unspecified")
-    senior_share = sum(sen[k] for k in SENIOR) / known if known else 0.0
+    senior_share = sum(sen[k] for k in SENIOR) / known if known >= 10 else 0.0  # under 10 ads stating a level says nothing
     junior_share = sum(sen[k] for k in JUNIOR) / known if known else 0.0
 
     # ---- pay boost per skill: typical pay of ads asking for a skill vs ads that do not

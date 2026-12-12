@@ -14,8 +14,9 @@ LLMs are good at reading messy postings and writing clear prose, and bad at arit
 2. Plain Python **computes every statistic**: counts, median and middle 50% of pay, skill shares, employer concentration.
    Each statistic gets an id and the list of postings behind it.
 3. Claude **writes the brief** from that stats table only, citing the stat ids it uses.
-4. A **verifier** checks every number in the draft against the table. A mismatch sends the draft back with the
-   exact problems (once); if it still fails, a deterministic template brief is used instead. Confidence tags and the
+4. A **verifier** checks every number in the draft against the table, then a second small Claude call checks that the
+   words match the numbers ("most ads hide pay" when 61% show it is sent back). Problems go back to the writer with
+   the exact issues (up to two rewrites); if it still fails, a deterministic template brief is used instead. Confidence tags and the
    hiring outlook are set by rules, not by the model.
 
 The result: brief claim → stat id → posting ids → Adzuna links. The dashboard makes that chain clickable.
@@ -74,7 +75,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 62 tests, all offline
+uv run pytest                                         # 63 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
@@ -103,7 +104,7 @@ graph TD
     extract_batch --> compute_stats
     compute_stats --> write_brief
     write_brief --> verify_brief
-    verify_brief -. "numbers wrong, retry once" .-> write_brief
+    verify_brief -. "numbers or words wrong, up to 2 rewrites" .-> write_brief
     verify_brief -. ok .-> finalize
     finalize --> save_prefs --> END([end])
 ```
@@ -121,7 +122,7 @@ graph TD
 | `extract_batch` × N | Per-posting facts in batches of 25, **in parallel via `Send`** | Claude |
 | `compute_stats` | Every number, in Python | – |
 | `write_brief` | Draft from the stats table, citing stat ids | Claude |
-| `verify_brief` | Checks every number against the table | – |
+| `verify_brief` | Checks every number against the table, then words against numbers (one small LLM call) | – |
 | `finalize` / `save_prefs` | Assemble the brief + Markdown; remember preferences | – |
 
 ### Routing decisions (all conditional edges in the graph)
@@ -209,10 +210,10 @@ docs/WRITEUP.md    one-page write-up
 
 ## Samples
 
-`samples/offline/` holds three runs on synthetic data: `01_clear_data-analyst-bangalore`,
+`samples/` holds three live runs (real job ads, Claude Haiku 5.5): `01_clear_data-analyst-bangalore`,
 `02_ambiguous_engineer-texas` (shows the clarifying questions) and `03_niche_underwater-welder-aberdeen` (shows
-broadening and the thin-evidence path). Regenerate with `uv run python scripts/make_samples.py --offline`, or
-without `--offline` for live runs (needs keys).
+broadening and the no-matching-ads path). Regenerate with `uv run python scripts/make_samples.py` (needs keys).
+`--offline` writes a synthetic run to `runs/offline/` for testing only; it is not committed.
 
 ## Known limitations
 

@@ -110,6 +110,17 @@ class TitleVerdict(BaseModel):
     relevant: bool
 
 
+class MeaningIssue(BaseModel):
+    where: str = Field(description="Which part: 'summary', 'outlook_reason' or 'insight N' (1-based).")
+    problem: str = Field(description="One sentence: what the words say versus what the cited numbers show.")
+
+
+class MeaningReport(BaseModel):
+    """Second check on the draft: do the words match the numbers they cite? Only clear contradictions."""
+
+    issues: list[MeaningIssue] = Field(default_factory=list)
+
+
 class TitleVerdicts(BaseModel):
     verdicts: list[TitleVerdict]
 
@@ -354,7 +365,7 @@ class BriefDraft(BaseModel):
     summary: str = Field(description="2-3 sentences on the market for this role and location.")
     insights: list[DraftInsight] = Field(min_length=3, max_length=7)
     suggested_title: str
-    lead_skills: list[str] = Field(min_length=1, max_length=5, description="Skills to lead the job description with.")
+    lead_skills: list[str] = Field(default_factory=list, max_length=5, description="Skills to lead the job description with: only skills named in 10%+ of ads; empty if none.")
     jd_opener: str = Field(description="2-3 lines a recruiter can paste at the top of the job ad.")
     outlook_reason: str = Field(description="One line explaining the hiring outlook, citing the signals.")
 

@@ -1,0 +1,1912 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-12T08:11:10+00:00",
+  "summary": "Bangalore has 60 Data Analyst job ads from 52 companies in the last 30 days, and 35% were posted in the last 7 days. Ads give little detail: only 10% show a salary, and 98% name no benefits.",
+  "insights": [
+    {
+      "headline": "Most ads hide pay",
+      "claim": "Only 10% of the 60 job ads show a salary.",
+      "so_what": "Put a pay band in your ad to stand out from most of the market.",
+      "stat_ids": [
+        "pay_disclosed_share",
+        "relevant_postings"
+      ],
+      "confidence": "High",
+      "n": 60
+    },
+    {
+      "headline": "Typical pay sits near ₹12.8L",
+      "claim": "Typical yearly pay is ₹12.8L, and half of offers fall between ₹11.0L and ₹15.6L, based on only 6 ads that show pay.",
+      "so_what": "Set your budget inside this range, since few candidates will see a salary before applying.",
+      "stat_ids": [
+        "pay_median",
+        "pay_p25",
+        "pay_p75"
+      ],
+      "confidence": "Low",
+      "n": 6
+    },
+    {
+      "headline": "SQL is the most named skill",
+      "claim": "SQL is the most named skill, but only 7% of job ads ask for it.",
+      "so_what": "Treat SQL as a useful request, not a gate, and keep the skill list short.",
+      "stat_ids": [
+        "skill:sql"
+      ],
+      "confidence": "Medium",
+      "n": 60
+    },
+    {
+      "headline": "Demand is spread across many companies",
+      "claim": "52 companies are hiring, and the 5 busiest companies post just 18% of job ads.",
+      "so_what": "Expect many rival buyers, so a clear pay line and fast process will help you win candidates.",
+      "stat_ids": [
+        "distinct_employers",
+        "top5_employer_share"
+      ],
+      "confidence": "High",
+      "n": 60
+    },
+    {
+      "headline": "Data Analyst is the title to use",
+      "claim": "21 job ads use the title 'Data Analyst' at any level, more than any other title.",
+      "so_what": "Advertise under the plain title Data Analyst so candidates find the role.",
+      "stat_ids": [
+        "title:data-analyst"
+      ],
+      "confidence": "High",
+      "n": 60
+    },
+    {
+      "headline": "Few ads state a level; senior leads",
+      "claim": "62% of job ads state no level, while 30% ask for senior level and 3% ask for mid level.",
+      "so_what": "Name the level you want in the ad, since most ads leave it open and mid level is rarely named.",
+      "stat_ids": [
+        "seniority:unspecified",
+        "seniority:senior",
+        "seniority:mid"
+      ],
+      "confidence": "High",
+      "n": 60
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "₹11.0L – ₹15.6L per year",
+    "salary_band_note": "Half of the 6 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
+    "top_skills": [
+      "Agree with the hiring manager (few ads name skills)"
+    ],
+    "jd_opener": "Data Analyst, Bangalore. Typical yearly pay is ₹12.8L, and half of offers fall between ₹11.0L and ₹15.6L.",
+    "actions": [
+      {
+        "text": "Budget within ₹11.0L to ₹15.6L a year: half of all offers sit there and ₹12.8L is typical. ₹15.6L would beat 3 out of 4 competing ads.",
+        "stat_ids": [
+          "pay_p25",
+          "pay_p75",
+          "pay_median"
+        ]
+      },
+      {
+        "text": "Put the salary in the job ad. Only 10% of competing ads do, so yours will stand out.",
+        "stat_ids": [
+          "pay_disclosed_share"
+        ]
+      },
+      {
+        "text": "Agree the must-have skills with the hiring manager: few ads name any, and the most named, SQL, appears in only 7% of ads.",
+        "stat_ids": [
+          "skill:sql"
+        ]
+      },
+      {
+        "text": "Use the job title \"Data Analyst\". It is the one candidates search for: 21 competing ads use it.",
+        "stat_ids": [
+          "title:data-analyst"
+        ]
+      },
+      {
+        "text": "State the work pattern clearly: only 3% of competing ads say whether the job is remote, hybrid or in the office.",
+        "stat_ids": [
+          "work_mode_stated_share"
+        ]
+      },
+      {
+        "text": "Expect a longer search or a higher offer: 52 companies are hiring and 35% of their ads went up this week.",
+        "stat_ids": [
+          "distinct_employers",
+          "fresh_7d_share"
+        ]
+      }
+    ],
+    "job_ad": {
+      "title": "Data Analyst",
+      "location": "Bangalore",
+      "work_pattern": "[In the office / hybrid / remote]",
+      "job_type": "Permanent",
+      "level": "[Level]",
+      "salary": "₹11.0L – ₹15.6L a year",
+      "about": "[Company name] is hiring a Data Analyst in Bangalore. [Two lines on the team, what it does, and why this role matters.]",
+      "duties": [
+        "[Main task 1, agreed with the hiring manager]",
+        "[Main task 2]",
+        "[Main task 3]"
+      ],
+      "must_have": [
+        "[Key skills: agree 3 to 5 with the hiring manager]"
+      ],
+      "nice_to_have": [
+        "SQL",
+        "Clinical Data Analysis",
+        "Data Warehousing",
+        "Power BI"
+      ],
+      "experience": "[Years of experience, if any: keep it modest, high asks shrink the pool]",
+      "benefits": [
+        "Health insurance [give the details]",
+        "[Holiday days and other benefits]"
+      ],
+      "benefits_note": "Competitors most often offer health insurance (2%). Name yours: 98% of ads name none, so listing them helps you stand out.",
+      "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "reports_to": "[Reports to: job title of the manager]",
+      "visa": "[Visa sponsorship: yes / no]",
+      "closing": "[Closing date]",
+      "fair_hiring": "We welcome applications from everyone. Tell us if you need any adjustments during the hiring process.",
+      "checks": [
+        {
+          "ok": true,
+          "text": "The salary range is in the ad: only 10% of competing ads show one, so this stands out."
+        },
+        {
+          "ok": true,
+          "text": "1 must-have skills. Keep it to 5 or fewer: long lists put good candidates off."
+        },
+        {
+          "ok": true,
+          "text": "The title \"Data Analyst\" is the one candidates search for."
+        },
+        {
+          "ok": true,
+          "text": "No words that put some groups off (such as 'rockstar', 'ninja', 'young')."
+        },
+        {
+          "ok": false,
+          "text": "Fill in the parts in [square brackets] with the client before posting."
+        }
+      ],
+      "text": "Data Analyst\nBangalore · [In the office / hybrid / remote] · Permanent · [Level]\nSalary: ₹11.0L – ₹15.6L a year\n[Reports to: job title of the manager] · [Visa sponsorship: yes / no] · [Closing date]\n\nAbout the role\n[Company name] is hiring a Data Analyst in Bangalore. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- [Key skills: agree 3 to 5 with the hiring manager]\n- [Years of experience, if any: keep it modest, high asks shrink the pool]\n\nNice to have\n- SQL\n- Clinical Data Analysis\n- Data Warehousing\n- Power BI\n\nWhat we offer\n- Salary: ₹11.0L – ₹15.6L a year\n- Health insurance [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]\n\nWe welcome applications from everyone. Tell us if you need any adjustments during the hiring process."
+    }
+  },
+  "hiring_outlook": {
+    "rating": "Hard to fill",
+    "reason": "Hard to fill: 52 companies are hiring for many of the same people, and 87% of ads that state a level want senior people.",
+    "signals": [
+      {
+        "name": "New job ads",
+        "value": "35% went up this week",
+        "points": 0,
+        "why": "Normal number of new ads"
+      },
+      {
+        "name": "Companies competing",
+        "value": "52 hiring",
+        "points": 1,
+        "why": "Many different companies want the same people"
+      },
+      {
+        "name": "Experience asked for",
+        "value": "87% of ads that state a level want senior people",
+        "points": 1,
+        "why": "Experienced people are harder to find"
+      },
+      {
+        "name": "Number of open jobs",
+        "value": "60 job ads",
+        "points": 0,
+        "why": "A normal number of open jobs"
+      },
+      {
+        "name": "Ads posted again",
+        "value": "2% posted more than once",
+        "points": 0,
+        "why": "Few jobs are re-posted"
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "assumptions": [
+      "Seniority left open: all levels searched",
+      "Work mode left open: remote, hybrid and on-site all included",
+      "Pay in INR (saved preference and local currency)"
+    ],
+    "search_plan": {
+      "title_variants": [
+        "Data Analyst",
+        "Business Data Analyst",
+        "Junior Data Analyst"
+      ],
+      "where": "Bangalore",
+      "country": "in",
+      "distance_km": 25,
+      "max_days_old": 30,
+      "target_postings": 150,
+      "broader_where": "Karnataka",
+      "broader_titles": [
+        "Business Analyst",
+        "Analytics Analyst",
+        "Reporting Analyst"
+      ]
+    },
+    "searches": [
+      {
+        "query": "Data Analyst",
+        "where": "Bangalore",
+        "returned": 65,
+        "new": 65,
+        "total_available": 65,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 16,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Business Data Analyst",
+        "where": "Bangalore",
+        "returned": 2,
+        "new": 2,
+        "total_available": 2,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Business Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 6,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Business Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      },
+      {
+        "query": "Junior Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "adzuna"
+      },
+      {
+        "query": "Junior Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 10,
+        "error": null,
+        "source": "jooble"
+      },
+      {
+        "query": "Junior Data Analyst",
+        "where": "Bangalore",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive"
+      }
+    ],
+    "broaden_steps": [],
+    "postings_fetched": 64,
+    "postings_relevant": 60,
+    "postings_analysed": 60,
+    "data_source": "live job ads from Adzuna (60)",
+    "llm": "claude-haiku-5-5",
+    "errors": [],
+    "brief_attempts": 2,
+    "verifier": "passed: every number matches the stats table"
+  },
+  "stats": {
+    "relevant_postings": {
+      "id": "relevant_postings",
+      "label": "Matching job ads",
+      "value": 60.0,
+      "display": "60",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fetched_postings": {
+      "id": "fetched_postings",
+      "label": "Job ads found before filtering",
+      "value": 64.0,
+      "display": "64",
+      "n": 64,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "window_days": {
+      "id": "window_days",
+      "label": "Time period searched",
+      "value": 30.0,
+      "display": "30 days",
+      "n": 60,
+      "posting_ids": [],
+      "alt_values": [],
+      "consistent": true
+    },
+    "fresh_7d_share": {
+      "id": "fresh_7d_share",
+      "label": "Job ads posted in the last 7 days",
+      "value": 35.0,
+      "display": "35%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853"
+      ],
+      "alt_values": [
+        21.0
+      ],
+      "consistent": true
+    },
+    "fresh_30d_share": {
+      "id": "fresh_30d_share",
+      "label": "Job ads posted in the last 30 days",
+      "value": 100.0,
+      "display": "100%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [
+        60.0
+      ],
+      "consistent": true
+    },
+    "distinct_employers": {
+      "id": "distinct_employers",
+      "label": "Companies hiring",
+      "value": 52.0,
+      "display": "52",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "top5_employer_share": {
+      "id": "top5_employer_share",
+      "label": "Share of ads from the 5 busiest companies",
+      "value": 18.3,
+      "display": "18%",
+      "n": 60,
+      "posting_ids": [
+        "5988869393",
+        "5988869388",
+        "5969568911",
+        "5999171090",
+        "5996267978",
+        "5993356835",
+        "5986177203",
+        "5964494066",
+        "5963084588",
+        "5995667225",
+        "5992087736"
+      ],
+      "alt_values": [
+        11.0
+      ],
+      "consistent": true
+    },
+    "agency_share": {
+      "id": "agency_share",
+      "label": "Job ads posted by recruitment agencies for their clients",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5963084588",
+        "5964494066"
+      ],
+      "alt_values": [
+        2.0,
+        1.0
+      ],
+      "consistent": true
+    },
+    "employer:eurofins-gsc-it-dc": {
+      "id": "employer:eurofins-gsc-it-dc",
+      "label": "Job ads from Eurofins GSC IT DC",
+      "value": 3.0,
+      "display": "3",
+      "n": 60,
+      "posting_ids": [
+        "5988869393",
+        "5988869388",
+        "5969568911"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "employer:blackrock": {
+      "id": "employer:blackrock",
+      "label": "Job ads from BlackRock",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5999171090",
+        "5996267978"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:euromonitor": {
+      "id": "employer:euromonitor",
+      "label": "Job ads from Euromonitor",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5993356835",
+        "5986177203"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:hyrhub": {
+      "id": "employer:hyrhub",
+      "label": "Job ads from HyrHub (recruitment agency)",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:labcorp": {
+      "id": "employer:labcorp",
+      "label": "Job ads from Labcorp",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5995667225",
+        "5992087736"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:magna-international": {
+      "id": "employer:magna-international",
+      "label": "Job ads from Magna International",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5992075787",
+        "5966103129"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:smiths-detection": {
+      "id": "employer:smiths-detection",
+      "label": "Job ads from Smiths Detection",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5996767200",
+        "5983734064"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "employer:3m": {
+      "id": "employer:3m",
+      "label": "Job ads from 3M",
+      "value": 1.0,
+      "display": "1",
+      "n": 60,
+      "posting_ids": [
+        "5972595057"
+      ],
+      "alt_values": [
+        1.7
+      ],
+      "consistent": true
+    },
+    "pay_disclosed_share": {
+      "id": "pay_disclosed_share",
+      "label": "Job ads that show a salary",
+      "value": 10.0,
+      "display": "10%",
+      "n": 60,
+      "posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5967974292",
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [
+        6.0
+      ],
+      "consistent": true
+    },
+    "pay_median": {
+      "id": "pay_median",
+      "label": "Typical yearly pay (middle value) (INR)",
+      "value": 1275000.0,
+      "display": "₹12.8L",
+      "n": 6,
+      "posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5967974292",
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_p25": {
+      "id": "pay_p25",
+      "label": "Lower end of the usual pay range (INR)",
+      "value": 1100000.0,
+      "display": "₹11.0L",
+      "n": 6,
+      "posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5967974292",
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "pay_p75": {
+      "id": "pay_p75",
+      "label": "Upper end of the usual pay range (INR)",
+      "value": 1562500.0,
+      "display": "₹15.6L",
+      "n": 6,
+      "posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5967974292",
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "skill:sql": {
+      "id": "skill:sql",
+      "label": "Job ads asking for SQL",
+      "value": 6.7,
+      "display": "7%",
+      "n": 60,
+      "posting_ids": [
+        "5979867013",
+        "5983734064",
+        "5993596793",
+        "5996767200"
+      ],
+      "alt_values": [
+        4.0
+      ],
+      "consistent": false
+    },
+    "skill:clinical-data-analysis": {
+      "id": "skill:clinical-data-analysis",
+      "label": "Job ads asking for Clinical Data Analysis",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5963084588",
+        "5964494066"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": false
+    },
+    "skill:data-warehousing": {
+      "id": "skill:data-warehousing",
+      "label": "Job ads asking for Data Warehousing",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5979867013",
+        "5984919007"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": false
+    },
+    "skill:power-bi": {
+      "id": "skill:power-bi",
+      "label": "Job ads asking for Power BI",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5983734064",
+        "5996767200"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": false
+    },
+    "skill:azure": {
+      "id": "skill:azure",
+      "label": "Job ads asking for Azure",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5967974292"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:dax": {
+      "id": "skill:dax",
+      "label": "Job ads asking for DAX",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5983734064"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:data-lineage": {
+      "id": "skill:data-lineage",
+      "label": "Job ads asking for Data Lineage",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5979867013"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:data-profiling": {
+      "id": "skill:data-profiling",
+      "label": "Job ads asking for Data Profiling",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5979867013"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:databricks": {
+      "id": "skill:databricks",
+      "label": "Job ads asking for Databricks",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5972408749"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:etl": {
+      "id": "skill:etl",
+      "label": "Job ads asking for ETL",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5993596793"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:planview": {
+      "id": "skill:planview",
+      "label": "Job ads asking for Planview",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5992075787"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:power-platform": {
+      "id": "skill:power-platform",
+      "label": "Job ads asking for Power Platform",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5988869388"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:power-query": {
+      "id": "skill:power-query",
+      "label": "Job ads asking for Power Query",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5983734064"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:python": {
+      "id": "skill:python",
+      "label": "Job ads asking for Python",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5993596793"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "skill:sap": {
+      "id": "skill:sap",
+      "label": "Job ads asking for SAP",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5972408749"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": false
+    },
+    "seniority:unspecified": {
+      "id": "seniority:unspecified",
+      "label": "Job ads at unspecified level",
+      "value": 61.7,
+      "display": "62%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997131553",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5992075787",
+        "5991319463",
+        "5989783492",
+        "5987239980",
+        "5986479610",
+        "5985833675",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963066900"
+      ],
+      "alt_values": [
+        37.0
+      ],
+      "consistent": true
+    },
+    "seniority:senior": {
+      "id": "seniority:senior",
+      "label": "Job ads at senior level",
+      "value": 30.0,
+      "display": "30%",
+      "n": 60,
+      "posting_ids": [
+        "5997996462",
+        "5996926719",
+        "5996767200",
+        "5994548741",
+        "5993356835",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987462482",
+        "5987233012",
+        "5986177203",
+        "5970531286",
+        "5965395340",
+        "5963084588"
+      ],
+      "alt_values": [
+        18.0
+      ],
+      "consistent": true
+    },
+    "seniority:intern": {
+      "id": "seniority:intern",
+      "label": "Job ads at intern level",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5992087736"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "seniority:mid": {
+      "id": "seniority:mid",
+      "label": "Job ads at mid level",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5989786317",
+        "5987835937"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "seniority:lead": {
+      "id": "seniority:lead",
+      "label": "Job ads at lead level",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5984919007",
+        "5979867013"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "work_mode:hybrid": {
+      "id": "work_mode:hybrid",
+      "label": "Job ads that are hybrid",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "work_mode:unspecified": {
+      "id": "work_mode:unspecified",
+      "label": "Job ads that are unspecified",
+      "value": 96.7,
+      "display": "97%",
+      "n": 60,
+      "posting_ids": [
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [
+        58.0
+      ],
+      "consistent": true
+    },
+    "work_mode:onsite": {
+      "id": "work_mode:onsite",
+      "label": "Job ads that are onsite",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5989783492"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "title:data-analyst": {
+      "id": "title:data-analyst",
+      "label": "Job ads titled 'Data Analyst' (any level)",
+      "value": 21.0,
+      "display": "21",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5997996462",
+        "5996767200",
+        "5996252513",
+        "5995666089",
+        "5994548741",
+        "5990723811",
+        "5989783492",
+        "5988869393",
+        "5987462482",
+        "5987239980",
+        "5983734064",
+        "5982438950",
+        "5979238099",
+        "5972408749",
+        "5972370915",
+        "5970531286",
+        "5969568911",
+        "5964774530",
+        "5963463980",
+        "5963066900"
+      ],
+      "alt_values": [
+        35.0
+      ],
+      "consistent": true
+    },
+    "title:data-management-analyst": {
+      "id": "title:data-management-analyst",
+      "label": "Job ads titled 'Data Management Analyst' (any level)",
+      "value": 4.0,
+      "display": "4",
+      "n": 60,
+      "posting_ids": [
+        "5989786317",
+        "5987835937",
+        "5983333916",
+        "5979867013"
+      ],
+      "alt_values": [
+        6.7
+      ],
+      "consistent": true
+    },
+    "title:analyst-data-automation": {
+      "id": "title:analyst-data-automation",
+      "label": "Job ads titled 'Analyst, Data Automation' (any level)",
+      "value": 3.0,
+      "display": "3",
+      "n": 60,
+      "posting_ids": [
+        "5990446853",
+        "5989815714",
+        "5989225267"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "title:clinical-data-analyst": {
+      "id": "title:clinical-data-analyst",
+      "label": "Job ads titled 'Clinical Data Analyst' (any level)",
+      "value": 3.0,
+      "display": "3",
+      "n": 60,
+      "posting_ids": [
+        "5995667225",
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "title:analyst-planview-platform-data-reporting": {
+      "id": "title:analyst-planview-platform-data-reporting",
+      "label": "Job ads titled 'Analyst Planview Platform Data & Reporting' (any level)",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5992075787",
+        "5966103129"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "title:analyst-data-management": {
+      "id": "title:analyst-data-management",
+      "label": "Job ads titled 'Analyst, Data Management' (any level)",
+      "value": 2.0,
+      "display": "2",
+      "n": 60,
+      "posting_ids": [
+        "5999171090",
+        "5996267978"
+      ],
+      "alt_values": [
+        3.3
+      ],
+      "consistent": true
+    },
+    "area:bangalore": {
+      "id": "area:bangalore",
+      "label": "Job ads in Bangalore",
+      "value": 54.0,
+      "display": "54",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5969568911",
+        "5967974292",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [
+        90.0
+      ],
+      "consistent": true
+    },
+    "area:richmond-town": {
+      "id": "area:richmond-town",
+      "label": "Job ads in Richmond Town",
+      "value": 3.0,
+      "display": "3",
+      "n": 60,
+      "posting_ids": [
+        "5997996462",
+        "5996267978",
+        "5993596793"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "area:other-places": {
+      "id": "area:other-places",
+      "label": "Job ads in Other places",
+      "value": 3.0,
+      "display": "3",
+      "n": 60,
+      "posting_ids": [
+        "5990723811",
+        "5970531286",
+        "5966103129"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "job_type:not-stated": {
+      "id": "job_type:not-stated",
+      "label": "Job ads that are not stated",
+      "value": 43.3,
+      "display": "43%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997131553",
+        "5996767200",
+        "5995667225",
+        "5995666089",
+        "5994272064",
+        "5993596793",
+        "5992087736",
+        "5991319463",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5987462482",
+        "5987239980",
+        "5985833675",
+        "5983734064",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5972595057",
+        "5972408749",
+        "5969568911",
+        "5965395340",
+        "5964782207",
+        "5963463980"
+      ],
+      "alt_values": [
+        26.0
+      ],
+      "consistent": true
+    },
+    "job_type:permanent": {
+      "id": "job_type:permanent",
+      "label": "Job ads that are permanent",
+      "value": 51.7,
+      "display": "52%",
+      "n": 60,
+      "posting_ids": [
+        "5997996462",
+        "5996926719",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5994548741",
+        "5992075787",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5988271203",
+        "5987835937",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5984919007",
+        "5983333916",
+        "5983333533",
+        "5973111570",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5967974292",
+        "5966103129",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [
+        31.0
+      ],
+      "consistent": true
+    },
+    "job_type:contract": {
+      "id": "job_type:contract",
+      "label": "Job ads that are contract",
+      "value": 5.0,
+      "display": "5%",
+      "n": 60,
+      "posting_ids": [
+        "5993508417",
+        "5993356835",
+        "5975254354"
+      ],
+      "alt_values": [
+        3.0
+      ],
+      "consistent": true
+    },
+    "median_age_days": {
+      "id": "median_age_days",
+      "label": "Typical age of a job ad (days)",
+      "value": 9.0,
+      "display": "9 days",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963463980",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "work_mode_stated_share": {
+      "id": "work_mode_stated_share",
+      "label": "Job ads that say whether the job is remote, hybrid or in the office",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5989783492"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "flexible_share": {
+      "id": "flexible_share",
+      "label": "Remote or hybrid, out of the job ads that say where people work",
+      "value": 50.0,
+      "display": "50%",
+      "n": 2,
+      "posting_ids": [
+        "5999173526"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "perk:health-insurance": {
+      "id": "perk:health-insurance",
+      "label": "Job ads offering health insurance",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5963463980"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "no_perks_share": {
+      "id": "no_perks_share",
+      "label": "Job ads that name no benefits",
+      "value": 98.3,
+      "display": "98%",
+      "n": 60,
+      "posting_ids": [
+        "5999173526",
+        "5999171090",
+        "5997996462",
+        "5997131553",
+        "5996926719",
+        "5996767200",
+        "5996267978",
+        "5996255177",
+        "5996252513",
+        "5995667225",
+        "5995666089",
+        "5994548741",
+        "5994272064",
+        "5993596793",
+        "5993508417",
+        "5993356835",
+        "5992087736",
+        "5992075787",
+        "5991319463",
+        "5990723811",
+        "5990446853",
+        "5989815714",
+        "5989786317",
+        "5989783492",
+        "5989225267",
+        "5988869393",
+        "5988869388",
+        "5988271203",
+        "5987835937",
+        "5987462482",
+        "5987239980",
+        "5987233012",
+        "5986479610",
+        "5986177203",
+        "5985833675",
+        "5984919007",
+        "5983734064",
+        "5983333916",
+        "5983333533",
+        "5982438950",
+        "5979867013",
+        "5979238099",
+        "5975254354",
+        "5973111570",
+        "5972595057",
+        "5972408749",
+        "5972370915",
+        "5970562569",
+        "5970531286",
+        "5969568911",
+        "5967974292",
+        "5966103129",
+        "5965395340",
+        "5964782207",
+        "5964774530",
+        "5964769841",
+        "5964494066",
+        "5963084588",
+        "5963066900"
+      ],
+      "alt_values": [
+        59.0
+      ],
+      "consistent": true
+    },
+    "degree_required_share": {
+      "id": "degree_required_share",
+      "label": "Job ads where a degree is required",
+      "value": 3.3,
+      "display": "3%",
+      "n": 60,
+      "posting_ids": [
+        "5964494066",
+        "5963084588"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "degree_preferred_share": {
+      "id": "degree_preferred_share",
+      "label": "Job ads where a degree is preferred",
+      "value": 0.0,
+      "display": "0%",
+      "n": 60,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "reposted_share": {
+      "id": "reposted_share",
+      "label": "Job ads posted more than once",
+      "value": 1.7,
+      "display": "2%",
+      "n": 60,
+      "posting_ids": [
+        "5982438950"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    }
+  },
+  "market": {
+    "trends": [],
+    "official_pay": [],
+    "tech_skills": null,
+    "talent_pool": null,
+    "sources": [
+      {
+        "name": "adzuna",
+        "label": "Adzuna",
+        "kind": "job ads",
+        "status": "used",
+        "count": 60,
+        "url": "https://developer.adzuna.com",
+        "what": "job ads from many sites, 19 countries"
+      },
+      {
+        "name": "jooble",
+        "label": "Jooble",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://jooble.org/api/about",
+        "what": "ads from many job sites, most countries"
+      },
+      {
+        "name": "reed",
+        "label": "Reed",
+        "kind": "job ads",
+        "status": "not for this country",
+        "count": null,
+        "url": "https://www.reed.co.uk/developers/jobseeker",
+        "what": "UK jobs, with how many people applied"
+      },
+      {
+        "name": "usajobs",
+        "label": "USAJOBS",
+        "kind": "job ads",
+        "status": "not for this country",
+        "count": null,
+        "url": "https://developer.usajobs.gov",
+        "what": "US government jobs"
+      },
+      {
+        "name": "arbeitnow",
+        "label": "Arbeitnow",
+        "kind": "job ads",
+        "status": "not for this country",
+        "count": null,
+        "url": "https://www.arbeitnow.com/blog/job-board-api",
+        "what": "Germany and nearby, some UK"
+      },
+      {
+        "name": "remotive",
+        "label": "Remotive",
+        "kind": "job ads",
+        "status": "no results",
+        "count": null,
+        "url": "https://remotive.com/remote-jobs",
+        "what": "remote jobs only (a small free feed)"
+      },
+      {
+        "name": "hiringlab",
+        "label": "Indeed Hiring Lab",
+        "kind": "market data",
+        "status": "not for India",
+        "count": null,
+        "url": "https://github.com/hiring-lab/job_postings_tracker",
+        "what": "Trend of job ads since 2020"
+      },
+      {
+        "name": "onet",
+        "label": "O*NET",
+        "kind": "market data",
+        "status": "US jobs only",
+        "count": null,
+        "url": "https://services.onetcenter.org/",
+        "what": "Software and tools ads for this job ask for"
+      },
+      {
+        "name": "bls",
+        "label": "US Bureau of Labor Statistics",
+        "kind": "market data",
+        "status": "US jobs only",
+        "count": null,
+        "url": "https://www.bls.gov/oes/",
+        "what": "Official yearly pay for the occupation"
+      },
+      {
+        "name": "github",
+        "label": "GitHub",
+        "kind": "market data",
+        "status": "only for software jobs",
+        "count": null,
+        "url": "https://docs.github.com/en/rest/search/search#search-users",
+        "what": "Developers who list this city on GitHub"
+      }
+    ]
+  }
+}
