@@ -66,7 +66,7 @@ def test_front_page_and_dashboard_routes():
 
     c = TestClient(api.app)
     front = c.get("/")
-    assert front.status_code == 200 and "Get the market brief" in front.text and "/dashboard" in front.text
+    assert front.status_code == 200 and "Get the brief" in front.text and "/dashboard" in front.text
     dash = c.get("/dashboard")
     assert dash.status_code == 200 and 'id="brief"' in dash.text
     assert c.get("/brief/abc123").text == dash.text

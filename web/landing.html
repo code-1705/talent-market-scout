@@ -57,7 +57,9 @@ button, input { font: inherit; }
 .board td.rng { font-size: 26px; color: #dbe4ea; }
 .board .r { text-align: right; }
 .board .st { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap; }
-.board .st i { width: 10px; height: 10px; background: var(--red); }
+.board .st i { width: 10px; height: 10px; background: #f0605a; }
+.board .st.mid i { background: #e0a43a; }
+.board .st.easy i { background: #5fb38a; }
 .board .go { color: var(--fog); font-size: 20px; }
 .board caption { caption-side: bottom; text-align: left; padding: 12px 20px 16px; font-size: 13px; color: var(--fog); }
 
@@ -160,10 +162,10 @@ button, input { font: inherit; }
       <table>
         <thead><tr><th>Role</th><th class="r">Typical pay</th><th class="r">Most offers</th><th class="r">Job ads</th><th class="r">Companies</th><th>Hiring</th><th></th></tr></thead>
         <tbody>
-          <tr data-q="Software Engineer, Austin, TX"><td class="role"><b>Software Engineer</b><span>Austin, TX</span></td><td class="n r" data-l="Typical pay">$168k</td><td class="n rng r" data-l="Most offers">$130k – $185k</td><td class="n r" data-l="Job ads">259</td><td class="n r" data-l="Companies">125</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
-          <tr data-q="Data Analyst, Manchester"><td class="role"><b>Data Analyst</b><span>Manchester</span></td><td class="n r" data-l="Typical pay">£42k</td><td class="n rng r" data-l="Most offers">£39k – £54k</td><td class="n r" data-l="Job ads">45</td><td class="n r" data-l="Companies">33</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
-          <tr data-q="Data Analyst, Bangalore"><td class="role"><b>Data Analyst</b><span>Bangalore</span></td><td class="n r" data-l="Typical pay">₹12.8L</td><td class="n rng r" data-l="Most offers">₹11.0L – ₹15.6L</td><td class="n r" data-l="Job ads">60</td><td class="n r" data-l="Companies">52</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
-        </tbody>
+          <tr data-q="Software Engineer, Austin, TX"><td class="role"><b>Software Engineer</b><span>Austin, TX</span></td><td class="n r" data-l="Typical pay">$168k</td><td class="n rng r" data-l="Most offers">$130k – $185k</td><td class="n r" data-l="Job ads">259</td><td class="n r" data-l="Companies">125</td><td data-l="Hiring"><span class="st hard"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
+          <tr data-q="Junior Accountant, Toronto"><td class="role"><b>Junior Accountant</b><span>Toronto</span></td><td class="n r" data-l="Typical pay">C$60k</td><td class="n rng r" data-l="Most offers">C$52k – C$66k</td><td class="n r" data-l="Job ads">127</td><td class="n r" data-l="Companies">94</td><td data-l="Hiring"><span class="st mid"><i></i>Competitive</span></td><td class="go r" aria-hidden="true">→</td></tr>
+          <tr data-q="Warehouse Operative, Leeds"><td class="role"><b>Warehouse Operative</b><span>Leeds</span></td><td class="n r" data-l="Typical pay">£28k</td><td class="n rng r" data-l="Most offers">£26k – £29k</td><td class="n r" data-l="Job ads">92</td><td class="n r" data-l="Companies">54</td><td data-l="Hiring"><span class="st easy"><i></i>Favourable</span></td><td class="go r" aria-hidden="true">→</td></tr>
+          </tbody>
         <caption>Real briefs run on live job ads, 12 December 2026. Pick a row to run it again now.</caption>
       </table>
     </div>
