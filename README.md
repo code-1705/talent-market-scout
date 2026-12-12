@@ -25,7 +25,7 @@ The result: brief claim → stat id → posting ids → Adzuna links. The dashbo
 
 ![Front page: headline, ask box and a board of three real briefs](docs/screenshots/landing.png)
 
-![Dashboard for Data Analyst, Manchester: six key numbers, how hard the hire is, new job ads each week](docs/screenshots/dashboard.png)
+![Dashboard for Senior Software Engineer, India: six key numbers with senior pay, how hard the hire is, new job ads each week from Adzuna counts](docs/screenshots/dashboard.png)
 
 <table><tr>
 <td width="50%"><img src="docs/screenshots/slide-cover.png" alt="Present mode: cover slide"></td>
