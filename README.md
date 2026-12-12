@@ -23,6 +23,17 @@ The result: brief claim → stat id → posting ids → Adzuna links. The dashbo
 
 ## What it looks like
 
+![Front page: headline, ask box and a board of three real briefs](docs/screenshots/landing.png)
+
+![Dashboard for Data Analyst, Manchester: six key numbers, how hard the hire is, new job ads each week](docs/screenshots/dashboard.png)
+
+<table><tr>
+<td width="50%"><img src="docs/screenshots/slide-cover.png" alt="Present mode: cover slide"></td>
+<td width="50%"><img src="docs/screenshots/slide-pay.png" alt="Present mode: pay slide, each dot is one job ad"></td>
+</tr></table>
+
+<p align="center"><img src="docs/screenshots/landing-mobile.png" alt="Front page on a phone" width="260"></p>
+
 A market dashboard in the style of talent-intelligence tools (LinkedIn Talent Insights, Lightcast, TalentNeuron),
 written in plain English for a recruiting head or a board, not for analysts.
 
@@ -57,7 +68,7 @@ written in plain English for a recruiting head or a board, not for analysts.
 - Recruitment agencies are marked in the competitor list and left out of "Employers that pay the most"; skills
   that only appear in specialist job titles (e.g. SAP in "SAP Data Migration Analyst") are never suggested as lead
   skills; numbers from too few ads (pay by level under 5 salaries, years of experience under 5 ads) are not shown.
-- Design: grey canvas, white panels, one blue for data (checked to be colour-blind safe), grey for everything that
+- Design: grey canvas, white panels, navy for the data that matters (checked to be colour-blind safe), grey for everything that
   is not the point, and green / amber / red only for hiring difficulty, always next to a word.
 
 ## Quick start
@@ -76,7 +87,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 63 tests, all offline
+uv run pytest                                         # 65 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
