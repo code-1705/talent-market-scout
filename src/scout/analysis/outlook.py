@@ -65,15 +65,15 @@ def score(
 
     if applicants_median is not None:  # shown, not scored: Reed counts only people who applied through Reed
         s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad on Reed", points=0,
-                               why="Shown for reference, not scored: it counts only applications made through Reed, so the real number is higher"))
+                               why="Reed applications only, so not scored: the real number is higher"))
 
     if trend_12m is not None:  # Indeed Hiring Lab: job ads for this kind of job across the country, vs a year ago
         if trend_12m >= 10:
-            s.append(OutlookSignal(name="Market trend", value=f"job ads up {trend_12m:g}% in a year", points=1, why="More companies advertise this kind of job than a year ago"))
+            s.append(OutlookSignal(name="Market trend", value=f"job ads up {trend_12m:g}% in a year", points=1, why="Nationally, more companies advertise this kind of job than a year ago"))
         elif trend_12m <= -10:
-            s.append(OutlookSignal(name="Market trend", value=f"job ads down {abs(trend_12m):g}% in a year", points=-1, why="Fewer companies advertise this kind of job than a year ago"))
+            s.append(OutlookSignal(name="Market trend", value=f"job ads down {abs(trend_12m):g}% in a year", points=-1, why="Nationally, fewer companies advertise this kind of job than a year ago"))
         else:
-            s.append(OutlookSignal(name="Market trend", value=f"job ads {'up' if trend_12m >= 0 else 'down'} {abs(trend_12m):g}% in a year", points=0, why="Demand is about the same as a year ago"))
+            s.append(OutlookSignal(name="Market trend", value=f"job ads {'up' if trend_12m >= 0 else 'down'} {abs(trend_12m):g}% in a year", points=0, why="Nationally, demand is about the same as a year ago"))
 
     total = sum(x.points for x in s)
     rating: OutlookRating = "Hard to fill" if total >= 2 else ("Competitive" if total >= 0 else "Favourable")

@@ -154,6 +154,7 @@ class SkillCount(BaseModel):
     share: float
     stat_id: str
     tier: Literal["must-have", "common", "differentiator"] = "differentiator"  # >=50%, 25-50%, <25% of postings
+    niche: bool = False  # only in ads for a specialist version of the job (e.g. SAP in "SAP Data Migration Analyst")
 
 
 class Bucket(BaseModel):
@@ -203,6 +204,7 @@ class EmployerCount(BaseModel):
     company: str
     count: int
     stat_id: str
+    agency: bool = False  # a recruitment agency posting for a client, not a competing employer
 
 
 class PayStats(BaseModel):
@@ -327,6 +329,8 @@ class MarketStats(BaseModel):
     applicants_median: float | None = None
     n_applicants: int = 0
     by_source: dict[str, int] = Field(default_factory=dict, description="Job ads used, per job board.")
+    n_agency_ads: int = 0
+    n_agencies: int = 0
     market: MarketContext | None = None
     outlook_signals: list[OutlookSignal]
     outlook_score: int
@@ -370,6 +374,32 @@ class Action(BaseModel):
     stat_ids: list[str]
 
 
+class AdCheck(BaseModel):
+    ok: bool
+    text: str
+
+
+class JobAd(BaseModel):
+    """A full job ad draft built from the market data. [Square brackets] mark what the client must fill in."""
+
+    title: str
+    location: str
+    work_pattern: str
+    job_type: str
+    level: str
+    salary: str
+    about: str
+    duties: list[str]
+    must_have: list[str]
+    nice_to_have: list[str]
+    experience: str | None = None
+    benefits: list[str]
+    benefits_note: str = ""
+    apply: str
+    checks: list[AdCheck] = Field(default_factory=list)
+    text: str = ""
+
+
 class Recommendations(BaseModel):
     job_title: str
     salary_band: str | None
@@ -377,6 +407,7 @@ class Recommendations(BaseModel):
     top_skills: list[str]
     jd_opener: str
     actions: list[Action] = Field(default_factory=list)
+    job_ad: JobAd | None = None
 
 
 class HiringOutlook(BaseModel):

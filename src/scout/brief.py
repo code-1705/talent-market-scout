@@ -7,12 +7,15 @@ Also holds:
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 
 from scout.analysis import confidence
 from scout.analysis.countries import format_money
 from scout.schemas import (
     Action,
+    AdCheck,
+    JobAd,
     BriefDraft,
     DraftInsight,
     HiringOutlook,
@@ -30,7 +33,13 @@ SOFT = {"communication", "customer service", "stakeholder management", "teamwork
 
 
 def _hard_first(skills):
-    return sorted(skills, key=lambda s: s.skill.lower() in SOFT)
+    """Concrete skills before soft ones; skills that only belong to a specialist version of the job are left out."""
+    return sorted((s for s in skills if not s.niche), key=lambda s: s.skill.lower() in SOFT)
+
+
+def _employers(stats: MarketStats) -> list:
+    """Companies hiring for themselves (recruitment agencies left out)."""
+    return [e for e in stats.employers if not e.agency]
 
 
 def _join(items: list[str]) -> str:
@@ -80,10 +89,14 @@ def actions(stats: MarketStats) -> list[Action]:
         if tr.value > 0:
             out.append(Action(text=f"Start the search early: {name} are up {tr.display.lstrip('+')} in a year, so more companies are chasing the same people.", stat_ids=["ext:trend_12m"]))
         else:
-            out.append(Action(text=f"Use the slower market: {name} are down {tr.display.lstrip('−')} in a year, so candidates have fewer other offers.", stat_ids=["ext:trend_12m"]))
+            out.append(Action(text=f"Do not cut the offer because the wider market is cooling: {name} are down {tr.display.lstrip('−')} in a year, but locally this role is still {stats.outlook.lower()}.", stat_ids=["ext:trend_12m"]))
     am = S.get("applicants_median")
     if am:
         out.append(Action(text=f"Expect at least {am.display} per job ad: that is how many apply to similar UK jobs through Reed alone, before other job sites.", stat_ids=["applicants_median"]))
+    ag = S.get("agency_share")
+    if ag and ag.value is not None and ag.value >= 20:
+        real = _employers(stats)[:3]
+        out.append(Action(text=f"Read the competition with care: {ag.display} of the ads come from recruitment agencies filling jobs for their clients" + (", so the employers to watch are " + _join([e.company for e in real]) + "." if real else "."), stat_ids=["agency_share"] + [e.stat_id for e in real]))
     flex = S.get("flexible_share")
     if flex and flex.value is not None and flex.value >= 30:
         out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of competing ads already do.", stat_ids=["flexible_share"]))
@@ -105,11 +118,13 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     ins: list[DraftInsight] = []
 
     busy = n >= 30
+    # The headline follows the overall verdict, so the first finding never contradicts the difficulty score.
+    head = {"Hard to fill": "Strong demand for these people", "Competitive": "Steady demand, real competition", "Favourable": "Demand is modest"}[stats.outlook]
     ins.append(
         DraftInsight(
-            headline="Strong, active demand" if busy else "Very few open jobs",
+            headline=head if busy else "Very few open jobs",
             claim=f"{S['relevant_postings'].display} job ads from {S['distinct_employers'].display} companies in the last {S['window_days'].display}; {S['fresh_7d_share'].display} went up in the last week.",
-            so_what="Candidates have choices, so the job ad must stand out on pay and clarity." if busy else "With this little data, treat every number as a rough guide and check it with the client.",
+            so_what=("Candidates have choices, so the job ad must stand out on pay and clarity." if stats.outlook != "Favourable" else "A clear, fairly paid job ad should attract enough candidates.") if busy else "With this little data, treat every number as a rough guide and check it with the client.",
             stat_ids=["relevant_postings", "distinct_employers", "window_days", "fresh_7d_share"],
         )
     )
@@ -171,13 +186,13 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
                 stat_ids=["flexible_share"],
             )
         )
-    if stats.employers:
-        e = stats.employers[0]
+    if _employers(stats):
+        e = _employers(stats)[0]
         spread = S["top5_employer_share"].value is not None and S["top5_employer_share"].value < 35
         ins.append(
             DraftInsight(
                 headline="Many companies are competing" if spread else "A few companies dominate",
-                claim=f"{e.company} posts the most ads ({S[e.stat_id].display}); the 5 busiest companies post {S['top5_employer_share'].display} of all ads.",
+                claim=f"{e.company} is the busiest employer ({S[e.stat_id].display} ads); the 5 busiest companies post {S['top5_employer_share'].display} of all ads.",
                 so_what="Good candidates are likely talking to several companies at once." if spread else "Know what these companies offer: candidates will compare.",
                 stat_ids=["top5_employer_share", e.stat_id],
             )
@@ -186,10 +201,11 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     if tr and tr.value is not None and stats.market and stats.market.trends:
         name = stats.market.trends[0].name
         up = tr.value >= 0
+        local = {"Hard to fill": "hard to fill", "Competitive": "competitive", "Favourable": "easy to fill"}[stats.outlook]
         ins.insert(min(2, len(ins)), DraftInsight(
-            headline="Demand is rising" if tr.value >= 10 else ("Demand is falling" if tr.value <= -10 else "Demand is steady"),
+            headline="Nationally, demand is rising" if tr.value >= 10 else ("Nationally, demand is cooling" if tr.value <= -10 else "Nationally, demand is steady"),
             claim=f"{name} are {'up' if up else 'down'} {tr.display.lstrip('+−')} compared with a year ago (Indeed Hiring Lab).",
-            so_what="Expect more competition for candidates." if tr.value >= 10 else ("Candidates have fewer options, which helps you." if tr.value <= -10 else "No big change in competition from last year."),
+            so_what=f"Expect more competition for candidates; locally the role is already {local}." if tr.value >= 10 else (f"Candidates have slightly fewer options nationally, but locally this role is still {local}." if tr.value <= -10 else "No big change in competition from last year."),
             stat_ids=["ext:trend_12m"],
         ))
     if len(ins) < 3:
@@ -200,7 +216,13 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     title = stats.titles[0].title if stats.titles else role
     opener = f"{title}, {place}.{pay_line}" + (f" You will work with {_join(lead)}." if lead else "")
     reasons = [s for s in stats.outlook_signals if s.points != 0] or stats.outlook_signals[:1]
-    reason = ". ".join(s.why for s in reasons[:2])
+    harder = [s.why for s in stats.outlook_signals if s.points > 0]
+    easier = [s.why for s in stats.outlook_signals if s.points < 0]
+    if harder and easier:  # say plainly that the signals pull in different directions
+        reason = ". ".join(harder[:2]) + ". On the other hand: " + easier[0][0].lower() + easier[0][1:]
+    else:
+        reason = ". ".join(s.why for s in reasons[:2])
+    reasons = [s for s in stats.outlook_signals if s.points > 0] or reasons
     verdict = {"Hard to fill": "This role will be hard to fill", "Competitive": "Hiring for this role is competitive", "Favourable": "This role should be easy to fill"}[stats.outlook]
     return BriefDraft(
         summary=f"There are {S['relevant_postings'].display} job ads for {role} in {place}, from {S['distinct_employers'].display} companies. {verdict}" + (f": {reasons[0].why[0].lower() + reasons[0].why[1:]}." if reasons else "."),
@@ -212,12 +234,80 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     )
 
 
+MODE_WORDS = {"onsite": "In the office", "hybrid": "Hybrid", "remote": "Remote"}
+LEVEL_WORDS = {"intern": "Intern", "junior": "Junior", "mid": "Mid-level", "senior": "Senior", "lead": "Lead"}
+BIASED = re.compile(r"\b(rock ?star|ninja|guru|wizard|superstar|dominant|aggressive|young|energetic|digital native|manpower|he/him only)\b", re.I)
+
+
+def _top(mix: dict[str, int], skip: str) -> tuple[str | None, float]:
+    """Most common stated value, only if it covers at least 40% of all ads: otherwise the ads do not really say."""
+    known = {k: v for k, v in mix.items() if k != skip and v}
+    total = sum(mix.values())
+    if not known or not total:
+        return None, 0.0
+    k = max(known, key=known.get)
+    return (k, known[k] / total) if known[k] / total >= 0.4 else (None, known[k] / total)
+
+
+def job_ad(stats: MarketStats, req: HiringRequest, title: str, band: str | None) -> JobAd:
+    """A full job ad draft from the market data. Market-based parts are filled in; [brackets] are for the client."""
+    S = stats.stats
+    place = req.location or "[Location]"
+    mode, _ = _top(stats.work_mode_mix, "unspecified")
+    flex = S.get("flexible_share")
+    if flex and (flex.value or 0) >= 30:
+        work = f"Hybrid or remote [agree office days] ({flex.display} of competing ads offer it)"
+    else:
+        work = f"{MODE_WORDS[mode]} [confirm with the client]" if mode else "[In the office / hybrid / remote]"
+    kind, _ = _top(stats.contract_mix, "Not stated")
+    level, _ = _top(stats.seniority_mix, "unspecified")
+    hard = _hard_first(stats.skills)
+    must = [s.skill for s in hard if s.tier in ("must-have", "common") and s.skill.lower() not in SOFT][:5] or [s.skill for s in hard if s.skill.lower() not in SOFT][:3]
+    nice = [s.skill for s in hard if s.skill not in must][:4]
+    ym = S.get("years_median")
+    exp = f"About {ym.display} of experience: what most competing ads ask for. Asking for more shrinks the pool." if ym else None
+    dr = S.get("degree_required_share")
+    if dr and (dr.value or 0) >= 30:
+        exp = (exp + " " if exp else "") + f"A degree in a related subject, or equal experience ({dr.display} of ads ask for a degree)."
+    perks = [p for p in stats.perks][:4]
+    benefits = [f"{p.title} [give the details]" for p in perks] + ["[Holiday days and other benefits]"]
+    bnote = ("Competitors most often offer " + _join([f"{p.title.lower()} ({S[p.stat_id].display})" for p in perks]) + ". Name yours: " + (f"{S['no_perks_share'].display} of ads name none, so listing them helps you stand out." if "no_perks_share" in S else "it helps you stand out.")) if perks else "Few competing ads name benefits, so listing yours helps you stand out."
+    salary = (band or "").replace(" per year", " a year") or "[Salary: too few competing ads show pay, agree it with the client]"
+    lead = must[:3]
+    about = f"[Company name] is hiring a {title} in {place}. [Two lines on the team, what it does, and why this role matters.]"
+    duties = (["Work every day with " + _join(lead) + "."] if lead else []) + ["[Main task 1, agreed with the hiring manager]", "[Main task 2]", "[Main task 3]"]
+    apply = "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
+    level_word = LEVEL_WORDS.get(level or "", "[Level]")
+    kind_word = kind or "[Permanent / contract]"
+
+    lines = [title, f"{place} · {work} · {kind_word} · {level_word}", f"Salary: {salary}", "", "About the role", about, "", "What you will do"]
+    lines += [f"- {d}" for d in duties] + ["", "What you need"] + [f"- {m}" for m in must] + ([f"- {exp}"] if exp else [])
+    if nice:
+        lines += ["", "Nice to have"] + [f"- {x}" for x in nice]
+    lines += ["", "What we offer", f"- Salary: {salary}"] + [f"- {b}" for b in benefits] + ["", "How to apply", apply]
+    text = "\n".join(lines)
+
+    pd = S.get("pay_disclosed_share")
+    checks = [
+        AdCheck(ok=bool(band), text="The salary range is in the ad" + (f": only {pd.display} of competing ads show one, so this stands out." if pd and band else ". Add it: ads with a salary get more applications.")),
+        AdCheck(ok=len(must) <= 5, text=f"{len(must)} must-have skills. Keep it to 5 or fewer: long lists put good candidates off."),
+        AdCheck(ok=bool(stats.titles) and title.lower() == stats.titles[0].title.lower(), text=f"The title \"{title}\" is the one candidates search for."),
+        AdCheck(ok=not BIASED.search(text), text="No words that put some groups off (such as 'rockstar', 'ninja', 'young')." if not BIASED.search(text) else f"Remove '{BIASED.search(text).group(0)}': it puts some groups off."),
+        AdCheck(ok="[" not in text, text="Fill in the parts in [square brackets] with the client before posting."),
+    ]
+    return JobAd(title=title, location=place, work_pattern=work, job_type=kind_word, level=level_word, salary=salary, about=about, duties=duties,
+                 must_have=must, nice_to_have=nice, experience=exp, benefits=benefits, benefits_note=bnote, apply=apply, checks=checks, text=text)
+
+
 def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: RunNotes) -> MarketBrief:
     insights = []
     for d in draft.insights:
         cited = [stats.stats[i] for i in d.stat_ids if i in stats.stats]
         tags = [confidence.stat_confidence(s) for s in cited]
-        insights.append(Insight(headline=d.headline, claim=d.claim, so_what=d.so_what, stat_ids=d.stat_ids, confidence=confidence.weakest(tags), n=max((s.n for s in cited), default=0)))
+        ads = [s for s in cited if not s.id.startswith("ext:")]  # public data is not job ads: n = 0 means "public data"
+        insights.append(Insight(headline=d.headline, claim=d.claim, so_what=d.so_what, stat_ids=d.stat_ids, confidence=confidence.weakest(tags), n=max((s.n for s in ads), default=0)))
+    niche = {s.skill.lower() for s in stats.skills if s.niche}
+    lead = [x for x in draft.lead_skills if x.lower() not in niche] or draft.lead_skills
 
     pay = stats.pay
     if pay.n_disclosed >= MIN_PAY_N and pay.p25 is not None:
@@ -237,9 +327,10 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
             job_title=draft.suggested_title,
             salary_band=band,
             salary_band_note=note,
-            top_skills=draft.lead_skills,
+            top_skills=lead,
             jd_opener=draft.jd_opener,
             actions=actions(stats),
+            job_ad=job_ad(stats, req, draft.suggested_title, band),
         ),
         hiring_outlook=HiringOutlook(rating=stats.outlook, reason=draft.outlook_reason, signals=stats.outlook_signals),
         run_notes=notes,
@@ -262,7 +353,7 @@ def _market_shape(b: MarketBrief) -> list[str]:
         out += [f"| {st.label.removeprefix('Pay difference for ads asking for ').removesuffix(' vs ads that do not')} | {st.display} | {st.alt_values[0]:.0f} |" for st in boost] + [""]
     payers = sorted((st for k, st in b.stats.items() if k.startswith("payer:")), key=lambda st: -(st.value or 0))
     if payers:
-        out += ["## Companies that pay the most", "", "| Company | Typical yearly pay | Ads with a salary |", "|---|---|---|"]
+        out += ["## Employers that pay the most", "", "_Employers with 3 or more ads that show a salary; recruitment agencies left out._", "", "| Employer | Typical yearly pay | Ads with a salary |", "|---|---|---|"]
         out += [f"| {st.label.removeprefix('Typical yearly pay at ').rsplit(' (', 1)[0]} | {st.display} | {st.n} |" for st in payers] + [""]
     perks = sorted((st for k, st in b.stats.items() if k.startswith("perk:")), key=lambda st: -(st.value or 0))
     if perks:
@@ -273,14 +364,18 @@ def _market_shape(b: MarketBrief) -> list[str]:
         ym = b.stats.get("years_median")
         out += ["## Experience asked for", "", f"Typical ask: **{ym.display}** (from {ym.n} ads that state it)." if ym else "", "", "| Years | Share of ads |", "|---|---|"]
         out += [f"| {st.label.removeprefix('Job ads asking for ').removesuffix(' of experience')} | {st.display} |" for st in years]
-        dr, dp = b.stats.get("degree_required_share"), b.stats.get("degree_preferred_share")
-        out += ["", f"Degree required in {dr.display} of ads, preferred in {dp.display}." if dr and dp else "", ""]
+        out += [""]
+    elif b.stats.get("relevant_postings"):
+        out += ["## Experience asked for", "", "Too few job ads state the years of experience to show a typical ask.", ""]
+    dr, dp = b.stats.get("degree_required_share"), b.stats.get("degree_preferred_share")
+    if dr and dp:
+        out += ["No job ads ask for a university degree." if not (dr.value or dp.value) else f"**University degree:** required in {dr.display} of ads, preferred in {dp.display}.", ""]
     rp = b.stats.get("reposted_share")
     if rp:
         out += [f"**Posted more than once:** {rp.display} of job ads (re-posting is a sign a job is hard to fill).", ""]
     am = b.stats.get("applicants_median")
     if am:
-        out += [f"**People applying:** typically {am.display} per job ad (from {am.n} ads whose board reports it).", ""]
+        out += [f"**People applying:** typically {am.display} per job ad through Reed (ads up a week or more, {am.n} ads). Other job sites add more.", ""]
     kinds = sorted((st for k, st in b.stats.items() if k.startswith("job_type:")), key=lambda st: -(st.value or 0))
     if kinds and not (len(kinds) == 1 and kinds[0].id == "job_type:not-stated"):
         out += ["## Type of job", "", "| Type | Share of ads | Job ads |", "|---|---|---|"]
@@ -289,7 +384,7 @@ def _market_shape(b: MarketBrief) -> list[str]:
     return out
 
 
-def _wider_market(b: MarketBrief) -> list[str]:
+def _wider_market(b: MarketBrief, internal: bool = True) -> list[str]:
     """Public data around the job ads, and which sources were used or why not."""
     m = b.market
     if not m:
@@ -298,9 +393,10 @@ def _wider_market(b: MarketBrief) -> list[str]:
     if m.trends or m.official_pay or m.tech_skills or m.talent_pool:
         out += ["## Wider market (public data)", ""]
     if m.trends:
-        out += ["**Job ads over time** (Indeed Hiring Lab; 100 = level on 1 Feb 2020)", "", "| Series | Level now | 3 months | 12 months |", "|---|---|---|---|"]
+        out += ["**Job ads over time** (Indeed Hiring Lab)", "", "| Series | Last 3 months | Last 12 months | Since Feb 2020 |", "|---|---|---|---|"]
         sg = lambda v: "–" if v is None else (f"+{v:g}%" if v >= 0 else f"−{abs(v):g}%")  # noqa: E731
-        out += [f"| {t.name} | {t.latest:g} (week of {t.latest_date}) | {sg(t.change_3m)} | {sg(t.change_12m)} |" for t in m.trends] + [""]
+        out += [f"| {t.name} | {sg(t.change_3m)} | {sg(t.change_12m)} | {sg(round(t.latest - 100))} |" for t in m.trends]
+        out += ["", f"_Week of {_nice_date(m.trends[0].latest_date)}. National figures for this kind of job, not only this city._", ""]
     if m.official_pay:
         out += [f"**Official pay** (US Bureau of Labor Statistics, {m.official_pay[0].occupation}, SOC {m.official_pay[0].soc})", "", "| Area | Year | 25th percentile | Median | 75th percentile | People employed |", "|---|---|---|---|---|---|"]
         money = lambda v: "–" if v is None else f"${v:,.0f}"  # noqa: E731
@@ -313,32 +409,100 @@ def _wider_market(b: MarketBrief) -> list[str]:
         tp = m.talent_pool
         out += [f"**Developers on GitHub in {tp.location}:** {tp.total:,} users list it as their location" + ("; " + ", ".join(f"{x.count:,} code in {x.title}" for x in tp.by_language) if tp.by_language else "") + ". A rough sign of the local pool: not everyone is looking for a job.", ""]
     if m.sources:
-        out += ["## Where the data came from", "", "| Source | Gives | Status | Used |", "|---|---|---|---|"]
-        out += [f"| [{s.label}]({s.url}) | {s.what} | {s.status} | {s.count if s.count is not None else ''} |" for s in m.sources] + [""]
+        src = m.sources if internal else [x for x in m.sources if x.status == "used"]
+        out += ["## Where the data came from", "", "| Source | Gives | Status | Job ads used |", "|---|---|---|---|"]
+        out += [f"| [{s.label}]({s.url}) | {s.what} | {s.status} | {s.count if s.count is not None and s.kind == 'job ads' else ''} |" for s in src] + [""]
     return out
 
 
-def to_markdown(b: MarketBrief) -> str:
+def _nice_date(iso: str) -> str:
+    try:
+        d = datetime.fromisoformat(iso)
+        return f"{d.day} {d:%B %Y}"
+    except ValueError:
+        return iso[:10]
+
+
+def _one_minute(b: MarketBrief) -> list[str]:
+    """Five lines a busy hiring manager reads first."""
+    S, r = b.stats, b.recommendations
+    out = [f"- **How hard to hire:** {b.hiring_outlook.rating}. {b.hiring_outlook.reason}"]
+    if r.salary_band:
+        out.append(f"- **What to pay:** typically {S['pay_median'].display} a year; most offers sit between {S['pay_p25'].display} and {S['pay_p75'].display}.")
+    else:
+        out.append("- **What to pay:** too few job ads show a salary to set a range; agree it with the client.")
+    comp = f"- **Competition:** {S['relevant_postings'].display} open job ads from {S['distinct_employers'].display} companies"
+    ag = S.get("agency_share")
+    if ag and (ag.value or 0) > 0:
+        comp += f" ({ag.display} of ads are from recruitment agencies)"
+    out.append(comp + ".")
+    if r.top_skills and r.top_skills[0] != "(not enough skill data)":
+        out.append(f"- **Lead the job ad with:** {', '.join(r.top_skills)}.")
+    if r.actions:
+        out.append(f"- **First step:** {r.actions[0].text}")
+    return out
+
+
+def _competitors(b: MarketBrief) -> list[str]:
+    rows = sorted((st for k, st in b.stats.items() if k.startswith("employer:")), key=lambda st: -(st.value or 0))
+    if not rows:
+        return []
+    out = ["## Who you are competing with", "", "| Company | Job ads | Share of all ads |", "|---|---|---|"]
+    for st in rows:
+        name = st.label.removeprefix("Job ads from ")
+        name = name.replace(" (recruitment agency)", " _(recruitment agency)_")
+        out.append(f"| {name} | {st.display} | {st.alt_values[0]:.0f}% |" if st.alt_values else f"| {name} | {st.display} | |")
+    ag = b.stats.get("agency_share")
+    if ag and (ag.value or 0) > 0:
+        out += ["", f"{ag.display} of the ads come from recruitment agencies filling jobs for their clients; they are not employers you compete with directly."]
+    return out + [""]
+
+
+def _job_ad(b: MarketBrief) -> list[str]:
+    ad = b.recommendations.job_ad
+    if not ad:
+        return ["## Job ad opener", "", f"> {b.recommendations.jd_opener}", ""]
+    out = ["## Job ad draft", "", "_Built from the market data. Fill in the parts in [square brackets] with the client before posting._", ""]
+    out += [f"**{ad.title}**  ", f"{ad.location} · {ad.work_pattern} · {ad.job_type} · {ad.level}  ", f"**Salary:** {ad.salary}", ""]
+    out += ["**About the role**  ", ad.about, "", "**What you will do**", ""] + [f"- {d}" for d in ad.duties]
+    out += ["", "**What you need**", ""] + [f"- {m}" for m in ad.must_have] + ([f"- {ad.experience}"] if ad.experience else [])
+    if ad.nice_to_have:
+        out += ["", "**Nice to have**", ""] + [f"- {x}" for x in ad.nice_to_have]
+    out += ["", "**What we offer**", "", f"- Salary: {ad.salary}"] + [f"- {x}" for x in ad.benefits] + ["", f"_{ad.benefits_note}_", "", "**How to apply**  ", ad.apply, ""]
+    out += ["**Checks before posting**", ""] + [f"- {'✔' if c.ok else '✘'} {c.text}" for c in ad.checks] + [""]
+    return out
+
+
+def to_markdown(b: MarketBrief, view: str = "internal", client: str | None = None) -> str:
+    """The brief as a document. view='client' leaves out run notes, evidence ids and method details."""
     rn = b.run_notes
     r = b.recommendations
-    L = [f"# Talent market brief: {b.role}, {b.location}", "", f"_Generated {b.generated_at} · {rn.postings_analysed} job ads analysed · data: {rn.data_source}_", ""]
+    internal = view != "client"
+    by = f"Prepared for **{client}** · " if client else ""
+    L = [f"# Hiring market brief: {b.role}, {b.location}", "", f"{by}{_nice_date(b.generated_at)} · based on {rn.postings_relevant} current job ads · Talent Market Scout", ""]
     if rn.postings_relevant < 30:
         L += [f"> **Limited data.** Only {rn.postings_relevant} matching job ads were found" + (f", even after widening the search {len(rn.broaden_steps)} times" if rn.broaden_steps else "") + ". Treat the numbers as a rough guide.", ""]
-    L += ["## At a glance", "", "| | |", "|---|---|", f"| **How hard to hire** | **{b.hiring_outlook.rating}** — {b.hiring_outlook.reason} |", f"| **Suggested title** | {r.job_title} |", f"| **Salary range** | {r.salary_band or 'not enough data'} |", f"| **Lead skills** | {', '.join(r.top_skills)} |", ""]
+    L += ["## In one minute", ""] + _one_minute(b) + [""]
+    L += ["## At a glance", "", "| | |", "|---|---|", f"| **How hard to hire** | **{b.hiring_outlook.rating}** |", f"| **Suggested title** | {r.job_title} |", f"| **Salary range** | {r.salary_band or 'not enough data'} |", f"| **Lead skills** | {', '.join(r.top_skills)} |", ""]
     L += ["## Summary", "", b.summary, ""]
     if r.actions:
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]
-    L += _market_shape(b)
-    L += _wider_market(b)
-    L += ["## Key insights", ""]
+    L += ["## Key findings", ""]
     for i in b.insights:
-        L += [f"**{i.headline}** · _{i.confidence} confidence, based on {i.n} job ads_  ", f"{i.claim}  ", f"→ {i.so_what}", ""]
-    L += ["## Job ad opener", "", f"> {r.jd_opener}", "", f"_Salary band: {r.salary_band_note}_", ""]
-    L += ["## Why this outlook", "", "| Signal | Value | Points | Why |", "|---|---|---|---|"]
-    L += [f"| {s.name} | {s.value} | {s.points:+d} | {s.why} |" for s in b.hiring_outlook.signals]
-    supply = [x for x in ("applicants_median",) if x in b.stats]
-    L += ["", "_This score is mostly about demand: how many companies want these people." + (" How many people applied (Reed) is shown but not scored: it counts only applications made through Reed._" if supply else " It cannot see how many candidates are looking._")]
-    L += ["", "## Run notes", ""]
+        basis = f"based on {i.n} job ads" if i.n else "based on public data"
+        L += [f"**{i.headline}** · _{i.confidence} confidence, {basis}_  ", f"{i.claim}  ", f"→ {i.so_what}", ""]
+    L += _competitors(b)
+    L += _market_shape(b)
+    L += _wider_market(b, internal)
+    L += _job_ad(b)
+    L += ["## Why this rating", "", "| Signal | Value | Effect | Why |", "|---|---|---|---|"]
+    eff = lambda p: "makes it harder" if p > 0 else ("makes it easier" if p < 0 else "no effect")  # noqa: E731
+    L += [f"| {s.name} | {s.value} | {eff(s.points)} | {s.why} |" for s in b.hiring_outlook.signals]
+    L += ["", "_The rating is mostly about demand: how many companies want these people. Job ads cannot show how many candidates are looking._"]
+    if not internal:
+        L += ["", "---", "", f"_Source: {rn.data_source}. Every number comes from current job ads or the public sources named above._"]
+        return "\n".join(L) + "\n"
+    L += ["", "## Run notes (internal)", ""]
     if rn.questions_asked:
         L += ["**Questions asked**", ""] + [f"- Q: {q.question}  \n  A: {q.answer}" for q in rn.questions_asked] + [""]
     else:
@@ -350,7 +514,7 @@ def to_markdown(b: MarketBrief) -> str:
         L += [f"**Search plan:** titles {', '.join(p.title_variants)} · where '{p.where or 'whole country'}' ({p.country}) · {p.distance_km} km · last {p.max_days_old} days", ""]
     if rn.broaden_steps:
         L += ["**Broadened searches**", ""] + [f"- Step {s.rung}: {s.action} (had {s.relevant_before} relevant)" for s in rn.broaden_steps] + [""]
-    L += [f"- Job ads found: {rn.postings_fetched} · matching the role: {rn.postings_relevant} · read in detail: {rn.postings_analysed}", f"- Brief attempts: {rn.brief_attempts} · verifier: {rn.verifier}", f"- LLM: {rn.llm}"]
+    L += [f"- Data: {rn.data_source}", f"- Job ads found: {rn.postings_fetched} · matching the role: {rn.postings_relevant} · read in detail: {rn.postings_analysed}", f"- Brief attempts: {rn.brief_attempts} · verifier: {rn.verifier}", f"- Writing: {rn.llm}"]
     if rn.errors:
         L += ["", "**Errors handled**", ""] + [f"- {e}" for e in rn.errors[:10]]
     L += ["", "## Evidence", "", "| Number | Value | Based on (job ads) | Job ads behind it |", "|---|---|---|---|"]

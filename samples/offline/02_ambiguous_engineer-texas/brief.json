@@ -1,11 +1,11 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-12T05:34:27+00:00",
+  "generated_at": "2026-12-12T06:14:55+00:00",
   "summary": "There are 132 job ads for Software Engineer in Austin, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
-      "headline": "Strong, active demand",
+      "headline": "Strong demand for these people",
       "claim": "132 job ads from 53 companies in the last 30 days; 49% went up in the last week.",
       "so_what": "Candidates have choices, so the job ad must stand out on pay and clarity.",
       "stat_ids": [
@@ -149,7 +149,68 @@
           "fresh_7d_share"
         ]
       }
-    ]
+    ],
+    "job_ad": {
+      "title": "Software Engineer",
+      "location": "Austin",
+      "work_pattern": "Hybrid or remote [agree office days] (41% of competing ads offer it)",
+      "job_type": "Permanent",
+      "level": "Mid-level",
+      "salary": "$105k – $164k a year",
+      "about": "[Company name] is hiring a Software Engineer in Austin. [Two lines on the team, what it does, and why this role matters.]",
+      "duties": [
+        "Work every day with Kubernetes, Java and JavaScript.",
+        "[Main task 1, agreed with the hiring manager]",
+        "[Main task 2]",
+        "[Main task 3]"
+      ],
+      "must_have": [
+        "Kubernetes",
+        "Java",
+        "JavaScript",
+        "REST APIs",
+        "AWS"
+      ],
+      "nice_to_have": [
+        "CI/CD",
+        "Python",
+        "TypeScript",
+        "Microservices"
+      ],
+      "experience": "About 5 years of experience: what most competing ads ask for. Asking for more shrinks the pool.",
+      "benefits": [
+        "Health insurance [give the details]",
+        "Relocation support [give the details]",
+        "Extra leave [give the details]",
+        "Meals [give the details]",
+        "[Holiday days and other benefits]"
+      ],
+      "benefits_note": "Competitors most often offer health insurance (26%), relocation support (17%), extra leave (17%) and meals (17%). Name yours: 11% of ads name none, so listing them helps you stand out.",
+      "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "checks": [
+        {
+          "ok": true,
+          "text": "The salary range is in the ad: only 57% of competing ads show one, so this stands out."
+        },
+        {
+          "ok": true,
+          "text": "5 must-have skills. Keep it to 5 or fewer: long lists put good candidates off."
+        },
+        {
+          "ok": true,
+          "text": "The title \"Software Engineer\" is the one candidates search for."
+        },
+        {
+          "ok": true,
+          "text": "No words that put some groups off (such as 'rockstar', 'ninja', 'young')."
+        },
+        {
+          "ok": false,
+          "text": "Fill in the parts in [square brackets] with the client before posting."
+        }
+      ],
+      "text": "Software Engineer\nAustin · Hybrid or remote [agree office days] (41% of competing ads offer it) · Permanent · Mid-level\nSalary: $105k – $164k a year\n\nAbout the role\n[Company name] is hiring a Software Engineer in Austin. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Kubernetes, Java and JavaScript.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Kubernetes\n- Java\n- JavaScript\n- REST APIs\n- AWS\n- About 5 years of experience: what most competing ads ask for. Asking for more shrinks the pool.\n\nNice to have\n- CI/CD\n- Python\n- TypeScript\n- Microservices\n\nWhat we offer\n- Salary: $105k – $164k a year\n- Health insurance [give the details]\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Meals [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
+    }
   },
   "hiring_outlook": {
     "rating": "Hard to fill",
@@ -823,6 +884,19 @@
       ],
       "alt_values": [
         24.0
+      ],
+      "consistent": true
+    },
+    "agency_share": {
+      "id": "agency_share",
+      "label": "Job ads posted by recruitment agencies for their clients",
+      "value": 0.0,
+      "display": "0%",
+      "n": 132,
+      "posting_ids": [],
+      "alt_values": [
+        0.0,
+        0.0
       ],
       "consistent": true
     },
@@ -3524,32 +3598,6 @@
       ],
       "consistent": true
     },
-    "payer:fabrikam-synthetic": {
-      "id": "payer:fabrikam-synthetic",
-      "label": "Typical yearly pay at Fabrikam (synthetic) (USD)",
-      "value": 199750.0,
-      "display": "$200k",
-      "n": 2,
-      "posting_ids": [
-        "2cf37494a7",
-        "1e174fc039"
-      ],
-      "alt_values": [],
-      "consistent": false
-    },
-    "payer:contoso-systems-synthetic": {
-      "id": "payer:contoso-systems-synthetic",
-      "label": "Typical yearly pay at Contoso Systems (synthetic) (USD)",
-      "value": 169750.0,
-      "display": "$170k",
-      "n": 2,
-      "posting_ids": [
-        "32db618a11",
-        "b963d181d8"
-      ],
-      "alt_values": [],
-      "consistent": false
-    },
     "payer:humongous-insurance-synthetic": {
       "id": "payer:humongous-insurance-synthetic",
       "label": "Typical yearly pay at Humongous Insurance (synthetic) (USD)",
@@ -3563,7 +3611,7 @@
         "fe8e2b7ba4"
       ],
       "alt_values": [],
-      "consistent": true
+      "consistent": false
     },
     "payer:proseware-synthetic": {
       "id": "payer:proseware-synthetic",
@@ -3575,19 +3623,6 @@
         "ad7fde0fa1",
         "1775ba8d3b",
         "350808cca1"
-      ],
-      "alt_values": [],
-      "consistent": true
-    },
-    "payer:northwind-group-synthetic": {
-      "id": "payer:northwind-group-synthetic",
-      "label": "Typical yearly pay at Northwind Group (synthetic) (USD)",
-      "value": 138260.0,
-      "display": "$138k",
-      "n": 2,
-      "posting_ids": [
-        "535f9af89f",
-        "f4831e129a"
       ],
       "alt_values": [],
       "consistent": false
@@ -3604,7 +3639,7 @@
         "2d0e749d26"
       ],
       "alt_values": [],
-      "consistent": true
+      "consistent": false
     },
     "payer:tailspin-synthetic": {
       "id": "payer:tailspin-synthetic",
@@ -3618,7 +3653,7 @@
         "1b3b9049af"
       ],
       "alt_values": [],
-      "consistent": true
+      "consistent": false
     },
     "payer:adatum-synthetic": {
       "id": "payer:adatum-synthetic",
@@ -3632,7 +3667,50 @@
         "fbbfa86539"
       ],
       "alt_values": [],
-      "consistent": true
+      "consistent": false
+    },
+    "payer:lumen-labs-synthetic": {
+      "id": "payer:lumen-labs-synthetic",
+      "label": "Typical yearly pay at Lumen Labs (synthetic) (USD)",
+      "value": 122500.0,
+      "display": "$122k",
+      "n": 3,
+      "posting_ids": [
+        "86cdf9afb4",
+        "738ab896d2",
+        "b7661dc5b6"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "payer:fourth-coffee-synthetic": {
+      "id": "payer:fourth-coffee-synthetic",
+      "label": "Typical yearly pay at Fourth Coffee (synthetic) (USD)",
+      "value": 122000.0,
+      "display": "$122k",
+      "n": 4,
+      "posting_ids": [
+        "31007e6baf",
+        "9d275c7057",
+        "543ba324a3",
+        "d84a676e92"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "payer:northwind-synthetic": {
+      "id": "payer:northwind-synthetic",
+      "label": "Typical yearly pay at Northwind (synthetic) (USD)",
+      "value": 121000.0,
+      "display": "$121k",
+      "n": 3,
+      "posting_ids": [
+        "269c300e26",
+        "ffdb767586",
+        "2929f0a82f"
+      ],
+      "alt_values": [],
+      "consistent": false
     },
     "perk:health-insurance": {
       "id": "perk:health-insurance",

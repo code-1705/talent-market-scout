@@ -1,7 +1,7 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-12T05:34:27+00:00",
+  "generated_at": "2026-12-12T06:14:55+00:00",
   "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.",
   "insights": [
     {
@@ -63,7 +63,7 @@
     },
     {
       "headline": "A few companies dominate",
-      "claim": "Contoso (synthetic) posts the most ads (2); the 5 busiest companies post 57% of all ads.",
+      "claim": "Contoso (synthetic) is the busiest employer (2 ads); the 5 busiest companies post 57% of all ads.",
       "so_what": "Know what these companies offer: candidates will compare.",
       "stat_ids": [
         "top5_employer_share",
@@ -125,7 +125,62 @@
           "distinct_employers"
         ]
       }
-    ]
+    ],
+    "job_ad": {
+      "title": "Underwater Welder",
+      "location": "Aberdeen",
+      "work_pattern": "Hybrid or remote [agree office days] (50% of competing ads offer it)",
+      "job_type": "Permanent",
+      "level": "Mid-level",
+      "salary": "£46k – £62k a year",
+      "about": "[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]",
+      "duties": [
+        "Work every day with Welding.",
+        "[Main task 1, agreed with the hiring manager]",
+        "[Main task 2]",
+        "[Main task 3]"
+      ],
+      "must_have": [
+        "Welding"
+      ],
+      "nice_to_have": [
+        "Communication",
+        "Customer Service"
+      ],
+      "experience": "About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.",
+      "benefits": [
+        "Relocation support [give the details]",
+        "Extra leave [give the details]",
+        "Stock options [give the details]",
+        "Bonus [give the details]",
+        "[Holiday days and other benefits]"
+      ],
+      "benefits_note": "Competitors most often offer relocation support (36%), extra leave (29%), stock options (29%) and bonus (14%). Name yours: 0% of ads name none, so listing them helps you stand out.",
+      "apply": "[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]",
+      "checks": [
+        {
+          "ok": true,
+          "text": "The salary range is in the ad: only 50% of competing ads show one, so this stands out."
+        },
+        {
+          "ok": true,
+          "text": "1 must-have skills. Keep it to 5 or fewer: long lists put good candidates off."
+        },
+        {
+          "ok": true,
+          "text": "The title \"Underwater Welder\" is the one candidates search for."
+        },
+        {
+          "ok": true,
+          "text": "No words that put some groups off (such as 'rockstar', 'ninja', 'young')."
+        },
+        {
+          "ok": false,
+          "text": "Fill in the parts in [square brackets] with the client before posting."
+        }
+      ],
+      "text": "Underwater Welder\nAberdeen · Hybrid or remote [agree office days] (50% of competing ads offer it) · Permanent · Mid-level\nSalary: £46k – £62k a year\n\nAbout the role\n[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]\n\nWhat you will do\n- Work every day with Welding.\n- [Main task 1, agreed with the hiring manager]\n- [Main task 2]\n- [Main task 3]\n\nWhat you need\n- Welding\n- About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.\n\nNice to have\n- Communication\n- Customer Service\n\nWhat we offer\n- Salary: £46k – £62k a year\n- Relocation support [give the details]\n- Extra leave [give the details]\n- Stock options [give the details]\n- Bonus [give the details]\n- [Holiday days and other benefits]\n\nHow to apply\n[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]"
+    }
   },
   "hiring_outlook": {
     "rating": "Competitive",
@@ -369,6 +424,19 @@
       ],
       "alt_values": [
         8.0
+      ],
+      "consistent": true
+    },
+    "agency_share": {
+      "id": "agency_share",
+      "label": "Job ads posted by recruitment agencies for their clients",
+      "value": 0.0,
+      "display": "0%",
+      "n": 14,
+      "posting_ids": [],
+      "alt_values": [
+        0.0,
+        0.0
       ],
       "consistent": true
     },
@@ -902,19 +970,6 @@
         7.0
       ],
       "consistent": true
-    },
-    "payer:contoso-synthetic": {
-      "id": "payer:contoso-synthetic",
-      "label": "Typical yearly pay at Contoso (synthetic) (GBP)",
-      "value": 57500.0,
-      "display": "£58k",
-      "n": 2,
-      "posting_ids": [
-        "dbdc8d1db3",
-        "c394493c67"
-      ],
-      "alt_values": [],
-      "consistent": false
     },
     "perk:relocation-support": {
       "id": "perk:relocation-support",

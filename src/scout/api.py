@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import threading
 import time
 import uuid
@@ -255,13 +256,20 @@ def get_run(run_id: str) -> dict:
     return {
         "brief": json.loads(st["brief"].model_dump_json()),
         "stats": json.loads(st["stats"].model_dump_json()),
-        "postings": {i: {k: getattr(postings[i], k) for k in ("title", "company", "location", "created", "salary_min", "salary_max", "salary_is_predicted", "url")} for i in rel if i in postings},
+        "postings": {i: {k: getattr(postings[i], k) for k in ("title", "company", "location", "created", "salary_min", "salary_max", "salary_is_predicted", "url", "applicants", "source")} for i in rel if i in postings},
     }
 
 
 @app.get("/api/runs/{run_id}/brief.md", response_class=PlainTextResponse)
-def download_md(run_id: str):
-    return PlainTextResponse(_state(run_id)["markdown"], headers={"Content-Disposition": f'attachment; filename="brief-{run_id}.md"'})
+def download_md(run_id: str, view: str = "internal", client: str = ""):
+    """view=client gives the version to send outside (no run notes or evidence ids); client= adds 'Prepared for'."""
+    from scout.brief import to_markdown
+
+    b = _state(run_id)["brief"]
+    who = re.sub(r"[^\w &.,'()-]", "", client)[:80].strip() or None
+    v = "client" if view == "client" else "internal"
+    name = re.sub(r"[^a-z0-9]+", "-", f"{b.role} {b.location} {'client' if v == 'client' else 'internal'}".lower()).strip("-")
+    return PlainTextResponse(to_markdown(b, v, who), headers={"Content-Disposition": f'attachment; filename="{name}.md"'})
 
 
 @app.get("/api/runs/{run_id}/brief.json")

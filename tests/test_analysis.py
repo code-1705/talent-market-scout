@@ -159,8 +159,53 @@ def test_pay_boost_payers_perks_experience_reposts():
     st = compute_stats(posts, len(posts), facts_for(posts).facts, "in", 30, reposts={posts[0].id: 3})
     assert st.skill_pay and all(st.stats[x.stat_id].posting_ids for x in st.skill_pay)
     assert st.skill_pay == sorted(st.skill_pay, key=lambda x: -x.boost)
-    assert st.top_payers and all(x.n >= 2 for x in st.top_payers)
+    assert all(x.n >= 3 for x in st.top_payers)
     assert st.perks and st.stats[st.perks[0].stat_id].posting_ids
     assert sum(b.count for b in st.experience) == st.n_years_stated > 0
     assert st.reposted == 1 and st.stats["reposted_share"].posting_ids == [posts[0].id]
     assert any(s.name == "Ads posted again" for s in st.outlook_signals)
+
+
+def test_agencies_specialist_skills_places_and_thin_data():
+    """Review fixes: agencies are marked and kept out of 'who pays most', a skill that only appears in a specialist
+    job title is never a lead skill, one-off places are grouped, and thin evidence is not quoted."""
+    from scout.analysis.agency import is_agency
+    from scout.brief import assemble, template_draft, to_markdown
+    from scout.schemas import HiringRequest, RunNotes
+
+    assert is_agency("ITOL Recruit") and is_agency("Michael Page Technology") and is_agency("Acme", "We are recruiting on behalf of our client")
+    assert not is_agency("Jacobs", "Join our data team") and not is_agency(None)
+
+    posts = [P(i, company="Jacobs", location="Manchester", created="2026-12-01", salary_min=40_000 + i * 1000, salary_max=40_000 + i * 1000) for i in range(6)]
+    posts += [P(10 + i, company="Hays", location="Manchester", created="2026-12-01", salary_min=90_000, salary_max=90_000) for i in range(3)]
+    posts += [P(20, title="SAP Data Migration Analyst", company="Bank", location="Rusholme, Manchester"),
+              P(21, title="SAP Data Analyst", company="Shop", location="Leyland, Lancashire"),
+              P(22, company="Firm", location="Trafford Park, Manchester")]
+    facts = [PostingFacts(posting_id=p.id, skills=["SQL"] + (["SAP"] if "SAP" in p.title else []), seniority="mid", years_min=3 if p.id == "0" else None) for p in posts]
+    st = compute_stats(posts, len(posts), facts, "gb", 30, today=date(2026, 12, 12))
+
+    hays = next(e for e in st.employers if e.company == "Hays")
+    assert hays.agency and st.n_agencies == 1 and st.stats["agency_share"].display == "25%"
+    assert [x.company for x in st.top_payers] == ["Jacobs"]  # Hays pays more but is an agency
+    assert next(s for s in st.skills if s.skill == "SAP").niche
+    assert [a.title for a in st.areas] == ["Manchester", "Other places"] and st.areas[1].count == 3
+    assert "years_median" not in st.stats  # 1 ad states the years: too few
+    assert [lv.level for lv in st.pay_by_level] == ["mid"]  # 9 salaries at mid-level, so it is shown
+
+    req = HiringRequest(role="Data Analyst", location="Manchester", country="gb")
+    notes = RunNotes(questions_asked=[], assumptions=[], search_plan=None, searches=[], broaden_steps=[], postings_fetched=12, postings_relevant=12, postings_analysed=12, data_source="test", llm="stub", errors=[], brief_attempts=1, verifier="passed")
+    draft = template_draft(st, req)
+    assert "SAP" not in draft.lead_skills
+    b = assemble(draft, st, req, notes)
+    ad = b.recommendations.job_ad
+    assert ad and ad.must_have == ["SQL"] and "SAP" not in ad.text and "[Company name]" in ad.text
+    assert any(not c.ok and "square brackets" in c.text for c in ad.checks)
+    md = to_markdown(b, "client", "Acme")
+    assert "Prepared for **Acme**" in md and "_(recruitment agency)_" in md and "## Job ad draft" in md and "## Evidence" not in md
+
+
+def test_company_legal_forms_are_merged():
+    from scout.analysis.demand import employers
+
+    e = employers([P(1, company="Oracle"), P(2, company="Oracle Corporation"), P(3, company="ORACLE Inc."), P(4, company="Visa")])
+    assert e == {"Oracle": ["1", "2", "3"], "Visa": ["4"]}

@@ -34,7 +34,7 @@ def test_clear_request_goes_straight_through():
     assert b.run_notes.verifier.startswith("passed")
     assert b.recommendations.salary_band and "₹" in b.recommendations.salary_band
     assert nodes.count("extract_batch") >= 2  # parallel fan-out
-    assert st["markdown"].startswith("# Talent market brief")
+    assert st["markdown"].startswith("# Hiring market brief")
 
 
 def test_ambiguous_request_pauses_and_resumes_on_same_thread():

@@ -1,14 +1,22 @@
-# Talent market brief: Underwater Welder, Aberdeen
+# Hiring market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-12T05:34:27+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+12 December 2026 · based on 14 current job ads · Talent Market Scout
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
+
+## In one minute
+
+- **How hard to hire:** Competitive. Companies keep re-posting, so these jobs stay open.
+- **What to pay:** typically £51k a year; most offers sit between £46k and £62k.
+- **Competition:** 14 open job ads from 11 companies.
+- **Lead the job ad with:** Welding, Communication, Customer Service.
+- **First step:** Offer at least £51k a year. That is the typical offer here; £62k would beat 3 out of 4 competing ads.
 
 ## At a glance
 
 | | |
 |---|---|
-| **How hard to hire** | **Competitive** — Companies keep re-posting, so these jobs stay open. |
+| **How hard to hire** | **Competitive** |
 | **Suggested title** | Underwater Welder |
 | **Salary range** | £46k – £62k per year |
 | **Lead skills** | Welding, Communication, Customer Service |
@@ -26,11 +34,44 @@ There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hirin
 5. Offer hybrid or remote work if possible: 50% of competing ads already do.
 6. Move fast on good candidates: 11 companies are hiring for this role.
 
-## Companies that pay the most
+## Key findings
 
-| Company | Typical yearly pay | Ads with a salary |
+**Very few open jobs** · _Medium confidence, based on 14 job ads_  
+14 job ads from 11 companies in the last 60 days; 21% went up in the last week.  
+→ With this little data, treat every number as a rough guide and check it with the client.
+
+**Typical pay is £51k a year** · _Low confidence, based on 7 job ads_  
+Half of all offers fall between £46k and £62k a year.  
+→ An offer below £51k will look weak next to other ads.
+
+**Most ads show the salary** · _Medium confidence, based on 14 job ads_  
+50% of job ads show a salary.  
+→ Leaving the salary out would look unusual here.
+
+**Welding is a must-have** · _Medium confidence, based on 14 job ads_  
+Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.  
+→ Put these skills in the first lines of the job ad; candidates look for them first.
+
+**Hybrid work is common** · _Medium confidence, based on 14 job ads_  
+50% of job ads offer remote or hybrid work.  
+→ An office-only job will need better pay or a stronger pitch.
+
+**A few companies dominate** · _Medium confidence, based on 14 job ads_  
+Contoso (synthetic) is the busiest employer (2 ads); the 5 busiest companies post 57% of all ads.  
+→ Know what these companies offer: candidates will compare.
+
+## Who you are competing with
+
+| Company | Job ads | Share of all ads |
 |---|---|---|
-| Contoso (synthetic) | £58k | 2 |
+| Contoso (synthetic) | 2 | 14% |
+| Fourth Coffee (synthetic) | 2 | 14% |
+| Northwind (synthetic) | 2 | 14% |
+| Adatum (synthetic) | 1 | 7% |
+| Blue Yonder Retail (synthetic) | 1 | 7% |
+| Fabrikam (synthetic) | 1 | 7% |
+| Litware (synthetic) | 1 | 7% |
+| Lumen Labs (synthetic) | 1 | 7% |
 
 ## Benefits competitors offer
 
@@ -58,7 +99,7 @@ Typical ask: **2 years** (from 9 ads that state it).
 | 6–8 years | 0% |
 | 9+ years | 0% |
 
-Degree required in 29% of ads, preferred in 14%.
+**University degree:** required in 29% of ads, preferred in 14%.
 
 **Posted more than once:** 29% of job ads (re-posting is a sign a job is hard to fill).
 
@@ -72,7 +113,7 @@ Degree required in 29% of ads, preferred in 14%.
 
 ## Where the data came from
 
-| Source | Gives | Status | Used |
+| Source | Gives | Status | Job ads used |
 |---|---|---|---|
 | [Adzuna (sample data)](https://developer.adzuna.com) | made-up job ads for testing | used | 14 |
 | [Jooble](https://jooble.org/api/about) | ads from many job sites, most countries | off with sample data |  |
@@ -85,51 +126,69 @@ Degree required in 29% of ads, preferred in 14%.
 | [O*NET](https://services.onetcenter.org/) | Software and tools ads for this job ask for | off with sample data |  |
 | [GitHub](https://docs.github.com/en/rest/search/search#search-users) | Developers who list this city on GitHub | off with sample data |  |
 
-## Key insights
+## Job ad draft
 
-**Very few open jobs** · _Medium confidence, based on 14 job ads_  
-14 job ads from 11 companies in the last 60 days; 21% went up in the last week.  
-→ With this little data, treat every number as a rough guide and check it with the client.
+_Built from the market data. Fill in the parts in [square brackets] with the client before posting._
 
-**Typical pay is £51k a year** · _Low confidence, based on 7 job ads_  
-Half of all offers fall between £46k and £62k a year.  
-→ An offer below £51k will look weak next to other ads.
+**Underwater Welder**  
+Aberdeen · Hybrid or remote [agree office days] (50% of competing ads offer it) · Permanent · Mid-level  
+**Salary:** £46k – £62k a year
 
-**Most ads show the salary** · _Medium confidence, based on 14 job ads_  
-50% of job ads show a salary.  
-→ Leaving the salary out would look unusual here.
+**About the role**  
+[Company name] is hiring a Underwater Welder in Aberdeen. [Two lines on the team, what it does, and why this role matters.]
 
-**Welding is a must-have** · _Medium confidence, based on 14 job ads_  
-Welding appears in 100% of ads, Communication in 100% and Customer Service in 100%.  
-→ Put these skills in the first lines of the job ad; candidates look for them first.
+**What you will do**
 
-**Hybrid work is common** · _Medium confidence, based on 14 job ads_  
-50% of job ads offer remote or hybrid work.  
-→ An office-only job will need better pay or a stronger pitch.
+- Work every day with Welding.
+- [Main task 1, agreed with the hiring manager]
+- [Main task 2]
+- [Main task 3]
 
-**A few companies dominate** · _Medium confidence, based on 14 job ads_  
-Contoso (synthetic) posts the most ads (2); the 5 busiest companies post 57% of all ads.  
-→ Know what these companies offer: candidates will compare.
+**What you need**
 
-## Job ad opener
+- Welding
+- About 2 years of experience: what most competing ads ask for. Asking for more shrinks the pool.
 
-> Underwater Welder, Aberdeen. Pay: £46k to £62k a year. You will work with Welding, Communication and Customer Service.
+**Nice to have**
 
-_Salary band: Half of the 7 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted._
+- Communication
+- Customer Service
 
-## Why this outlook
+**What we offer**
 
-| Signal | Value | Points | Why |
+- Salary: £46k – £62k a year
+- Relocation support [give the details]
+- Extra leave [give the details]
+- Stock options [give the details]
+- Bonus [give the details]
+- [Holiday days and other benefits]
+
+_Competitors most often offer relocation support (36%), extra leave (29%), stock options (29%) and bonus (14%). Name yours: 0% of ads name none, so listing them helps you stand out._
+
+**How to apply**  
+[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]
+
+**Checks before posting**
+
+- ✔ The salary range is in the ad: only 50% of competing ads show one, so this stands out.
+- ✔ 1 must-have skills. Keep it to 5 or fewer: long lists put good candidates off.
+- ✔ The title "Underwater Welder" is the one candidates search for.
+- ✔ No words that put some groups off (such as 'rockstar', 'ninja', 'young').
+- ✘ Fill in the parts in [square brackets] with the client before posting.
+
+## Why this rating
+
+| Signal | Value | Effect | Why |
 |---|---|---|---|
-| New job ads | 21% went up this week | +0 | Normal number of new ads |
-| Companies competing | 11 hiring | +0 | A normal mix of companies |
-| Experience asked for | Mostly mid-level | +0 | No strong effect either way |
-| Number of open jobs | 14 job ads | +0 | Very few ads, so this is a rare role; treat the numbers with care |
-| Ads posted again | 29% posted more than once | +1 | Companies keep re-posting, so these jobs stay open |
+| New job ads | 21% went up this week | no effect | Normal number of new ads |
+| Companies competing | 11 hiring | no effect | A normal mix of companies |
+| Experience asked for | Mostly mid-level | no effect | No strong effect either way |
+| Number of open jobs | 14 job ads | no effect | Very few ads, so this is a rare role; treat the numbers with care |
+| Ads posted again | 29% posted more than once | makes it harder | Companies keep re-posting, so these jobs stay open |
 
-_This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking._
+_The rating is mostly about demand: how many companies want these people. Job ads cannot show how many candidates are looking._
 
-## Run notes
+## Run notes (internal)
 
 - No clarifying questions were needed.
 
@@ -145,9 +204,10 @@ _This score is mostly about demand: how many companies want these people. It can
 - Step 1: widened date window to 60 days and radius to 50 km (had 0 relevant)
 - Step 2: added titles ['Welder'] and widened area from 'Aberdeen' to 'Scotland' (had 0 relevant)
 
+- Data: SAMPLE data made up for testing, not real job ads
 - Job ads found: 14 · matching the role: 14 · read in detail: 14
 - Brief attempts: 1 · verifier: passed (offline template brief)
-- LLM: stub (offline heuristics, no LLM was called)
+- Writing: stub (offline heuristics, no LLM was called)
 
 ## Evidence
 
@@ -160,6 +220,7 @@ _This score is mostly about demand: how many companies want these people. It can
 | Job ads posted in the last 30 days | 57% | 14 | 8 |
 | Companies hiring | 11 | 14 | 14 |
 | Share of ads from the 5 busiest companies | 57% | 14 | 8 |
+| Job ads posted by recruitment agencies for their clients | 0% | 14 | 0 |
 | Job ads from Contoso (synthetic) | 2 | 14 | 2 |
 | Job ads from Fourth Coffee (synthetic) | 2 | 14 | 2 |
 | Job ads from Northwind (synthetic) | 2 | 14 | 2 |
@@ -189,7 +250,6 @@ _This score is mostly about demand: how many companies want these people. It can
 | Job ads that are part-time | 14% | 14 | 2 |
 | Typical age of a job ad (days) | 22 days | 14 | 14 |
 | Job ads offering remote or hybrid work | 50% | 14 | 7 |
-| Typical yearly pay at Contoso (synthetic) (GBP) | £58k | 2 | 2 |
 | Job ads offering relocation support | 36% | 14 | 5 |
 | Job ads offering extra leave | 29% | 14 | 4 |
 | Job ads offering stock options | 29% | 14 | 4 |

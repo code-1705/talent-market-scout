@@ -25,6 +25,8 @@ async function boot() {
   $("send").onclick = sendInput;
   $("say").addEventListener("keydown", (e) => { if (e.key === "Enter") sendInput(); });
   setupVoice();
+  setupExport();
+  try { setClientView(localStorage.getItem("scout.clientView") === "1"); } catch (e) { /* private mode */ }
   // From the front page: /dashboard?q=Data%20Analyst%2C%20Manchester starts that brief straight away
   const q = new URLSearchParams(location.search).get("q");
   if (q && !briefIdFromUrl()) {
@@ -291,7 +293,8 @@ function renderPlan(p) {
 }
 
 // ------------------------------------------------------------------ brief (dashboard layout)
-const pct = (x) => `${Math.round(x * 100)}%`;
+// Rounds halves to even, like the server, so the same share never shows as 12% in one place and 13% in another.
+const pct = (x) => { const v = x * 100; let r = Math.round(v); if (Math.abs(v % 1) === 0.5 && r % 2) r -= 1; return `${r}%`; };
 const LEVELS = ["intern", "junior", "mid", "senior", "lead", "unspecified"];
 const MODES = ["onsite", "hybrid", "remote", "unspecified"];
 const KINDS = ["Permanent", "Contract", "Part-time", "Not stated"];
@@ -363,8 +366,8 @@ function renderMarket(st, b, s, has, payOk, R) {
     const t = tr[0], ch = t.change_12m;
     const sub = ch == null ? esc(t.name) : `${esc(t.name)} are <b>${ch >= 0 ? "up" : "down"} ${Math.abs(ch)}%</b> on a year ago.`;
     const stat = (k, label, v) => v == null ? "" : `<button data-stat="${k}">${label}<b>${v >= 0 ? "+" : "−"}${Math.abs(v)}%</b></button>`;
-    panels.push(panel("market", "Job ads over time", sub, trendChart(tr.filter((x) => x.points.length)) + `<div class="ministats">${stat("ext:trend_3m", "Last 3 months", t.change_3m)}${stat("ext:trend_12m", "Last 12 months", ch)}<button data-stat="ext:trend_index">Level vs Feb 2020<b>${t.latest}</b></button></div>
-      <div class="legend">Indeed Hiring Lab job ads index, week of ${esc(t.latest_date)}. 100 = the level on 1 Feb 2020.</div>`, "Indeed Hiring Lab"));
+    panels.push(panel("market", "Job ads over time", sub, trendChart(tr.filter((x) => x.points.length)) + `<div class="ministats">${stat("ext:trend_3m", "Last 3 months", t.change_3m)}${stat("ext:trend_12m", "Last 12 months", ch)}<button data-stat="ext:trend_index" data-tip="Job ads now compared with February 2020, before the pandemic">Since Feb 2020<b>${t.latest >= 100 ? "+" : "−"}${Math.abs(Math.round(t.latest - 100))}%</b></button></div>
+      <div class="legend">Indeed Hiring Lab, week of ${esc(t.latest_date)}. National figures for this kind of job, not only this city.</div>`, "Indeed Hiring Lab"));
   }
   if (op.length) {
     const rows = [];
@@ -473,8 +476,8 @@ function renderBrief() {
         <span class="filter">Data <b>${offline ? "Sample (demo)" : "Live job ads"}</b></span>
       </div>
       ${b ? `<div class="tools">
-        <button class="btn" id="printBtn">${I("M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z")}Print / PDF</button>
-        <a class="btn" href="/api/runs/${S.runId}/brief.md">${I("M8 2v8M5 7l3 3 3-3M3 13h10")}Download</a>
+        <label class="switch" data-tip="Hide internal notes, ready to show a client"><input type="checkbox" id="clientView" ${S.clientView ? "checked" : ""}><span></span>Client view</label>
+        <button class="btn" id="shareBtn">${I("M8 2v8M5 7l3 3 3-3M3 13h10")}Share / export</button>
         <button class="btn primary" id="presentBtn">${I("M2 3h12v8H2zM8 11v3M5 14h6")}Present</button></div>` : ""}
     </div>`;
   if (thin) html += `<div class="flag"><b>Limited data.</b> Only ${st.relevant} matching job ads were found${b && b.run_notes.broaden_steps.length ? `, even after widening the search ${b.run_notes.broaden_steps.length} times` : ""}. Treat the numbers as a rough guide.</div>`;
@@ -489,7 +492,7 @@ function renderBrief() {
     ${kpi(payOk ? "pay_median" : "", "Typical yearly pay", payOk ? esc(s.pay_median.display) : "–", payOk ? `Usual range ${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "Too few ads show a salary")}
     ${kpi("pay_disclosed_share", "Ads that show salary", has("pay_disclosed_share") ? esc(s.pay_disclosed_share.display) : "–", `${st.pay.n_disclosed} of ${st.relevant} job ads`, `<div class="meterbar"><span style="width:${st.pay.share_disclosed * 100}%"></span></div>`)}
     ${kpi(has("median_age_days") ? "median_age_days" : "", "Typical ad age", has("median_age_days") ? esc(s.median_age_days.display) : "–", "Half the ads are newer than this")}
-    <a class="kpi" href="#difficulty" style="text-decoration:none;color:inherit"><span class="kpi-label">Hiring difficulty</span><span class="kpi-value" style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${V.color}"></i>${esc(V.short)}</span><span class="kpi-note">${V.score} of 3 on our scale · see why</span></a>
+    <a class="kpi" href="#difficulty" style="text-decoration:none;color:inherit"><span class="kpi-label">Hiring difficulty</span><span class="kpi-value" style="display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.5vw,22px);white-space:nowrap"><i class="dot" style="background:${V.color}"></i>${esc(V.short)}</span><span class="kpi-note">${V.score} of 3 on our scale · see why</span></a>
   </div>`;
 
   // ---------- difficulty + demand
@@ -502,8 +505,8 @@ function renderBrief() {
       <p class="summary">${b ? esc(b.summary) : "Writing the summary…"}</p>
       <div class="drivers">${drivers}</div>
       <div class="supply-note">${has("applicants_median")
-        ? `This score is mostly about demand: how many companies want these people. It also shows how many people applied on Reed (typically ${esc(s.applicants_median.display)} per ad), but does not score it: Reed sees only its own applications.`
-        : "This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking."}</div>`;
+        ? `The rating is mostly about demand. Applicants per ad (${esc(s.applicants_median.display)}) come from Reed only, so they are shown but not scored.`
+        : "The rating is mostly about demand: job ads cannot show how many candidates are looking."}</div>`;
   let weekBody = `<div class="placeholder">The job ads have no dates.</div>`;
   if (wk.length) {
     const max = Math.max(...wk.map((w) => w.count), 1);
@@ -538,16 +541,16 @@ function renderBrief() {
       <div class="legend"><span><i style="background:var(--d3)"></i>Middle half of offers</span><span><i style="background:var(--rest)"></i>Lower or higher offers</span><span><i style="border-left:2px dashed var(--ink);width:0;height:10px;border-radius:0"></i>Typical offer</span></div>`;
   }
   const lv = st.pay_by_level || [];
-  let lvBody = `<div class="placeholder">Not enough salaries at different experience levels.</div>`;
+  let lvBody = `<div class="placeholder">Fewer than 5 salaries at each experience level: too few to compare fairly.</div>`;
   let lvSub = "Typical yearly pay, by the experience level the ad asks for.";
   if (lv.length) {
     const max = Math.max(...lv.map((x) => x.median));
-    R.lvl = lv.map((x, i) => ({ name: LEVEL_NAME[x.level] || cap(x.level), value: x.median / max, label: s[x.stat_id].display, tip: `${LEVEL_NAME[x.level]}: typical pay ${s[x.stat_id].display}, from ${x.n} job ads`, stat: x.stat_id, cls: RAMP[Math.min(3, Math.round((i / Math.max(1, lv.length - 1)) * 3))].replace("var(--", "f-").replace(")", "") }));
-    lvBody = hbars(R.lvl, "lvl");
+    R.lvl = lv.map((x, i) => ({ name: LEVEL_NAME[x.level] || cap(x.level), value: x.median / max, label: `${s[x.stat_id].display} · ${x.n} ads`, tip: `${LEVEL_NAME[x.level]}: typical pay ${s[x.stat_id].display}, from ${x.n} job ads with a salary`, stat: x.stat_id, cls: RAMP[Math.min(3, Math.round((i / Math.max(1, lv.length - 1)) * 3))].replace("var(--", "f-").replace(")", "") }));
+    lvBody = hbars(R.lvl, "lvl") + `<div class="legend">Only levels with 5 or more ads that show a salary.</div>`;
     if (lv.length >= 2 && lv[0].median) lvSub = `A ${LEVEL_NAME[lv[lv.length - 1].level].toLowerCase()} earns about ${(lv[lv.length - 1].median / lv[0].median).toFixed(1)}× a ${LEVEL_NAME[lv[0].level].toLowerCase()}.`;
   }
   const payNotes = [st.pay.n_predicted_excluded ? `${st.pay.n_predicted_excluded} salary guesses added by the job site are not counted` : "", st.pay.hourly_converted + st.pay.monthly_converted ? `${st.pay.hourly_converted + st.pay.monthly_converted} hourly or monthly salaries changed to yearly` : ""].filter(Boolean).join(" · ");
-  html += `<div class="row r-75">${panel("pay", "What companies pay", payOk ? `Half of all offers fall between <b>${esc(s.pay_p25.display)}</b> and <b>${esc(s.pay_p75.display)}</b> a year. From ${st.pay.n_disclosed} ads that show a salary.` : "Too few job ads show a salary to set a pay range.", histBody + (payNotes ? `<div class="legend" style="margin-top:8px">${esc(payNotes)}.</div>` : ""), `Yearly, ${esc(st.pay.currency)}`)}
+  html += `<div class="row r-75">${panel("pay", "What companies pay", payOk ? `Half of all offers fall between <b>${esc(s.pay_p25.display)}</b> and <b>${esc(s.pay_p75.display)}</b> a year. From ${st.pay.n_disclosed} ads that show a salary.` : "Too few job ads show a salary to set a pay range.", histBody + (payNotes ? `<div class="legend internal" style="margin-top:8px">${esc(payNotes)}.</div>` : ""), `Yearly, ${esc(st.pay.currency)}`)}
     ${panel("", "Pay by experience level", esc(lvSub), lvBody)}</div>`;
 
   // ---------- who pays more: skills and companies
@@ -559,10 +562,10 @@ function renderBrief() {
   const tp = st.top_payers || [];
   const payersBody = tp.length ? `<table class="table"><thead><tr><th>#</th><th>Company</th><th class="n">Typical pay</th><th class="n">Ads</th><th style="width:30%">vs typical offer</th></tr></thead><tbody>
       ${tp.map((e, i) => { const d = payOk ? e.median / st.pay.median - 1 : null; return `<tr data-stat="${esc(e.stat_id)}" class="${i === 0 ? "top" : ""}" data-tip="${esc(e.company)}: typical pay ${esc(s[e.stat_id].display)} from ${e.n} ads with a salary"><td class="rank">${i + 1}</td><td>${esc(e.company)}</td><td class="n">${esc(s[e.stat_id].display)}</td><td class="n" style="font-weight:400;color:var(--muted)">${e.n}</td><td>${d == null ? "" : `<span class="tag ${d >= 0 ? "blue" : ""}">${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))}%</span>`}</td></tr>`; }).join("")}</tbody></table>
-      <div class="legend">Only companies with 2 or more ads that show a salary. Few ads per company, so read as a guide.</div>`
-    : `<div class="placeholder">Not enough salaries per company to compare.</div>`;
+      <div class="legend">Employers with 3 or more ads that show a salary. Recruitment agencies are left out.</div>`
+    : `<div class="placeholder">No employer has 3 or more ads that show a salary, so there is no fair comparison. Recruitment agencies are left out.</div>`;
   html += `<div class="row r-2">${panel("paymore", "Skills that pay more", boosts.length ? `Ads asking for ${esc(boosts[0].skill)} pay ${esc(s[boosts[0].stat_id].display)} more than ads that do not.` : "Which skills raise the pay.", boostBody, "Pay difference")}
-    ${panel("", "Companies that pay the most", tp.length ? `${esc(tp[0].company)} pays the most: typically ${esc(s[tp[0].stat_id].display)} a year.` : "Typical pay by company.", payersBody)}</div>`;
+    ${panel("", "Employers that pay the most", tp.length ? `${esc(tp[0].company)} pays the most: typically ${esc(s[tp[0].stat_id].display)} a year.` : "Typical pay by employer.", payersBody)}</div>`;
 
   // ---------- wider market: public data around the job ads
   html += renderMarket(st, b, s, has, payOk, R);
@@ -570,16 +573,16 @@ function renderBrief() {
   // ---------- skills + competitors
   const sk = st.skills.slice(0, 10);
   const TIER = { "must-have": ["Must-have", "blue", "f-d4"], common: ["Often asked", "", "f-d2"], differentiator: ["Nice to have", "", "f-d1"] };
-  R.skill = sk.map((k) => { const t = TIER[k.tier || "differentiator"]; return { name: k.skill, value: k.share, label: pct(k.share), tip: `${k.skill}: asked for in ${k.count} of ${st.relevant} job ads`, stat: k.stat_id, cls: t[2], tag: t[0], tagCls: t[1] }; });
-  const lead = [...sk].sort((a, b2) => SOFT.has(a.skill.toLowerCase()) - SOFT.has(b2.skill.toLowerCase()) || b2.share - a.share)[0];
+  R.skill = sk.map((k) => { const t = TIER[k.tier || "differentiator"]; return { name: k.skill, value: k.share, label: s[k.stat_id].display, tip: k.niche ? `${k.skill}: only in ads for a specialist version of this job (it is in their job title), so not suggested for your ad` : `${k.skill}: asked for in ${k.count} job ads`, stat: k.stat_id, cls: k.niche ? "f-rest" : t[2], tag: k.niche ? "Specialist" : t[0], tagCls: k.niche ? "" : t[1] }; });
+  const lead = [...sk].filter((k) => !k.niche).sort((a, b2) => SOFT.has(a.skill.toLowerCase()) - SOFT.has(b2.skill.toLowerCase()) || b2.share - a.share)[0];
   const emp = st.employers.slice(0, 8);
   const t5 = has("top5_employer_share") ? s.top5_employer_share : null;
   const empBody = emp.length ? `<table class="table"><thead><tr><th>#</th><th>Company</th><th class="n">Job ads</th><th style="width:34%">Share of all ads</th></tr></thead><tbody>
-      ${emp.map((e, i) => `<tr data-stat="${esc(e.stat_id)}" class="${i === 0 ? "top" : ""}" data-tip="${esc(e.company)}: ${e.count} of ${st.relevant} job ads"><td class="rank">${i + 1}</td><td>${esc(e.company)}</td><td class="n">${e.count}</td><td><div class="bar"><span style="width:${(e.count / emp[0].count) * 100}%"></span></div></td></tr>`).join("")}</tbody></table>
+      ${emp.map((e, i) => `<tr data-stat="${esc(e.stat_id)}" class="${i === 0 ? "top" : ""}" data-tip="${esc(e.company)}: ${e.count} of ${st.relevant} job ads"><td class="rank">${i + 1}</td><td>${esc(e.company)}${e.agency ? ` <span class="tag" data-tip="A recruitment agency posting for a client, not an employer you compete with directly">Agency</span>` : ""}</td><td class="n">${e.count}</td><td><div class="bar"><span style="width:${(e.count / emp[0].count) * 100}%"></span></div></td></tr>`).join("")}</tbody></table>
       ${t5 ? `<div class="seg-row" style="margin-top:16px"><div class="seg-name">The 5 busiest companies vs everyone else</div><div class="seg"><button style="flex:${t5.value};background:var(--d3)" class="on-dark" data-stat="top5_employer_share" data-tip="The 5 busiest companies: ${t5.display} of ads">${t5.display}</button><button style="flex:${100 - t5.value};background:var(--line)" class="on-light" data-tip="All other companies: ${100 - Math.round(t5.value)}% of ads">${100 - Math.round(t5.value)}%</button></div></div>` : ""}`
     : `<div class="placeholder">No company names in the job ads.</div>`;
-  html += `<div class="row r-2">${panel("skills", "Skills companies ask for", lead ? `${esc(lead.skill)} is asked for in ${pct(lead.share)} of job ads.` : "Share of job ads that name each skill.", sk.length ? hbars(R.skill, "skill") : `<div class="placeholder">No skills were found in the job ads.</div>`, "Share of ads")}
-    ${panel("competitors", "Who you are competing with", t5 ? `${has("distinct_employers") ? s.distinct_employers.display : ""} companies are hiring. ${t5.value < 35 ? `The top 5 post only ${t5.display} of ads, so no one dominates.` : `The top 5 post ${t5.display} of ads, so a few companies dominate.`}` : "Companies posting the most job ads.", empBody)}</div>`;
+  html += `<div class="row r-2">${panel("skills", "Skills companies ask for", lead ? `${esc(lead.skill)} is asked for in ${esc(s[lead.stat_id].display)} of job ads.` : "Share of job ads that name each skill.", sk.length ? hbars(R.skill, "skill") : `<div class="placeholder">No skills were found in the job ads.</div>`, "Share of ads")}
+    ${panel("competitors", "Who you are competing with", t5 ? `${has("distinct_employers") ? s.distinct_employers.display : ""} companies are hiring. ${t5.value < 35 ? `The top 5 post only ${t5.display} of ads, so no one dominates.` : `The top 5 post ${t5.display} of ads, so a few companies dominate.`}${st.n_agencies ? ` ${esc(s.agency_share.display)} of ads come from ${st.n_agencies} recruitment ${st.n_agencies === 1 ? "agency" : "agencies"}.` : ""}` : "Companies posting the most job ads.", empBody)}</div>`;
 
   // ---------- benefits and experience
   const pk = (st.perks || []).slice(0, 8);
@@ -587,15 +590,17 @@ function renderBrief() {
   const perkBody = pk.length ? hbars(R.perk, "perk") + (has("no_perks_share") ? `<div class="legend">${esc(s.no_perks_share.display)} of ads name no benefits at all.</div>` : "") : `<div class="placeholder">The job ads do not mention benefits.</div>`;
   const ex = st.experience || [];
   let expBody = `<div class="placeholder">The job ads do not say how many years of experience they want.</div>`;
-  if (st.n_years_stated) {
+  if (st.n_years_stated && st.n_years_stated < 5) expBody = `<div class="placeholder">Only ${st.n_years_stated} of ${st.relevant} ads ${st.n_years_stated === 1 ? "states" : "state"} the years of experience: too few to show a typical ask.</div>`;
+  if (st.n_years_stated >= 5) {
     const max = Math.max(...ex.map((b2) => b2.count), 1);
     const topI = ex.reduce((m, b2, i) => (b2.count > ex[m].count ? i : m), 0);
     expBody = `<div class="colchart" style="padding-top:4px"><div class="cols wide" style="height:150px;gap:10px">${ex.map((b2, i) => `<button class="col ${i === topI ? "hi" : ""}" data-exp="${i}" data-tip="${esc(b2.label)}: ${b2.count} job ads"><em>${b2.count}</em><span style="height:${(b2.count / max) * 78}%"></span></button>`).join("")}</div>
       <div class="col-labels" style="gap:10px">${ex.map((b2) => `<span style="text-align:center">${esc(b2.label)}</span>`).join("")}</div></div>
       <div class="legend">From ${st.n_years_stated} of ${st.relevant} ads that state the years.</div>`;
-    const dm = st.degree_mix || {};
-    expBody += segBar("University degree", dm, ["required", "preferred", "not mentioned"], { required: "Required", preferred: "Preferred", "not mentioned": "Not mentioned" }, "not mentioned").replace('class="seg-row"', 'class="seg-row" style="margin-top:16px"');
   }
+  const dm = st.degree_mix || {};
+  if (dm.required || dm.preferred) expBody += segBar("University degree", dm, ["required", "preferred", "not mentioned"], { required: "Required", preferred: "Preferred", "not mentioned": "Not mentioned" }, "not mentioned").replace('class="seg-row"', 'class="seg-row" style="margin-top:16px"');
+  else if (Object.keys(dm).length) expBody += `<p class="note-line">No job ads ask for a university degree.</p>`;
   html += `<div class="row r-2">${panel("perks", "Benefits competitors offer", pk.length ? `${esc(pk[0].title)} is the most common benefit, in ${esc(s[pk[0].stat_id].display)} of ads.` : "", perkBody, "Share of ads")}
     ${panel("experience", "Experience asked for", has("years_median") ? `Most ads ask for about ${esc(s.years_median.display)} of experience.` : "", expBody)}</div>`;
 
@@ -620,31 +625,52 @@ function renderBrief() {
         const big = (s[i.stat_ids[0]] || {}).display || "";
         return `<div class="finding"><div class="big">${esc(big)}</div><h4>${esc(i.headline || "")}</h4>
           <p>${esc(i.claim)}${i.so_what ? ` <b>${esc(i.so_what)}</b>` : ""}</p>
-          <div class="side">${confMeter(i.confidence)}<button data-ins="${k}">${i.n} job ads →</button></div></div>`;
+          <div class="side">${confMeter(i.confidence)}<button data-ins="${k}">${i.n ? `${i.n} job ads →` : "Public data →"}</button></div></div>`;
       }).join(""), "Confidence")}</div>`;
 
     // ---------- job ad kit
-    const r = b.recommendations;
-    html += panel("jobad", "Job ad kit", "Ready to use in the job ad.", `<dl class="kit">
+    const r = b.recommendations, ad = r.job_ad;
+    const fill = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<mark class="fill">[$1]</mark>');
+    const list = (xs) => `<ul>${xs.map((x) => `<li>${fill(x)}</li>`).join("")}</ul>`;
+    const kitTop = `<dl class="kit">
         <div><dt>Job title</dt><dd>${esc(r.job_title)}</dd></div>
         <div><dt>Salary range to post</dt><dd>${esc(r.salary_band || "Not enough data")}<small>${esc(r.salary_band_note)}</small></dd></div>
-        <div><dt>Lead with these skills</dt><dd><div class="chipset">${r.top_skills.map((x) => `<span>${esc(x)}</span>`).join("")}</div></dd></div></dl>
-      <div class="ad"><p id="jd">${esc(r.jd_opener)}</p><div class="actions-row"><button class="btn small" id="copyJd">Copy text</button></div></div>`);
+        <div><dt>Lead with these skills</dt><dd><div class="chipset">${r.top_skills.map((x) => `<span>${esc(x)}</span>`).join("")}</div></dd></div></dl>`;
+    const adBody = ad ? `<div class="jobad-grid"><article class="ad-doc" id="adDoc">
+        <h3>${esc(ad.title)}</h3>
+        <div class="ad-meta"><span>${fill(ad.location)}</span><span>${fill(ad.work_pattern)}</span><span>${fill(ad.job_type)}</span><span>${fill(ad.level)}</span></div>
+        <p><b>Salary:</b> ${fill(ad.salary)}</p>
+        <h4>About the role</h4><p>${fill(ad.about)}</p>
+        <h4>What you will do</h4>${list(ad.duties)}
+        <h4>What you need</h4>${list(ad.must_have.concat(ad.experience ? [ad.experience] : []))}
+        ${ad.nice_to_have.length ? `<h4>Nice to have</h4>${list(ad.nice_to_have)}` : ""}
+        <h4>What we offer</h4>${list(["Salary: " + ad.salary].concat(ad.benefits))}
+        <h4>How to apply</h4><p>${fill(ad.apply)}</p>
+      </article>
+      <aside class="ad-side">
+        <div class="src-head">Checks before posting</div>
+        <ul class="checks">${ad.checks.map((c) => `<li class="${c.ok ? "ok" : "todo"}"><i>${c.ok ? "✓" : "!"}</i>${esc(c.text)}</li>`).join("")}</ul>
+        <div class="src-head" style="margin-top:14px">Benefits</div><p class="note-line">${esc(ad.benefits_note)}</p>
+        <div class="actions-row"><button class="btn primary small" id="copyAd">Copy full job ad</button><button class="btn small" id="copyJd">Copy opening line</button></div>
+        <p class="note-line">Highlighted parts in [square brackets] are for the client to fill in.</p>
+      </aside></div><p id="jd" class="hidden">${esc(r.jd_opener)}</p>`
+      : `<div class="ad"><p id="jd">${esc(r.jd_opener)}</p><div class="actions-row"><button class="btn small" id="copyJd">Copy text</button></div></div>`;
+    html += panel("jobad", "Job ad kit", "A full job ad built from the market data, ready for the client to complete.", kitTop + adBody);
 
     // ---------- where the data came from
     const srcs = (b.market && b.market.sources) || [];
     if (srcs.length) {
       const tagCls = (x) => (x.status === "used" ? "blue" : x.status.startsWith("failed") ? "harder" : "");
-      const rows = (kind) => srcs.filter((x) => x.kind === kind).map((x) => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></td><td class="muted-cell">${esc(x.what)}</td><td><span class="tag ${tagCls(x)}" ${x.status.startsWith("failed") ? `data-tip="${esc(x.status)}"` : ""}>${esc(x.status.startsWith("failed") ? "failed" : x.status)}</span></td><td class="n">${x.count != null && x.kind === "job ads" ? x.count : ""}</td></tr>`).join("");
+      const rows = (kind) => srcs.filter((x) => x.kind === kind).map((x) => `<tr class="${x.status === "used" ? "" : "internal"}"><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></td><td class="muted-cell">${esc(x.what)}</td><td><span class="tag ${tagCls(x)}" ${x.status.startsWith("failed") ? `data-tip="${esc(x.status)}"` : ""}>${esc(x.status.startsWith("failed") ? "failed" : x.status)}</span></td><td class="n">${x.count != null && x.kind === "job ads" ? x.count : ""}</td></tr>`).join("");
       const used = srcs.filter((x) => x.status === "used").length;
-      html += panel("sources", "Where the data came from", `${used} of ${srcs.length} free sources were used for this brief. The others need a key, do not cover this place, or found nothing.`,
+      html += panel("sources", "Where the data came from", `<span class="internal">${used} of ${srcs.length} free sources were used for this brief. The others need a key, do not cover this place, or found nothing.</span><span class="client-only">The job sites and public data behind this brief.</span>`,
         `<div class="r-2 src-grid"><div><div class="src-head">Job ads</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th class="n">Ads used</th></tr></thead><tbody>${rows("job ads")}</tbody></table></div>
          <div><div class="src-head">Market data</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th></th></tr></thead><tbody>${rows("market data")}</tbody></table></div></div>`);
     }
 
     // ---------- method
     const n = b.run_notes;
-    html += `<details class="notes" id="method"><summary>How this brief was made</summary>
+    html += `<details class="notes internal" id="method"><summary>How this brief was made</summary>
       <p><b>Questions the assistant asked</b></p>${n.questions_asked.length ? `<ul>${n.questions_asked.map((q) => `<li>${esc(q.question)} <span class="muted">→</span> ${esc(q.answer)}</li>`).join("")}</ul>` : `<p class="muted">None: the request was clear.</p>`}
       ${n.assumptions.length ? `<p><b>Assumptions</b></p><ul>${n.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
       <p><b>Searches</b></p><ul>${n.searches.map((x) => `<li>"${esc(x.query)}" in ${esc(x.where || "the whole country")}: ${x.new} new job ads${x.error ? ` <span class="muted">(${esc(x.error)})</span>` : ""}</li>`).join("")}</ul>
@@ -666,13 +692,15 @@ function renderBrief() {
   if (b) {
     root.querySelectorAll("[data-action]").forEach((el) => (el.onclick = () => openEvidence(b.recommendations.actions[el.dataset.action].stat_ids[0])));
     root.querySelectorAll("[data-ins]").forEach((el) => (el.onclick = () => openEvidence(b.insights[el.dataset.ins].stat_ids[0])));
-    $("printBtn").onclick = () => window.print();
+    $("shareBtn").onclick = () => $("exportDlg").showModal();
+    $("clientView").onchange = (e) => setClientView(e.target.checked);
     $("presentBtn").onclick = startPresent;
     $("prevSlide").onclick = () => slide(-1);
     $("nextSlide").onclick = () => slide(1);
     $("exitPresent").onclick = stopPresent;
     const cj = $("copyJd");
     cj.onclick = () => { navigator.clipboard.writeText($("jd").textContent); cj.textContent = "Copied"; };
+    if ($("copyAd")) $("copyAd").onclick = () => { navigator.clipboard.writeText(b.recommendations.job_ad.text); $("copyAd").textContent = "Copied"; };
   }
   bindTips(root);
   renderNav();
@@ -771,5 +799,58 @@ function openIds(title, sub, ids) {
   $("drawer").classList.remove("hidden");
 }
 function closeDrawer() { $("drawer").classList.add("hidden"); }
+
+// ------------------------------------------------------------------ client view, export and print
+function setClientView(on) {
+  S.clientView = on;
+  document.body.classList.toggle("client-view", on);
+  try { localStorage.setItem("scout.clientView", on ? "1" : ""); } catch (e) { /* private mode */ }
+  if ($("clientView")) $("clientView").checked = on;
+}
+function coverHtml(client) {
+  const b = S.data.brief, s = S.data.stats.stats, r = b.recommendations;
+  const date = new Date(b.generated_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  const facts = [
+    ["How hard to hire", b.hiring_outlook.rating],
+    ["Typical yearly pay", r.salary_band ? s.pay_median.display : "Not enough data"],
+    ["Usual range", r.salary_band ? r.salary_band.replace(" per year", "") : "–"],
+    ["Open job ads", s.relevant_postings.display],
+    ["Companies hiring", s.distinct_employers.display],
+  ];
+  return `<div class="cover-brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+    <div class="cover-kicker">Hiring market brief</div>
+    <h1>${esc(b.role)}<br><span>${esc(b.location)}</span></h1>
+    <div class="cover-meta">${client ? `Prepared for <b>${esc(client)}</b> · ` : ""}${esc(date)}</div>
+    <div class="cover-facts">${facts.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+    <p class="cover-summary">${esc(b.summary)}</p>
+    <div class="cover-actions"><div class="cover-kicker">First steps</div><ol>${r.actions.slice(0, 3).map((a) => `<li>${esc(a.text)}</li>`).join("")}</ol></div>
+    <div class="cover-foot">Every number comes from current job ads or named public data. ${esc(b.run_notes.postings_relevant)} job ads analysed.</div>`;
+}
+function exportChoice() {
+  return { client: $("expClient").value.trim(), view: document.querySelector('input[name="expView"]:checked').value };
+}
+function setupExport() {
+  $("expCancel").onclick = () => $("exportDlg").close();
+  $("expDoc").onclick = () => {
+    const { client, view } = exportChoice();
+    const q = new URLSearchParams({ view, ...(client ? { client } : {}) });
+    location.href = `/api/runs/${S.runId}/brief.md?${q}`;
+    $("exportDlg").close();
+  };
+  $("expPdf").onclick = () => {
+    const { client, view } = exportChoice();
+    $("exportDlg").close();
+    const was = S.clientView;
+    setClientView(view === "client");
+    let cov = $("cover");
+    if (!cov) { cov = document.createElement("section"); cov.id = "cover"; cov.className = "cover"; $("brief").prepend(cov); }
+    cov.innerHTML = coverHtml(client);
+    const t = document.title;
+    document.title = `${S.data.brief.role} ${S.data.brief.location} hiring market brief${client ? " for " + client : ""}`;
+    const done = () => { cov.remove(); document.title = t; setClientView(was); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    setTimeout(() => window.print(), 50);
+  };
+}
 
 boot();

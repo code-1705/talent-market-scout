@@ -1,12 +1,20 @@
-# Talent market brief: Software Engineer, Austin
+# Hiring market brief: Software Engineer, Austin
 
-_Generated 2026-12-12T05:34:27+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+12 December 2026 · based on 132 current job ads · Talent Market Scout
+
+## In one minute
+
+- **How hard to hire:** Hard to fill. Lots of new ads, so companies are hiring right now. Experienced people are harder to find.
+- **What to pay:** typically $124k a year; most offers sit between $105k and $164k.
+- **Competition:** 132 open job ads from 53 companies.
+- **Lead the job ad with:** Kubernetes, Java, JavaScript.
+- **First step:** Offer at least $124k a year. That is the typical offer here; $164k would beat 3 out of 4 competing ads.
 
 ## At a glance
 
 | | |
 |---|---|
-| **How hard to hire** | **Hard to fill** — Lots of new ads, so companies are hiring right now. Experienced people are harder to find. |
+| **How hard to hire** | **Hard to fill** |
 | **Suggested title** | Software Engineer |
 | **Salary range** | $105k – $164k per year |
 | **Lead skills** | Kubernetes, Java, JavaScript |
@@ -26,6 +34,49 @@ There are 132 job ads for Software Engineer in Austin, from 53 companies. This r
 7. Offer hybrid or remote work if possible: 41% of competing ads already do.
 8. Expect a longer search or a higher offer: 53 companies are hiring and 49% of their ads went up this week.
 
+## Key findings
+
+**Strong demand for these people** · _High confidence, based on 132 job ads_  
+132 job ads from 53 companies in the last 30 days; 49% went up in the last week.  
+→ Candidates have choices, so the job ad must stand out on pay and clarity.
+
+**Typical pay is $124k a year** · _High confidence, based on 75 job ads_  
+Half of all offers fall between $105k and $164k a year.  
+→ An offer below $124k will look weak next to other ads.
+
+**React adds to the pay** · _High confidence, based on 75 job ads_  
+Ads asking for React pay +17% compared with ads that do not (16 ads with a salary ask for it).  
+→ If the job truly needs React, budget for it; if not, leave it out of the ad.
+
+**Most ads show the salary** · _High confidence, based on 132 job ads_  
+57% of job ads show a salary.  
+→ Leaving the salary out would look unusual here.
+
+**Kubernetes is the most wanted skill** · _High confidence, based on 132 job ads_  
+Kubernetes appears in 42% of ads, Java in 31% and JavaScript in 30%.  
+→ Put these skills in the first lines of the job ad; candidates look for them first.
+
+**More experience, much higher pay** · _Medium confidence, based on 38 job ads_  
+Typical pay goes from $122k for mid roles to $144k for lead roles.  
+→ Agree the experience level with the client first: it changes the budget more than anything else.
+
+**Hybrid work is common** · _High confidence, based on 132 job ads_  
+41% of job ads offer remote or hybrid work.  
+→ An office-only job will need better pay or a stronger pitch.
+
+## Who you are competing with
+
+| Company | Job ads | Share of all ads |
+|---|---|---|
+| Coho Vineyard (synthetic) | 5 | 4% |
+| Contoso (synthetic) | 5 | 4% |
+| Fabrikam (synthetic) | 5 | 4% |
+| Northwind (synthetic) | 5 | 4% |
+| Adatum (synthetic) | 4 | 3% |
+| Blue Yonder Retail (synthetic) | 4 | 3% |
+| Contoso Systems (synthetic) | 4 | 3% |
+| Fourth Coffee (synthetic) | 4 | 3% |
+
 ## Skills that pay more
 
 | Skill | Pay vs ads without it | Ads with a salary asking for it |
@@ -38,18 +89,20 @@ There are 132 job ads for Software Engineer in Austin, from 53 companies. This r
 | Kubernetes | +8% | 32 |
 | TypeScript | +5% | 20 |
 
-## Companies that pay the most
+## Employers that pay the most
 
-| Company | Typical yearly pay | Ads with a salary |
+_Employers with 3 or more ads that show a salary; recruitment agencies left out._
+
+| Employer | Typical yearly pay | Ads with a salary |
 |---|---|---|
-| Fabrikam (synthetic) | $200k | 2 |
-| Contoso Systems (synthetic) | $170k | 2 |
 | Humongous Insurance (synthetic) | $153k | 4 |
 | Proseware (synthetic) | $141k | 3 |
-| Northwind Group (synthetic) | $138k | 2 |
 | Contoso (synthetic) | $132k | 3 |
 | Tailspin (synthetic) | $127k | 3 |
 | Adatum (synthetic) | $125k | 3 |
+| Lumen Labs (synthetic) | $122k | 3 |
+| Fourth Coffee (synthetic) | $122k | 4 |
+| Northwind (synthetic) | $121k | 3 |
 
 ## Benefits competitors offer
 
@@ -78,7 +131,7 @@ Typical ask: **5 years** (from 90 ads that state it).
 | 6–8 years | 29% |
 | 9+ years | 0% |
 
-Degree required in 29% of ads, preferred in 20%.
+**University degree:** required in 29% of ads, preferred in 20%.
 
 **Posted more than once:** 44% of job ads (re-posting is a sign a job is hard to fill).
 
@@ -92,7 +145,7 @@ Degree required in 29% of ads, preferred in 20%.
 
 ## Where the data came from
 
-| Source | Gives | Status | Used |
+| Source | Gives | Status | Job ads used |
 |---|---|---|---|
 | [Adzuna (sample data)](https://developer.adzuna.com) | made-up job ads for testing | used | 132 |
 | [Jooble](https://jooble.org/api/about) | ads from many job sites, most countries | off with sample data |  |
@@ -105,55 +158,75 @@ Degree required in 29% of ads, preferred in 20%.
 | [O*NET](https://services.onetcenter.org/) | Software and tools ads for this job ask for | off with sample data |  |
 | [GitHub](https://docs.github.com/en/rest/search/search#search-users) | Developers who list this city on GitHub | off with sample data |  |
 
-## Key insights
+## Job ad draft
 
-**Strong, active demand** · _High confidence, based on 132 job ads_  
-132 job ads from 53 companies in the last 30 days; 49% went up in the last week.  
-→ Candidates have choices, so the job ad must stand out on pay and clarity.
+_Built from the market data. Fill in the parts in [square brackets] with the client before posting._
 
-**Typical pay is $124k a year** · _High confidence, based on 75 job ads_  
-Half of all offers fall between $105k and $164k a year.  
-→ An offer below $124k will look weak next to other ads.
+**Software Engineer**  
+Austin · Hybrid or remote [agree office days] (41% of competing ads offer it) · Permanent · Mid-level  
+**Salary:** $105k – $164k a year
 
-**React adds to the pay** · _High confidence, based on 75 job ads_  
-Ads asking for React pay +17% compared with ads that do not (16 ads with a salary ask for it).  
-→ If the job truly needs React, budget for it; if not, leave it out of the ad.
+**About the role**  
+[Company name] is hiring a Software Engineer in Austin. [Two lines on the team, what it does, and why this role matters.]
 
-**Most ads show the salary** · _High confidence, based on 132 job ads_  
-57% of job ads show a salary.  
-→ Leaving the salary out would look unusual here.
+**What you will do**
 
-**Kubernetes is the most wanted skill** · _High confidence, based on 132 job ads_  
-Kubernetes appears in 42% of ads, Java in 31% and JavaScript in 30%.  
-→ Put these skills in the first lines of the job ad; candidates look for them first.
+- Work every day with Kubernetes, Java and JavaScript.
+- [Main task 1, agreed with the hiring manager]
+- [Main task 2]
+- [Main task 3]
 
-**More experience, much higher pay** · _Medium confidence, based on 38 job ads_  
-Typical pay goes from $122k for mid roles to $144k for lead roles.  
-→ Agree the experience level with the client first: it changes the budget more than anything else.
+**What you need**
 
-**Hybrid work is common** · _High confidence, based on 132 job ads_  
-41% of job ads offer remote or hybrid work.  
-→ An office-only job will need better pay or a stronger pitch.
+- Kubernetes
+- Java
+- JavaScript
+- REST APIs
+- AWS
+- About 5 years of experience: what most competing ads ask for. Asking for more shrinks the pool.
 
-## Job ad opener
+**Nice to have**
 
-> Software Engineer, Austin. Pay: $105k to $164k a year. You will work with Kubernetes, Java and JavaScript.
+- CI/CD
+- Python
+- TypeScript
+- Microservices
 
-_Salary band: Half of the 75 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted._
+**What we offer**
 
-## Why this outlook
+- Salary: $105k – $164k a year
+- Health insurance [give the details]
+- Relocation support [give the details]
+- Extra leave [give the details]
+- Meals [give the details]
+- [Holiday days and other benefits]
 
-| Signal | Value | Points | Why |
+_Competitors most often offer health insurance (26%), relocation support (17%), extra leave (17%) and meals (17%). Name yours: 11% of ads name none, so listing them helps you stand out._
+
+**How to apply**  
+[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]
+
+**Checks before posting**
+
+- ✔ The salary range is in the ad: only 57% of competing ads show one, so this stands out.
+- ✔ 5 must-have skills. Keep it to 5 or fewer: long lists put good candidates off.
+- ✔ The title "Software Engineer" is the one candidates search for.
+- ✔ No words that put some groups off (such as 'rockstar', 'ninja', 'young').
+- ✘ Fill in the parts in [square brackets] with the client before posting.
+
+## Why this rating
+
+| Signal | Value | Effect | Why |
 |---|---|---|---|
-| New job ads | 49% went up this week | +1 | Lots of new ads, so companies are hiring right now |
-| Companies competing | 53 hiring | +0 | A normal mix of companies |
-| Experience asked for | 53% want senior people | +1 | Experienced people are harder to find |
-| Number of open jobs | 132 job ads | +0 | A normal number of open jobs |
-| Ads posted again | 44% posted more than once | +1 | Companies keep re-posting, so these jobs stay open |
+| New job ads | 49% went up this week | makes it harder | Lots of new ads, so companies are hiring right now |
+| Companies competing | 53 hiring | no effect | A normal mix of companies |
+| Experience asked for | 53% want senior people | makes it harder | Experienced people are harder to find |
+| Number of open jobs | 132 job ads | no effect | A normal number of open jobs |
+| Ads posted again | 44% posted more than once | makes it harder | Companies keep re-posting, so these jobs stay open |
 
-_This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking._
+_The rating is mostly about demand: how many companies want these people. Job ads cannot show how many candidates are looking._
 
-## Run notes
+## Run notes (internal)
 
 **Questions asked**
 
@@ -169,9 +242,10 @@ _This score is mostly about demand: how many companies want these people. It can
 
 **Search plan:** titles Software Engineer, Software Developer, Backend Engineer · where 'Austin' (us) · 25 km · last 30 days
 
+- Data: SAMPLE data made up for testing, not real job ads
 - Job ads found: 193 · matching the role: 132 · read in detail: 132
 - Brief attempts: 1 · verifier: passed (offline template brief)
-- LLM: stub (offline heuristics, no LLM was called)
+- Writing: stub (offline heuristics, no LLM was called)
 
 ## Evidence
 
@@ -184,6 +258,7 @@ _This score is mostly about demand: how many companies want these people. It can
 | Job ads posted in the last 30 days | 100% | 132 | 132 |
 | Companies hiring | 53 | 132 | 132 |
 | Share of ads from the 5 busiest companies | 18% | 132 | 24 |
+| Job ads posted by recruitment agencies for their clients | 0% | 132 | 0 |
 | Job ads from Coho Vineyard (synthetic) | 5 | 132 | 5 |
 | Job ads from Contoso (synthetic) | 5 | 132 | 5 |
 | Job ads from Fabrikam (synthetic) | 5 | 132 | 5 |
@@ -242,14 +317,14 @@ _This score is mostly about demand: how many companies want these people. It can
 | Pay difference for ads asking for Docker vs ads that do not | +1% | 75 | 17 |
 | Pay difference for ads asking for React vs ads that do not | +17% | 75 | 16 |
 | Pay difference for ads asking for Git vs ads that do not | −7% | 75 | 19 |
-| Typical yearly pay at Fabrikam (synthetic) (USD) | $200k | 2 | 2 |
-| Typical yearly pay at Contoso Systems (synthetic) (USD) | $170k | 2 | 2 |
 | Typical yearly pay at Humongous Insurance (synthetic) (USD) | $153k | 4 | 4 |
 | Typical yearly pay at Proseware (synthetic) (USD) | $141k | 3 | 3 |
-| Typical yearly pay at Northwind Group (synthetic) (USD) | $138k | 2 | 2 |
 | Typical yearly pay at Contoso (synthetic) (USD) | $132k | 3 | 3 |
 | Typical yearly pay at Tailspin (synthetic) (USD) | $127k | 3 | 3 |
 | Typical yearly pay at Adatum (synthetic) (USD) | $125k | 3 | 3 |
+| Typical yearly pay at Lumen Labs (synthetic) (USD) | $122k | 3 | 3 |
+| Typical yearly pay at Fourth Coffee (synthetic) (USD) | $122k | 4 | 4 |
+| Typical yearly pay at Northwind (synthetic) (USD) | $121k | 3 | 3 |
 | Job ads offering health insurance | 26% | 132 | 34 |
 | Job ads offering relocation support | 17% | 132 | 23 |
 | Job ads offering extra leave | 17% | 132 | 22 |

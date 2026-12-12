@@ -46,16 +46,18 @@ def normalise_employer(name: str | None) -> str | None:
 
 
 def employers(postings: list[Posting]) -> dict[str, list[str]]:
-    """employer -> posting ids, merging case variants ('ACME Ltd' == 'Acme Ltd')."""
+    """employer -> posting ids, merging case and legal-form variants ('Oracle' == 'Oracle Corporation' == 'ORACLE Inc.')."""
     by_key: dict[str, list[str]] = defaultdict(list)
     display: dict[str, str] = {}
     for p in postings:
         e = normalise_employer(p.company)
         if not e:
             continue
-        k = re.sub(r"[^a-z0-9]", "", e.lower())
+        base = re.sub(r"[\s,.]+(corporation|corp|incorporated|inc|llc|l\.l\.c|ltd|limited|plc|gmbh|co)\.?$", "", e.strip(), flags=re.I)
+        k = re.sub(r"[^a-z0-9]", "", base.lower()) or re.sub(r"[^a-z0-9]", "", e.lower())
         by_key[k].append(p.id)
-        display.setdefault(k, e)
+        if k not in display or len(e) < len(display[k]):  # show the shortest form, e.g. "Oracle"
+            display[k] = e
     return {display[k]: ids for k, ids in by_key.items()}
 
 

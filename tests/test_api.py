@@ -38,7 +38,10 @@ def test_dashboard_flow_with_clarification():
     assert run["brief"]["role"] == "Software Engineer"
     some_stat = run["stats"]["stats"]["pay_median"]
     assert all(pid in run["postings"] for pid in some_stat["posting_ids"])
-    assert c.get(f"/api/runs/{rid}/brief.md").text.startswith("# Talent market brief")
+    md = c.get(f"/api/runs/{rid}/brief.md").text
+    assert md.startswith("# Hiring market brief") and "## Evidence" in md and "## Job ad draft" in md
+    client = c.get(f"/api/runs/{rid}/brief.md", params={"view": "client", "client": "Acme <b>Ltd</b>"}).text
+    assert "Prepared for **Acme bLtdb**" in client and "## Evidence" not in client and "Run notes" not in client
     assert c.get("/api/history").json()[0]["id"] == rid
 
 

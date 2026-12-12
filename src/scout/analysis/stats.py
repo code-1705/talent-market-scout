@@ -8,7 +8,7 @@ import statistics
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from scout.analysis import countries, demand, outlook, salary, skills
+from scout.analysis import agency, countries, demand, outlook, salary, skills
 from scout.schemas import Bucket, EmployerCount, EmployerPay, LevelPay, MarketContext, MarketStats, Posting, PostingFacts, SkillCount, SkillPay, Stat, TitleCount
 
 SENIOR = {"senior", "lead"}
@@ -112,11 +112,16 @@ def compute_stats(
     top5_share = len(top5_ids) / n if n else 0.0
     add(Stat(id="distinct_employers", label="Companies hiring", value=len(emp), display=str(len(emp)), n=n, posting_ids=ids))
     add(Stat(id="top5_employer_share", label="Share of ads from the 5 busiest companies", value=_pct(top5_share), display=f"{top5_share:.0%}", n=n, posting_ids=top5_ids, alt_values=[len(top5_ids)]))
+    by_id = {p.id: p for p in relevant}
+    agencies = {name for name, pids in emp.items() if any(agency.is_agency(name, by_id[pid].description) for pid in pids)}
+    agency_ids = sorted(pid for name in agencies for pid in emp[name])
+    if n:
+        add(Stat(id="agency_share", label="Job ads posted by recruitment agencies for their clients", value=_pct(len(agency_ids) / n), display=f"{len(agency_ids) / n:.0%}", n=n, posting_ids=agency_ids, alt_values=[len(agency_ids), len(agencies)]))
     employer_counts = []
     for name, pids in ranked[:8]:
         sid = f"employer:{slug(name)}"
-        add(Stat(id=sid, label=f"Job ads from {name}", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n) if n else 0]))
-        employer_counts.append(EmployerCount(company=name, count=len(pids), stat_id=sid))
+        add(Stat(id=sid, label=f"Job ads from {name}" + (" (recruitment agency)" if name in agencies else ""), value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n) if n else 0]))
+        employer_counts.append(EmployerCount(company=name, count=len(pids), stat_id=sid, agency=name in agencies))
 
     # ---- compensation
     hints = {pid: f.pay_period for pid, f in fact_by_id.items() if f.pay_period != "unknown"}
@@ -144,7 +149,11 @@ def compute_stats(
         add(Stat(id=sid, label=f"Job ads asking for {name}", value=_pct(share), display=f"{share:.0%}", n=analysed, posting_ids=sorted(pids), alt_values=[len(pids)], consistent=share >= 0.25))
         r = round(share * 100)  # tier by the rounded % people see, so "25%" never lands in "under 25%"
         tier = "must-have" if r >= 50 else ("common" if r >= 25 else "differentiator")
-        skill_counts.append(SkillCount(skill=name, count=len(pids), share=share, stat_id=sid, tier=tier))
+        # A skill named in the job title of every ad that asks for it (e.g. "SAP Data Migration Analyst") belongs to a
+        # specialist version of the job, not to the job itself: never suggest it as a lead skill.
+        in_title = [pid for pid in pids if pid in by_id and re.search(rf"\b{re.escape(name.lower())}\b", by_id[pid].title.lower())]
+        niche = bool(pids) and len(in_title) == len(pids) and share < 0.25
+        skill_counts.append(SkillCount(skill=name, count=len(pids), share=share, stat_id=sid, tier=tier, niche=niche))
 
     # ---- seniority & work mode
     sen = Counter(f.seniority for f in fact_by_id.values())
@@ -174,7 +183,7 @@ def compute_stats(
         grouped[level_of.get(pt.posting_id, "unspecified")].append(pt)
     for level in LEVELS:
         pts = grouped.get(level, [])
-        if len(pts) >= 3:
+        if len(pts) >= 5:  # fewer salaries than this at one level is too thin to quote
             med = statistics.median(p.annual for p in pts)
             sid = f"pay_median:{level}"
             add(Stat(id=sid, label=f"Typical yearly pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=[p.posting_id for p in pts], consistent=len(pts) >= 10))
@@ -213,8 +222,11 @@ def compute_stats(
         a = (p.location or "").split(",")[0].strip() or "Not stated"
         area_ids[a].append(p.id)
     areas = []
+    singles = [a for a, pids in area_ids.items() if len(pids) == 1]
+    if len(singles) >= 3 and len(area_ids) - len(singles) >= 1:  # one-off places make the list look padded: group them
+        area_ids["Other places"] = [area_ids.pop(a)[0] for a in singles]
     if len(area_ids) > 1:
-        for a, pids in sorted(area_ids.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]:
+        for a, pids in sorted(area_ids.items(), key=lambda kv: (kv[0] == "Other places", -len(kv[1]), kv[0]))[:6]:
             sid = f"area:{slug(a)}"
             add(Stat(id=sid, label=f"Job ads in {a}", value=len(pids), display=str(len(pids)), n=n, posting_ids=pids, alt_values=[_pct(len(pids) / n)]))
             areas.append(TitleCount(title=a, count=len(pids), stat_id=sid))
@@ -264,19 +276,19 @@ def compute_stats(
 
     # ---- companies that pay the most (needs 2+ ads with a salary from that company)
     by_co: dict[str, list] = defaultdict(list)
-    co_of = {p.id: (p.company or "").strip() for p in relevant}
+    co_of = {pid: name for name, pids in emp.items() for pid in pids}  # same merged names as the competitor list
     for pt in pay_res.points:
-        if co_of.get(pt.posting_id):
+        if co_of.get(pt.posting_id) and co_of[pt.posting_id] not in agencies:  # employers only, not agencies
             by_co[co_of[pt.posting_id]].append(pt)
     top_payers: list[EmployerPay] = []
     for co, pts in by_co.items():
-        if len(pts) >= 2:
+        if len(pts) >= 3:
             med = statistics.median(p.annual for p in pts)
             top_payers.append(EmployerPay(company=co, median=med, n=len(pts), stat_id=f"payer:{slug(co)}"))
     top_payers = sorted(top_payers, key=lambda x: -x.median)[:8]
     for tp in top_payers:
         pts = by_co[tp.company]
-        add(Stat(id=tp.stat_id, label=f"Typical yearly pay at {tp.company} ({currency})", value=round(tp.median), display=countries.format_money(tp.median, country), n=tp.n, posting_ids=[p.posting_id for p in pts], consistent=tp.n >= 3))
+        add(Stat(id=tp.stat_id, label=f"Typical yearly pay at {tp.company} ({currency})", value=round(tp.median), display=countries.format_money(tp.median, country), n=tp.n, posting_ids=[p.posting_id for p in pts], consistent=tp.n >= 5))
 
     # ---- perks competitors offer
     perk_ids: dict[str, list[str]] = defaultdict(list)
@@ -295,13 +307,14 @@ def compute_stats(
     # ---- experience and degree asked for
     yrs = {pid: f.years_min for pid, f in fact_by_id.items() if f.years_min is not None}
     experience: list[Bucket] = []
+    years_ok = len(yrs) >= 5  # one or two ads stating years says nothing about the market
     for label, lo, hi in [("0–1 years", 0, 1), ("2–3 years", 2, 3), ("4–5 years", 4, 5), ("6–8 years", 6, 8), ("9+ years", 9, 99)]:
         pids = [pid for pid, y in yrs.items() if lo <= y <= hi]
         sid = f"years:{lo}"
-        if yrs:
+        if years_ok:
             add(Stat(id=sid, label=f"Job ads asking for {label} of experience", value=_pct(len(pids) / len(yrs)), display=f"{len(pids) / len(yrs):.0%}", n=len(yrs), posting_ids=pids, alt_values=[len(pids)]))
         experience.append(Bucket(label=label, count=len(pids), posting_ids=pids, lo=lo, hi=hi, stat_id=sid))
-    if yrs:
+    if years_ok:
         my = statistics.median(yrs.values())
         add(Stat(id="years_median", label="Typical years of experience asked for", value=my, display=f"{my:g} years", n=len(yrs), posting_ids=sorted(yrs)))
     deg = Counter(f.degree for f in fact_by_id.values())
@@ -355,6 +368,8 @@ def compute_stats(
         applicants_median=appl_med,
         n_applicants=len(appl),
         by_source=dict(Counter(p.source for p in relevant)),
+        n_agency_ads=len(agency_ids),
+        n_agencies=len(agencies),
         market=market,
         n_not_stated=len(pay_res.undisclosed),
         outlook_signals=signals,

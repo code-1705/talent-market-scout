@@ -1,12 +1,20 @@
-# Talent market brief: Data Analyst, Bangalore
+# Hiring market brief: Data Analyst, Bangalore
 
-_Generated 2026-12-12T05:34:27+00:00 · 180 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+12 December 2026 · based on 180 current job ads · Talent Market Scout
+
+## In one minute
+
+- **How hard to hire:** Hard to fill. Lots of new ads, so companies are hiring right now. Experienced people are harder to find.
+- **What to pay:** typically ₹15.3L a year; most offers sit between ₹10.0L and ₹17.9L.
+- **Competition:** 180 open job ads from 53 companies.
+- **Lead the job ad with:** PostgreSQL, Tableau, Looker.
+- **First step:** Offer at least ₹15.3L a year. That is the typical offer here; ₹17.9L would beat 3 out of 4 competing ads.
 
 ## At a glance
 
 | | |
 |---|---|
-| **How hard to hire** | **Hard to fill** — Lots of new ads, so companies are hiring right now. Experienced people are harder to find. |
+| **How hard to hire** | **Hard to fill** |
 | **Suggested title** | Data Analyst |
 | **Salary range** | ₹10.0L – ₹17.9L per year |
 | **Lead skills** | PostgreSQL, Tableau, Looker |
@@ -26,6 +34,49 @@ There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This rol
 7. Ask for about 3 years of experience: that is what most competing ads ask. Asking for much more shrinks the pool.
 8. Offer hybrid or remote work if possible: 41% of competing ads already do.
 9. Expect a longer search or a higher offer: 53 companies are hiring and 47% of their ads went up this week.
+
+## Key findings
+
+**Strong demand for these people** · _High confidence, based on 180 job ads_  
+180 job ads from 53 companies in the last 30 days; 47% went up in the last week.  
+→ Candidates have choices, so the job ad must stand out on pay and clarity.
+
+**Typical pay is ₹15.3L a year** · _Medium confidence, based on 81 job ads_  
+Half of all offers fall between ₹10.0L and ₹17.9L a year.  
+→ An offer below ₹15.3L will look weak next to other ads.
+
+**Statistics adds to the pay** · _High confidence, based on 81 job ads_  
+Ads asking for Statistics pay +33% compared with ads that do not (21 ads with a salary ask for it).  
+→ If the job truly needs Statistics, budget for it; if not, leave it out of the ad.
+
+**Most ads hide the salary** · _High confidence, based on 180 job ads_  
+Only 45% of job ads show a salary.  
+→ Showing a salary range is an easy way to stand out.
+
+**PostgreSQL is a must-have** · _High confidence, based on 180 job ads_  
+PostgreSQL appears in 57% of ads, Tableau in 34% and Looker in 32%.  
+→ Put these skills in the first lines of the job ad; candidates look for them first.
+
+**More experience, much higher pay** · _Low confidence, based on 13 job ads_  
+Typical pay goes from ₹8.9L for junior roles to ₹21.6L for lead roles.  
+→ Agree the experience level with the client first: it changes the budget more than anything else.
+
+**Hybrid work is common** · _High confidence, based on 180 job ads_  
+41% of job ads offer remote or hybrid work.  
+→ An office-only job will need better pay or a stronger pitch.
+
+## Who you are competing with
+
+| Company | Job ads | Share of all ads |
+|---|---|---|
+| Contoso (synthetic) | 11 | 6% |
+| Proseware (synthetic) | 10 | 6% |
+| Tailspin (synthetic) | 9 | 5% |
+| Wingtip (synthetic) | 9 | 5% |
+| Woodgrove Bank (synthetic) | 9 | 5% |
+| Trey Research (synthetic) | 8 | 4% |
+| Relecloud (synthetic) | 7 | 4% |
+| Fourth Coffee (synthetic) | 6 | 3% |
 
 ## Where the jobs are
 
@@ -48,18 +99,20 @@ There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This rol
 | Stakeholder Management | +6% | 22 |
 | PostgreSQL | +5% | 46 |
 
-## Companies that pay the most
+## Employers that pay the most
 
-| Company | Typical yearly pay | Ads with a salary |
+_Employers with 3 or more ads that show a salary; recruitment agencies left out._
+
+| Employer | Typical yearly pay | Ads with a salary |
 |---|---|---|
 | Woodgrove Bank (synthetic) | ₹21.6L | 4 |
 | Northwind (synthetic) | ₹21.5L | 3 |
-| Trey Research (synthetic) | ₹20.6L | 2 |
 | Graphic Design Institute (synthetic) | ₹20.5L | 3 |
 | Wingtip (synthetic) | ₹18.3L | 5 |
-| Fabrikam (synthetic) | ₹17.9L | 2 |
 | Contoso (synthetic) | ₹16.1L | 8 |
-| Graphic Design Institute Systems (synthetic) | ₹15.8L | 2 |
+| Fourth Coffee (synthetic) | ₹14.7L | 4 |
+| Proseware (synthetic) | ₹13.6L | 5 |
+| Litware (synthetic) | ₹10.7L | 5 |
 
 ## Benefits competitors offer
 
@@ -88,7 +141,7 @@ Typical ask: **3 years** (from 144 ads that state it).
 | 6–8 years | 22% |
 | 9+ years | 0% |
 
-Degree required in 21% of ads, preferred in 21%.
+**University degree:** required in 21% of ads, preferred in 21%.
 
 **Posted more than once:** 16% of job ads (re-posting is a sign a job is hard to fill).
 
@@ -102,7 +155,7 @@ Degree required in 21% of ads, preferred in 21%.
 
 ## Where the data came from
 
-| Source | Gives | Status | Used |
+| Source | Gives | Status | Job ads used |
 |---|---|---|---|
 | [Adzuna (sample data)](https://developer.adzuna.com) | made-up job ads for testing | used | 180 |
 | [Jooble](https://jooble.org/api/about) | ads from many job sites, most countries | off with sample data |  |
@@ -115,55 +168,75 @@ Degree required in 21% of ads, preferred in 21%.
 | [O*NET](https://services.onetcenter.org/) | Software and tools ads for this job ask for | off with sample data |  |
 | [GitHub](https://docs.github.com/en/rest/search/search#search-users) | Developers who list this city on GitHub | off with sample data |  |
 
-## Key insights
+## Job ad draft
 
-**Strong, active demand** · _High confidence, based on 180 job ads_  
-180 job ads from 53 companies in the last 30 days; 47% went up in the last week.  
-→ Candidates have choices, so the job ad must stand out on pay and clarity.
+_Built from the market data. Fill in the parts in [square brackets] with the client before posting._
 
-**Typical pay is ₹15.3L a year** · _Medium confidence, based on 81 job ads_  
-Half of all offers fall between ₹10.0L and ₹17.9L a year.  
-→ An offer below ₹15.3L will look weak next to other ads.
+**Data Analyst**  
+Bangalore · Hybrid or remote [agree office days] (41% of competing ads offer it) · Permanent · [Level]  
+**Salary:** ₹10.0L – ₹17.9L a year
 
-**Statistics adds to the pay** · _High confidence, based on 81 job ads_  
-Ads asking for Statistics pay +33% compared with ads that do not (21 ads with a salary ask for it).  
-→ If the job truly needs Statistics, budget for it; if not, leave it out of the ad.
+**About the role**  
+[Company name] is hiring a Data Analyst in Bangalore. [Two lines on the team, what it does, and why this role matters.]
 
-**Most ads hide the salary** · _High confidence, based on 180 job ads_  
-Only 45% of job ads show a salary.  
-→ Showing a salary range is an easy way to stand out.
+**What you will do**
 
-**PostgreSQL is a must-have** · _High confidence, based on 180 job ads_  
-PostgreSQL appears in 57% of ads, Tableau in 34% and Looker in 32%.  
-→ Put these skills in the first lines of the job ad; candidates look for them first.
+- Work every day with PostgreSQL, Tableau and Looker.
+- [Main task 1, agreed with the hiring manager]
+- [Main task 2]
+- [Main task 3]
 
-**More experience, much higher pay** · _Low confidence, based on 13 job ads_  
-Typical pay goes from ₹8.9L for junior roles to ₹21.6L for lead roles.  
-→ Agree the experience level with the client first: it changes the budget more than anything else.
+**What you need**
 
-**Hybrid work is common** · _High confidence, based on 180 job ads_  
-41% of job ads offer remote or hybrid work.  
-→ An office-only job will need better pay or a stronger pitch.
+- PostgreSQL
+- Tableau
+- Looker
+- ETL
+- Snowflake
+- About 3 years of experience: what most competing ads ask for. Asking for more shrinks the pool.
 
-## Job ad opener
+**Nice to have**
 
-> Data Analyst, Bangalore. Pay: ₹10.0L to ₹17.9L a year. You will work with PostgreSQL, Tableau and Looker.
+- Power BI
+- SQL
+- Statistics
+- Data Visualization
 
-_Salary band: Half of the 81 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted._
+**What we offer**
 
-## Why this outlook
+- Salary: ₹10.0L – ₹17.9L a year
+- Wellness [give the details]
+- Stock options [give the details]
+- Health insurance [give the details]
+- Learning budget [give the details]
+- [Holiday days and other benefits]
 
-| Signal | Value | Points | Why |
+_Competitors most often offer wellness (19%), stock options (17%), health insurance (16%) and learning budget (16%). Name yours: 16% of ads name none, so listing them helps you stand out._
+
+**How to apply**  
+[How to apply: link or email.] [What happens next, e.g. two interviews within two weeks.]
+
+**Checks before posting**
+
+- ✔ The salary range is in the ad: only 45% of competing ads show one, so this stands out.
+- ✔ 5 must-have skills. Keep it to 5 or fewer: long lists put good candidates off.
+- ✔ The title "Data Analyst" is the one candidates search for.
+- ✔ No words that put some groups off (such as 'rockstar', 'ninja', 'young').
+- ✘ Fill in the parts in [square brackets] with the client before posting.
+
+## Why this rating
+
+| Signal | Value | Effect | Why |
 |---|---|---|---|
-| New job ads | 47% went up this week | +1 | Lots of new ads, so companies are hiring right now |
-| Companies competing | 53 hiring | +0 | A normal mix of companies |
-| Experience asked for | 54% want senior people | +1 | Experienced people are harder to find |
-| Number of open jobs | 180 job ads | +1 | A lot of open jobs to compete with |
-| Ads posted again | 16% posted more than once | +1 | Companies keep re-posting, so these jobs stay open |
+| New job ads | 47% went up this week | makes it harder | Lots of new ads, so companies are hiring right now |
+| Companies competing | 53 hiring | no effect | A normal mix of companies |
+| Experience asked for | 54% want senior people | makes it harder | Experienced people are harder to find |
+| Number of open jobs | 180 job ads | makes it harder | A lot of open jobs to compete with |
+| Ads posted again | 16% posted more than once | makes it harder | Companies keep re-posting, so these jobs stay open |
 
-_This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking._
+_The rating is mostly about demand: how many companies want these people. Job ads cannot show how many candidates are looking._
 
-## Run notes
+## Run notes (internal)
 
 - No clarifying questions were needed.
 
@@ -174,9 +247,10 @@ _This score is mostly about demand: how many companies want these people. It can
 
 **Search plan:** titles Data Analyst, Business Data Analyst, Analytics Analyst · where 'Bangalore' (in) · 25 km · last 30 days
 
+- Data: SAMPLE data made up for testing, not real job ads
 - Job ads found: 220 · matching the role: 180 · read in detail: 180
 - Brief attempts: 1 · verifier: passed (offline template brief)
-- LLM: stub (offline heuristics, no LLM was called)
+- Writing: stub (offline heuristics, no LLM was called)
 
 ## Evidence
 
@@ -189,6 +263,7 @@ _This score is mostly about demand: how many companies want these people. It can
 | Job ads posted in the last 30 days | 100% | 180 | 180 |
 | Companies hiring | 53 | 180 | 180 |
 | Share of ads from the 5 busiest companies | 27% | 180 | 48 |
+| Job ads posted by recruitment agencies for their clients | 0% | 180 | 0 |
 | Job ads from Contoso (synthetic) | 11 | 180 | 11 |
 | Job ads from Proseware (synthetic) | 10 | 180 | 10 |
 | Job ads from Tailspin (synthetic) | 9 | 180 | 9 |
@@ -254,12 +329,12 @@ _This score is mostly about demand: how many companies want these people. It can
 | Pay difference for ads asking for R vs ads that do not | −13% | 81 | 21 |
 | Typical yearly pay at Woodgrove Bank (synthetic) (INR) | ₹21.6L | 4 | 4 |
 | Typical yearly pay at Northwind (synthetic) (INR) | ₹21.5L | 3 | 3 |
-| Typical yearly pay at Trey Research (synthetic) (INR) | ₹20.6L | 2 | 2 |
 | Typical yearly pay at Graphic Design Institute (synthetic) (INR) | ₹20.5L | 3 | 3 |
 | Typical yearly pay at Wingtip (synthetic) (INR) | ₹18.3L | 5 | 5 |
-| Typical yearly pay at Fabrikam (synthetic) (INR) | ₹17.9L | 2 | 2 |
 | Typical yearly pay at Contoso (synthetic) (INR) | ₹16.1L | 8 | 8 |
-| Typical yearly pay at Graphic Design Institute Systems (synthetic) (INR) | ₹15.8L | 2 | 2 |
+| Typical yearly pay at Fourth Coffee (synthetic) (INR) | ₹14.7L | 4 | 4 |
+| Typical yearly pay at Proseware (synthetic) (INR) | ₹13.6L | 5 | 5 |
+| Typical yearly pay at Litware (synthetic) (INR) | ₹10.7L | 5 | 5 |
 | Job ads offering wellness | 19% | 180 | 35 |
 | Job ads offering stock options | 17% | 180 | 31 |
 | Job ads offering health insurance | 16% | 180 | 29 |

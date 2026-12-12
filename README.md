@@ -37,7 +37,8 @@ written in plain English for a recruiting head or a board, not for analysts.
   do not), companies that pay the most, benefits competitors offer, years of experience and degree asked for,
   jobs posted more than once (a hard-to-fill sign), skills (must-have / often asked / nice to have), a competitor table, where
   the jobs are, type of job / work mode / experience mix, job titles in use, what to do, key findings with
-  confidence, and a job ad kit (title, salary range, skills, ready opening text).
+  confidence, and a job ad kit: a full job ad draft (role, duties, must-have and nice-to-have skills, benefits,
+  how to apply) built from the market data, with [brackets] for what the client fills in and checks before posting.
 - **Wider market** (public data, not job ads): the trend of job ads for this kind of job over the last year, official
   pay next to the pay in the ads (US), the tools US ads for the occupation ask for, and how many developers list the
   city on GitHub. **Where the data came from** lists every source: used, needs a key, or does not cover this place.
@@ -45,8 +46,13 @@ written in plain English for a recruiting head or a board, not for analysts.
 - `/` is the public front page (what the product does, with real example results); the app itself is at `/dashboard`. Typing a role on the front page starts that brief in the dashboard.
 - Every brief has its own link (`/brief/<id>`): share it, bookmark it, or use the browser's back button.
   The side menu jumps between panels; the list of recent briefs only shows on the start page.
-- Side menu jumps between panels. **Present** shows one row per screen (arrow keys, Esc to leave). **Print / PDF**
-  and **Download** (Markdown) are in the top bar.
+- Side menu jumps between panels. **Present** shows one row per screen (arrow keys, Esc to leave).
+- **Client view** hides internal notes (how the brief was made, data notes, sources that were not used).
+  **Share / export** asks who the brief is for and which version (client-ready or full internal), then saves a PDF
+  with a cover page or downloads the document (Markdown).
+- Recruitment agencies are marked in the competitor list and left out of "Employers that pay the most"; skills
+  that only appear in specialist job titles (e.g. SAP in "SAP Data Migration Analyst") are never suggested as lead
+  skills; numbers from too few ads (pay by level under 5 salaries, years of experience under 5 ads) are not shown.
 - Design: grey canvas, white panels, one blue for data (checked to be colour-blind safe), grey for everything that
   is not the point, and green / amber / red only for hiring difficulty, always next to a word.
 
@@ -66,7 +72,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 58 tests, all offline
+uv run pytest                                         # 61 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;

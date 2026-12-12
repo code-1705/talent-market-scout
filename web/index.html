@@ -16,7 +16,7 @@
         <div class="nav-title">Recent briefs</div>
         <ul id="history" class="history"></ul>
       </div>
-      <div id="mode" class="mode"></div>
+      <div id="mode" class="mode internal"></div>
     </aside>
 
     <main id="main">
@@ -84,6 +84,23 @@
   </aside>
 
   <div id="tip" class="tip hidden"></div>
+
+  <!-- export: who it is for, which version, PDF or document -->
+  <dialog id="exportDlg" class="dlg" aria-labelledby="exportTitle">
+    <form method="dialog">
+      <h2 id="exportTitle">Share this brief</h2>
+      <label class="fld">Prepared for <span class="muted">(optional)</span><input id="expClient" maxlength="80" placeholder="e.g. Acme Ltd, Head of Data"></label>
+      <fieldset class="fld"><legend>Version</legend>
+        <label class="opt"><input type="radio" name="expView" value="client" checked><span><b>Client-ready</b><small>Findings, pay, competition and the job ad. No internal notes.</small></span></label>
+        <label class="opt"><input type="radio" name="expView" value="internal"><span><b>Full (internal)</b><small>Adds how the brief was made, data notes and the evidence table.</small></span></label>
+      </fieldset>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="expCancel">Cancel</button>
+        <button type="button" class="btn" id="expDoc">Download document</button>
+        <button type="button" class="btn primary" id="expPdf">Save as PDF</button>
+      </div>
+    </form>
+  </dialog>
   <script src="/static/app.js"></script>
 </body>
 </html>
