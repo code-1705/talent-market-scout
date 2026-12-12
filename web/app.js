@@ -413,7 +413,7 @@ function budgetVerdict(n) {
   const below = pts.filter((v) => v < n).length, share = below / pts.length;
   const pctl = Math.round(share * 100);
   const word = n < st.pay.p25 ? ["low", "var(--bad-ink)", "Below most offers: expect few strong candidates unless the role has other pulls."]
-    : n < st.pay.median ? ["below typical", "var(--warn-ink, #8a5a00)", "Inside the usual range but under the typical offer: workable, with a strong pitch."]
+    : n < st.pay.median ? ["below typical", "var(--warn-ink, #7a5114)", "Inside the usual range but under the typical offer: workable, with a strong pitch."]
     : n <= st.pay.p75 ? ["competitive", "var(--good-ink)", "At or above the typical offer: competitive."]
     : ["strong", "var(--good-ink)", "Above 3 out of 4 offers: a strong position."];
   return { n, pctl, below, total: pts.length, word: word[0], color: word[1], text: `${money(n)} is more than ${pctl}% of offers (${below} of ${pts.length} ads with a salary). ${word[2]}` };
@@ -551,7 +551,7 @@ function renderBrief() {
   ].join("");
   const trend = wkDelta == null ? "How many new job ads go up each week." : wkDelta > 0.2 ? `New ads are rising: the latest week is ${Math.round(wkDelta * 100)}% above the usual week.` : wkDelta < -0.2 ? `New ads are slowing: the latest week is ${Math.round(-wkDelta * 100)}% below the usual week.` : "New ads are steady from week to week.";
   html += `<div class="row r-57">${panel("difficulty", "How hard is this hire?", "Based on demand, competition, experience asked for and pay spread.", diffBody)}
-    ${panel("demand", "New job ads each week", esc(trend), weekBody + (mini ? `<div class="ministats">${mini}</div>` : ""), "Latest week in blue")}</div>`;
+    ${panel("demand", "New job ads each week", esc(trend), weekBody + (mini ? `<div class="ministats">${mini}</div>` : ""), "Latest week in navy")}</div>`;
 
   // ---------- pay
   const hist = st.pay_histogram || [];
@@ -759,7 +759,7 @@ function deckSlides() {
   const payOk = st.pay.n_disclosed >= 5 && s.pay_median && s.pay_median.display;
   const out = [];
   const slideH = (kicker, title, body, cls = "") => `<section class="slide ${cls}"><div class="s-kicker">${esc(kicker)}</div><h2 class="s-title">${title}</h2><div class="s-body">${body}</div></section>`;
-  const bars = (rows, max) => `<div class="s-bars">${rows.map((x) => `<div class="s-bar"><span class="s-bar-name">${esc(x.name)}${x.tag ? ` <em>${esc(x.tag)}</em>` : ""}</span><span class="s-bar-track"><span style="width:${Math.max(2, (x.value / (max || 1)) * 100)}%;${x.muted ? "background:#cbd5e1" : ""}"></span></span><b>${esc(x.label)}</b></div>`).join("")}</div>`;
+  const bars = (rows, max) => `<div class="s-bars">${rows.map((x) => `<div class="s-bar"><span class="s-bar-name">${esc(x.name)}${x.tag ? ` <em>${esc(x.tag)}</em>` : ""}</span><span class="s-bar-track"><span style="width:${Math.max(2, (x.value / (max || 1)) * 100)}%;${x.muted ? "background:#bfc8cf" : ""}"></span></span><b>${esc(x.label)}</b></div>`).join("")}</div>`;
 
   // 1. title
   out.push(`<section class="slide s-cover"><div class="s-brand"><span class="brand-mark">TS</span>Talent Market Scout</div>

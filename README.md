@@ -49,6 +49,7 @@ written in plain English for a recruiting head or a board, not for analysts.
   The side menu jumps between panels; the list of recent briefs only shows on the start page.
 - Side menu jumps between panels. **Present** opens a 10-slide 16:9 deck (cover, one minute, difficulty, pay, competition, skills, wider market, next steps, job ad); arrow keys or click to move, Esc to leave.
 - **Check the client's budget**: type a figure ("150k", "14L") under the pay chart to see where it sits among real offers. It also appears on the PDF cover and the pay slide.
+- **Look:** the Harbour theme (from a ferry-terminal palette): navy sidebar and navy-tinted greys, hull red only for the one main action, Big Shoulders Display for big numbers, Public Sans for text, square corners, no gradients.
 - The dashboard always shows the **client view**: no internal notes (how the brief was made, data notes, sources that were not used). The full internal version is still a download from **Share / export**.
 - **Model:** every LLM call uses Claude Haiku 5.5 at low effort (`claude-haiku-5-5`). Change it with `SCOUT_MODEL` and `SCOUT_EFFORT` in `.env`.
   **Share / export** can **Preview PDF** on screen first, and asks who the brief is for and which version (client-ready or full internal), then saves a PDF
