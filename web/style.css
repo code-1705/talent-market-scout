@@ -50,7 +50,8 @@ a { color: var(--d3); }
 .shell { display: flex; min-height: 100vh; }
 .nav { width: 236px; flex: none; background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .brand { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px; padding: 0 6px; font-weight: 700; font-size: 15px; }
-.brand-mark { width: 28px; height: 28px; border-radius: 0; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.brand-mark { width: 26px; height: 26px; flex: none; color: #1f3a4d; display: inline-block; line-height: 0; }
+.brand-mark svg { width: 100%; height: 100%; display: block; }
 .nav .btn.primary { width: 100%; justify-content: center; }
 .nav-title { font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 8px; margin-bottom: 4px; }
 .sections a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 0; text-decoration: none; color: var(--ink-2); font-weight: 500; }
@@ -330,10 +331,10 @@ body.present { overflow: hidden; }
 .s-note { font-size: 1.6cqw; color: #53636e; margin: 1.6cqw 0 0; line-height: 1.5; }
 .s-big-note { font-size: 2.2cqw; line-height: 1.45; color: #39444c; max-width: 75%; }
 .s-brand { display: flex; align-items: center; gap: 0.9cqw; font-weight: 700; font-size: 1.3cqw; }
-.s-brand .brand-mark { width: 2.4cqw; height: 2.4cqw; font-size: 0.95cqw; border-radius: 0; }
+.s-brand .brand-mark { width: 2.2cqw; height: 2.2cqw; }
 /* cover + closing */
 .s-cover { justify-content: space-between; background: #1f3a4d; color: #fff; border-left: 1.4cqw solid var(--accent); }
-.s-cover .brand-mark { background: #fff; color: #161a1d; }
+.s-cover .brand-mark { color: #fff; }
 .s-cover .s-kicker { color: #9db4c0; }
 .s-cover h1 { font-size: 6.4cqw; line-height: 1; letter-spacing: -.035em; margin: 1.2cqw 0 0.8cqw; font-weight: 800; }
 .s-place { font-size: 3.2cqw; color: #96a5b0; font-weight: 600; }
@@ -525,7 +526,7 @@ body.previewing .jobad-grid { grid-template-columns: 1fr; }
 /* Harbour sidebar: navy chrome, white text; the hull-red action stays in the content area */
 .nav { background: #1f3a4d; border-right: 0; color: #fff; }
 .nav .brand { color: #fff; }
-.nav .brand-mark { background: var(--accent); color: #fff; }
+.nav .brand-mark { color: #fff; }
 .nav .btn.primary { background: transparent; border-color: rgba(255,255,255,.45); color: #fff; }
 .nav .btn.primary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
 .nav-title { color: #b9c8d2; }

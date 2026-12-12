@@ -328,6 +328,8 @@ const NAV = [
 ];
 
 // The wider market: trend of job ads (Indeed Hiring Lab), official pay (BLS), tools in demand (O*NET), developers (GitHub)
+// Logo: three rising bars (the market) with a hull-red pennant on the tallest (the scout got there first)
+const LOGO = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="20" width="7" height="10"/><rect x="12" y="14" width="7" height="16"/><rect x="22" y="8" width="7" height="22"/><rect x="22" y="1" width="2" height="7"/><path d="M24 1h7l-2.4 3L31 7h-7z" fill="#d6342b"/></svg>';
 const SERIES_COLOR = ["#d6342b", "#2f78a8", "#a8861a"]; // Harbour series, colour-blind checked: hull red = this job, harbour blue, brass
 function trendChart(trends) {
   // Lines live in a stretchable SVG (non-scaling strokes); every label and dot is HTML at a fixed size,
@@ -773,7 +775,7 @@ function deckSlides() {
   const bars = (rows, max) => `<div class="s-bars">${rows.map((x) => `<div class="s-bar"><span class="s-bar-name">${esc(x.name)}${x.tag ? ` <em>${esc(x.tag)}</em>` : ""}</span><span class="s-bar-track"><span style="width:${Math.max(2, (x.value / (max || 1)) * 100)}%;${x.muted ? "background:#bfc8cf" : ""}"></span></span><b>${esc(x.label)}</b></div>`).join("")}</div>`;
 
   // 1. title
-  out.push(`<section class="slide s-cover"><div class="s-brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+  out.push(`<section class="slide s-cover"><div class="s-brand"><span class="brand-mark">${LOGO}</span>Talent Market Scout</div>
     <div><div class="s-kicker">Hiring market brief</div><h1>${esc(b.role)}</h1><div class="s-place">${esc(b.location)}</div></div>
     <div class="s-meta">${client ? `Prepared for <b>${esc(client)}</b> · ` : ""}${esc(date)} · ${esc(b.run_notes.postings_relevant)} current job ads</div></section>`);
 
@@ -847,7 +849,7 @@ function deckSlides() {
   // 10. close
   const used = (mk.sources || []).filter((x) => x.status === "used").map((x) => x.label);
   out.push(`<section class="slide s-end"><div class="s-kicker">Thank you</div><h2 class="s-title">Every number comes from current job ads${used.length ? " and public data" : ""}.</h2>
-    <p class="s-note">${used.length ? `Sources: ${esc(used.join(", "))}.` : esc(b.run_notes.data_source)}</p><div class="s-brand"><span class="brand-mark">TS</span>Talent Market Scout</div></section>`);
+    <p class="s-note">${used.length ? `Sources: ${esc(used.join(", "))}.` : esc(b.run_notes.data_source)}</p><div class="s-brand"><span class="brand-mark">${LOGO}</span>Talent Market Scout</div></section>`);
   return out;
 }
 function showSlide() {
@@ -944,7 +946,7 @@ function coverHtml(client) {
     ["Open job ads", s.relevant_postings.display],
     ["Companies hiring", s.distinct_employers.display],
   ];
-  return `<div class="cover-brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+  return `<div class="cover-brand"><span class="brand-mark">${LOGO}</span>Talent Market Scout</div>
     <div class="cover-kicker">Hiring market brief</div>
     <h1>${esc(b.role)}<br><span>${esc(b.location)}</span></h1>
     <div class="cover-meta">${client ? `Prepared for <b>${esc(client)}</b> · ` : ""}${esc(date)}</div>
