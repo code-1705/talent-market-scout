@@ -5,478 +5,257 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-<title>Talent Market Scout · Know the hiring market before you post the job</title>
-<meta name="description" content="Type a role and a city. Get the pay range, the skills to lead with, who you compete with and how hard the hire will be, with every number linked to the job ads behind it.">
+<title>Talent Market Scout · Know the going rate before you post the job</title>
+<meta name="description" content="Type a role and a city. Get the pay range, the competition and how hard the hire will be, with every number linked to the job ads behind it.">
 <style>
+/* Harbour, set like station signage: a board of real answers, hairline rules, big condensed numerals, no cards. */
 :root {
-  --ink: #161a1d; --ink-2: #39444c; --muted: #53636e; --line: #dce1e5; --line-2: #eef0f2; --canvas: #f6f8f8;
-  --d1: #9db4c0; --d2: #6f9bb0; --d3: #1f3a4d; --d4: #13232e; --sel: #e8eef2;
-  --good: #2e7d5b; --warn: #b7791f; --bad: #a61b1b;
-  --r: 0;
+  --navy: #1f3a4d; --navy-2: #13232e; --red: #d6342b; --red-2: #b92a22;
+  --ink: #161a1d; --ink-2: #39444c; --muted: #53636e; --line: #dce1e5; --canvas: #f6f8f8; --fog: #9db4c0;
+  --num: "Big Shoulders Display", "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+body { margin: 0; font-family: "Public Sans", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-button { font: inherit; cursor: pointer; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-.num { font-variant-numeric: tabular-nums; }
+button, input { font: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+.n { font-family: var(--num); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 
-/* nav */
-.nav { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid transparent; transition: border-color .2s; }
-.nav.scrolled { border-color: var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
-.mark { width: 28px; height: 28px; flex: none; color: #1f3a4d; display: inline-block; line-height: 0; }
-.mark svg { width: 100%; height: 100%; display: block; }
-.links { display: flex; gap: 22px; margin-left: 12px; }
-.links a { text-decoration: none; color: var(--ink-2); font-size: 14px; }
-.links a:hover { color: var(--ink); }
-.nav .cta { margin-left: auto; }
-.nav .cta .short { display: none; }
-.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 0; padding: 11px 18px; font-weight: 600; font-size: 14.5px; text-decoration: none; transition: transform .15s, background .15s, box-shadow .15s; }
-.btn.dark { background: #1f3a4d; color: #fff; }
-.btn.go { background: #d6342b; color: #fff; }
-.btn.go:hover { background: #b92a22; transform: translateY(-1px); }
-.btn.dark:hover { background: #232a2f; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(22,26,29,.18); }
-.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.btn.ghost:hover { border-color: #bfc8cf; }
-.btn.light { background: #fff; color: var(--ink); }
-
-/* Harbour numerals: condensed signage face for every big number */
-.tile .v, .trend .v2, .band b { font-family: "Big Shoulders Display", "Public Sans", sans-serif; font-weight: 800; letter-spacing: 0; }
-.tile .v { font-size: 34px; line-height: 1.05; }
-.band b { font-size: 44px; }
+/* top line */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+.brand svg { width: 26px; height: 26px; color: var(--navy); display: block; }
+.top a.dash { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 1px; }
 
 /* hero */
-.hero { padding: 64px 0 72px; background:
-  #fff; }
-.hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--d3); background: var(--sel); padding: 5px 12px; border-radius: 0; }
-.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--d2); box-shadow: 0 0 0 4px rgba(111,155,176,.18); animation: pulse 2s infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(111,155,176,0); } }
-h1 { font-size: clamp(38px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -.035em; margin: 18px 0 18px; font-weight: 750; }
-h1 em { font-style: normal; color: var(--d3); }
-.lede { font-size: 18px; color: var(--ink-2); max-width: 540px; margin: 0 0 28px; }
-.ask { display: flex; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 7px; box-shadow: 0 10px 30px rgba(22,26,29,.07); max-width: 560px; }
-.ask:focus-within { border-color: var(--d2); box-shadow: 0 0 0 4px rgba(111,155,176,.14), 0 10px 30px rgba(22,26,29,.07); }
-.ask input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 16px; padding: 8px 10px; min-width: 0; background: transparent; }
-.tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--muted); align-items: center; }
-.tries button { border: 1px solid var(--line); background: #fff; border-radius: 0; padding: 4px 11px; font-size: 13px; color: var(--ink-2); }
-.tries button:hover { border-color: var(--d1); color: var(--d4); }
+.hero { padding: 72px 0 40px; }
+.hero h1 { font-family: var(--num); font-weight: 800; font-size: clamp(56px, 8.4vw, 116px); line-height: .92; margin: 0; letter-spacing: 0; color: var(--navy); max-width: 13ch; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero .lede { font-size: 19px; color: var(--ink-2); max-width: 560px; margin: 24px 0 28px; }
+.ask { display: flex; max-width: 640px; border: 2px solid var(--navy); }
+.ask input { flex: 1; min-width: 0; border: 0; padding: 16px 18px; font-size: 17px; outline: none; }
+.ask button { border: 0; background: var(--red); color: #fff; font-weight: 700; padding: 0 24px; cursor: pointer; }
+.ask button:hover { background: var(--red-2); }
+.ask:focus-within { outline: 3px solid #9db4c0; outline-offset: 2px; }
+.tries { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.tries button { background: none; border: 0; padding: 0; margin-left: 12px; color: var(--navy); font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.tries button:hover { text-decoration-color: var(--navy); }
 
-/* product preview */
-.preview { position: relative; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 0; box-shadow: 0 30px 70px -20px rgba(22,26,29,.22), 0 2px 6px rgba(22,26,29,.04); overflow: hidden; }
-.tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line-2); background: #f6f8f8; }
-.tab { flex: 1; border: 0; background: transparent; border-radius: 0; padding: 8px 10px; text-align: left; font-size: 12.5px; color: var(--muted); line-height: 1.3; position: relative; overflow: hidden; }
-.tab b { display: block; color: var(--ink-2); font-size: 13px; }
-.tab.on { background: #fff; box-shadow: 0 1px 3px rgba(22,26,29,.08); }
-.tab.on b { color: var(--ink); }
-.tab .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--d2); width: 0; }
-.tab.on .bar.run { animation: fill 6s linear forwards; }
-@keyframes fill { to { width: 100%; } }
-.pv { padding: 22px 22px 18px; }
-.pv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-.pv-title { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
-.pv-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.tiles { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; }
-.tile { border: 1px solid var(--line-2); border-radius: 0; padding: 12px 14px; }
-.tile .k { font-size: 11.5px; color: var(--muted); }
-.tile .v { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin-top: 2px; }
-.tile .s { font-size: 11.5px; color: var(--muted); }
-.range { margin: 18px 0 6px; }
-.range-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-.track { position: relative; height: 12px; background: var(--line-2); border-radius: 0; }
-.track .rband { position: absolute; top: 0; bottom: 0; background: var(--d2); border-radius: 0; transition: left .6s cubic-bezier(.2,.8,.2,1), width .6s cubic-bezier(.2,.8,.2,1); }
-.track .pin { position: absolute; top: -5px; width: 4px; height: 22px; margin-left: -2px; background: var(--d4); border-radius: 0; transition: left .6s cubic-bezier(.2,.8,.2,1); }
-.range-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-top: 7px; color: var(--ink-2); }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-.diff .scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 8px 0 6px; }
-.diff .scale span { height: 6px; border-radius: 0; background: var(--line); transition: background .4s; }
-.diff .word { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 7px; }
-.diff .word i { width: 9px; height: 9px; border-radius: 50%; }
-.trend .v2 { font-size: 20px; font-weight: 700; }
-.trend .s { font-size: 11.5px; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.chips span { font-size: 12px; background: var(--sel); color: var(--d4); padding: 3px 9px; border-radius: 0; font-weight: 500; }
-.pv-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-2); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
-.float { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 10px 13px; font-size: 12.5px; box-shadow: 0 14px 30px -12px rgba(22,26,29,.25); }
-.float b { display: block; font-size: 15px; }
-.f1 { left: -34px; bottom: 64px; animation: bob 6s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-8px); } }
-.fade { animation: fade .45s ease both; }
-@keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+/* the board: real answers, set like a departures board */
+.board { background: var(--navy); color: #fff; margin-top: 56px; border-left: 12px solid var(--red); }
+.board table { width: 100%; border-collapse: collapse; }
+.board th { text-align: left; font-size: 13px; font-weight: 600; color: var(--fog); padding: 18px 20px 10px; border-bottom: 1px solid rgba(255,255,255,.18); white-space: nowrap; }
+.board td { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: middle; }
+.board tbody tr { cursor: pointer; }
+.board tbody tr:hover td { background: rgba(255,255,255,.06); }
+.board .role b { display: block; font-size: 17px; }
+.board .role span { color: var(--fog); font-size: 14px; }
+.board td.n { font-size: 38px; line-height: 1; }
+.board td.rng { font-size: 26px; color: #dbe4ea; }
+.board .r { text-align: right; }
+.board .st { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap; }
+.board .st i { width: 10px; height: 10px; background: var(--red); }
+.board .go { color: var(--fog); font-size: 20px; }
+.board caption { caption-side: bottom; text-align: left; padding: 12px 20px 16px; font-size: 13px; color: var(--fog); }
 
-/* strip */
-.strip { border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); background: #f6f8f8; }
-.strip .wrap { display: flex; align-items: center; gap: 34px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; }
-.strip .lab { font-size: 13px; color: var(--muted); }
-.strip .names { display: flex; gap: 30px; flex-wrap: wrap; font-weight: 650; color: #96a5b0; letter-spacing: -.01em; }
+/* sections: a heading column and a content column, separated by rules */
+.sec { padding: 88px 0 0; }
+.sec > .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 48px; border-top: 2px solid var(--navy); padding-top: 22px; }
+.sec h2 { font-family: var(--num); font-weight: 800; font-size: 40px; line-height: 1; margin: 0; color: var(--navy); letter-spacing: 0; }
+.sec .side p { color: var(--muted); margin: 12px 0 0; }
 
-/* sections */
-section.s { padding: 96px 0; }
-.kicker { font-size: 13px; font-weight: 700; color: var(--d3); }
-h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.1; margin: 10px 0 14px; font-weight: 750; }
-.sub { color: var(--ink-2); font-size: 17px; max-width: 640px; margin: 0; }
-.grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
-.feat { border: 1px solid var(--line); border-radius: 0; padding: 26px; background: #fff; transition: border-color .2s, transform .2s, box-shadow .2s; }
-.feat:hover { border-color: #bfc8cf; transform: translateY(-2px); box-shadow: 0 16px 36px -18px rgba(22,26,29,.2); }
-.feat h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
-.feat p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
-.viz { margin-top: 20px; background: var(--canvas); border-radius: 0; padding: 16px; min-height: 120px; }
-.mini-cols { display: flex; align-items: flex-end; gap: 6px; height: 88px; }
-.mini-cols span { flex: 1; background: #bfc8cf; border-radius: 0; }
-.mini-cols span.hi { background: var(--d2); }
-.mini-row { display: grid; grid-template-columns: 110px 1fr 44px; gap: 10px; align-items: center; font-size: 12.5px; margin: 7px 0; }
-.mini-row .t { height: 8px; background: #dce1e5; border-radius: 0; overflow: hidden; }
-.mini-row .t i { display: block; height: 100%; background: var(--d2); border-radius: 0; }
-.mini-row .t i.dark { background: var(--d4); }
-.adtext { font-size: 13px; color: var(--ink-2); background: #fff; border: 1px dashed #bfc8cf; border-radius: 0; padding: 12px; }
-.adtext b { color: var(--ink); }
+/* what a brief answers: a numbered list, each with a real figure */
+.qs { list-style: none; margin: 0; padding: 0; }
+.qs li { display: grid; grid-template-columns: 56px 1fr 230px; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.qs li:first-child { padding-top: 4px; }
+.qs .no { font-family: var(--num); font-weight: 800; font-size: 28px; color: var(--red); }
+.qs h3 { margin: 0 0 4px; font-size: 20px; }
+.qs p { margin: 0; color: var(--ink-2); }
+.qs .fig { text-align: right; }
+.qs .fig b { display: block; font-family: var(--num); font-weight: 800; font-size: 34px; line-height: 1.05; color: var(--navy); }
+.qs .fig span { font-size: 13px; color: var(--muted); }
 
-/* receipts */
-.receipt { background: var(--canvas); }
-.receipt .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
-.claim { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 28px; box-shadow: 0 24px 50px -28px rgba(22,26,29,.25); }
-.claim p.big { font-size: 22px; line-height: 1.4; letter-spacing: -.01em; margin: 0 0 6px; }
-.claim .hot { background: var(--sel); color: var(--d4); border: 0; border-bottom: 2px dashed var(--d2); padding: 0 5px; border-radius: 0; font-weight: 700; font-size: inherit; }
-.claim .hot:hover, .claim .hot.on { background: var(--d4); color: #fff; border-color: var(--d4); }
-.claim .hint { font-size: 13px; color: var(--muted); }
-.ads { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; max-height: 0; overflow: hidden; transition: max-height .5s ease; }
-.ads.open { max-height: 420px; }
-.ads li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 0; font-size: 13.5px; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
-.ads.open li { opacity: 1; transform: none; }
-.ads li small { display: block; color: var(--muted); font-size: 12px; }
-.ads li .p { font-weight: 650; white-space: nowrap; }
-.checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
-.checks li { display: flex; gap: 12px; font-size: 15px; color: var(--ink-2); }
-.checks svg { flex: none; margin-top: 3px; }
+/* receipt */
+.receipt .claim { font-size: 26px; line-height: 1.35; margin: 0 0 8px; max-width: 30ch; }
+.hot { font-family: var(--num); font-weight: 800; font-size: 44px; line-height: 1; background: none; border: 0; border-bottom: 4px solid var(--red); color: var(--navy); padding: 0 2px; cursor: pointer; }
+.hot:hover, .hot.on { background: #f6e3e1; }
+.hint { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.ads { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: none; }
+.ads.open { display: block; }
+.ads li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ads li small { display: block; color: var(--muted); font-size: 13px; }
+.ads .p { font-family: var(--num); font-weight: 800; font-size: 22px; color: var(--navy); white-space: nowrap; }
+.ads li.more { color: var(--muted); font-size: 14px; }
+.rules { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.rules li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; color: var(--ink-2); }
+.rules b { display: block; color: var(--ink); margin-bottom: 4px; }
 
-/* uses */
-.uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
-.use { border-top: 2px solid var(--ink); padding-top: 18px; }
-.use .when { font-size: 13px; color: var(--muted); font-weight: 600; }
-.use h3 { margin: 6px 0 8px; font-size: 19px; letter-spacing: -.01em; }
-.use p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+/* sources */
+.src { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: 0; }
+.src div { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.src dt { font-weight: 700; }
+.src dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.countries { margin: 24px 0 0; color: var(--ink-2); font-size: 15px; }
+.countries b { color: var(--ink); }
 
-/* stats band */
-.band { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 0; margin-top: 56px; }
-.band div { padding: 26px 24px; border-left: 1px solid var(--line); }
-.band div:first-child { border-left: 0; }
-.band b { display: block; font-size: 34px; letter-spacing: -.03em; font-weight: 750; }
-.band span { font-size: 13.5px; color: var(--muted); }
+/* faq: answers visible, no accordion */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.faq h3 { margin: 0 0 6px; font-size: 17px; }
+.faq p { margin: 0; color: var(--ink-2); font-size: 15px; }
 
-/* coverage */
-.cov { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.cov span { border: 1px solid var(--line); border-radius: 0; padding: 6px 13px; font-size: 13.5px; background: #fff; }
-.cov span.plus { border-color: var(--d1); background: var(--sel); color: var(--d4); }
-.legend { font-size: 13px; color: var(--muted); margin-top: 14px; }
+/* end */
+.end { margin-top: 96px; background: var(--canvas); border-top: 2px solid var(--navy); }
+.end .wrap { padding-top: 48px; padding-bottom: 32px; }
+.end h2 { font-family: var(--num); font-weight: 800; font-size: 48px; margin: 0 0 18px; color: var(--navy); letter-spacing: 0; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
-/* faq */
-.faq { max-width: 820px; margin-top: 36px; }
-.faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
-.faq summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 16.5px; padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-weight: 400; font-size: 22px; line-height: 1; color: var(--muted); transition: transform .2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; max-width: 720px; }
-
-/* final cta */
-.final { background: #1f3a4d; color: #fff; border-radius: 0; padding: 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
-.final::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #d6342b; }
-.final h2 { color: #fff; margin: 0 0 10px; }
-.final p { color: #bfc8cf; margin: 0; font-size: 16.5px; }
-.final .ask { box-shadow: none; position: relative; }
-footer { padding: 44px 0 56px; color: var(--muted); font-size: 13.5px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
-
-@media (max-width: 960px) {
-  .hero .wrap, .receipt .wrap, .final { grid-template-columns: 1fr; }
-  .links { display: none; }
-  .f1 { display: none; }
-  .uses, .grid4 { grid-template-columns: 1fr; }
-  .band { grid-template-columns: 1fr 1fr; }
-  .band div:nth-child(3) { border-left: 0; }
-  .band div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .final { padding: 36px 24px; }
-  section.s { padding: 72px 0; }
-}
-@media (max-width: 520px) {
-  .wrap { padding: 0 18px; }
-  .tiles { grid-template-columns: 1fr 1fr; }
-  .tiles .tile:first-child { grid-column: 1 / -1; }
-  .ask { flex-direction: column; }
-  .ask .btn { justify-content: center; }
-  .tab small { display: none; }
-  .nav .cta .long { display: none; }
-  .nav .cta .short { display: inline; }
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding-top: 44px; }
+  .sec > .wrap { grid-template-columns: 1fr; gap: 20px; }
+  .qs li { grid-template-columns: 40px 1fr; }
+  .qs .fig { grid-column: 2; text-align: left; }
+  .rules, .src, .faq { grid-template-columns: 1fr; }
+  .board { border-left-width: 6px; }
+  .board thead { display: none; }
+  .board tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .board td { border: 0; padding: 4px 0; }
+  .board td.role { grid-column: 1 / -1; }
+  .board td[data-l]::before { content: attr(data-l); display: block; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 12px; color: var(--fog); margin-bottom: 4px; }
+  .board td.n { font-size: 30px; }
+  .board td.rng { font-size: 21px; white-space: nowrap; }
+  .board .r { text-align: left; }
+  .board td.go { display: none; }
+  .ask button { padding: 0 14px; }
 }
 </style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="20" width="7" height="10"/><rect x="12" y="14" width="7" height="16"/><rect x="22" y="8" width="7" height="22"/><rect x="22" y="1" width="2" height="7"/><path d="M24 1h7l-2.4 3L31 7h-7z" fill="#d6342b"/></svg></span>Talent Market Scout</a>
-    <div class="links">
-      <a href="#product">Product</a>
-      <a href="#proof">Why trust it</a>
-      <a href="#coverage">Coverage</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="btn dark cta" href="/dashboard"><span class="long">Open the dashboard</span><span class="short">Dashboard</span> <span aria-hidden="true">→</span></a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><i></i>Hiring market intelligence from live job ads</span>
-      <h1>Know what the market pays <em>before</em> you post the job.</h1>
-      <p class="lede">Type a role and a city. Get the pay range, the skills to lead with, who you are competing with and how hard the hire will be. Every number links to the job ads behind it.</p>
-      <form class="ask" id="askTop" autocomplete="off">
-        <input name="q" placeholder="e.g. Data Analyst, Manchester" aria-label="Role and city" required maxlength="120">
-        <button class="btn go" type="submit">Get the market brief</button>
-      </form>
-      <div class="tries">Try:
-        <button type="button" data-try="Software Engineer, Austin, TX">Software Engineer, Austin</button>
-        <button type="button" data-try="Registered Nurse, Seattle">Registered Nurse, Seattle</button>
-        <button type="button" data-try="Data Analyst, Bangalore">Data Analyst, Bangalore</button>
-      </div>
-    </div>
-
-    <div class="preview" aria-label="Example market briefs">
-      <div class="card">
-        <div class="tabs" role="tablist" id="tabs"></div>
-        <div class="pv" id="pv"></div>
-      </div>
-      <div class="float f1"><span style="color:var(--muted)">Ads that show pay</span><b class="num" id="fShow">28%</b></div>
-    </div>
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="20" width="7" height="10"/><rect x="12" y="14" width="7" height="16"/><rect x="22" y="8" width="7" height="22"/><rect x="22" y="1" width="2" height="7"/><path d="M24 1h7l-2.4 3L31 7h-7z" fill="#d6342b"/></svg>Talent Market Scout</a>
+    <a class="dash" href="/dashboard">Open the dashboard</a>
   </div>
 </header>
 
-<div class="strip">
+<section class="hero">
   <div class="wrap">
-    <span class="lab">Built on live job ads and public labour-market data from</span>
-    <div class="names"><span>Adzuna</span><span>Reed</span><span>Jooble</span><span>Indeed Hiring Lab</span><span>US BLS</span><span>O*NET</span></div>
-  </div>
-</div>
-
-<section class="s" id="product">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">What you get</div>
-      <h2>One page that answers the four questions every client asks.</h2>
-      <p class="sub">A market dashboard you can walk a hiring manager through in five minutes, then share as a link, a PDF or a document.</p>
+    <h1>Know the going rate <em>before</em> you post the job.</h1>
+    <p class="lede">Type a role and a city. You get the pay range, who you are competing with and how hard the hire will be, read from this month's job ads. Every number opens the ads behind it.</p>
+    <form class="ask" id="askTop" autocomplete="off">
+      <input name="q" placeholder="Role and city, e.g. Data Analyst, Manchester" aria-label="Role and city" required maxlength="120">
+      <button type="submit">Get the brief</button>
+    </form>
+    <div class="tries">Try
+      <button type="button" data-try="Software Engineer, Austin, TX">Software Engineer, Austin</button>
+      <button type="button" data-try="Registered Nurse, Seattle">Registered Nurse, Seattle</button>
+      <button type="button" data-try="Data Analyst, Bangalore">Data Analyst, Bangalore</button>
     </div>
-    <div class="grid4">
-      <article class="feat reveal">
-        <h3>What to pay</h3>
-        <p>The typical offer, the range most ads sit in, pay by seniority, and the companies paying the most.</p>
-        <div class="viz">
-          <div class="mini-cols" aria-hidden="true"><span style="height:18%"></span><span style="height:34%"></span><span style="height:62%" class="hi"></span><span style="height:88%" class="hi"></span><span style="height:70%" class="hi"></span><span style="height:40%"></span><span style="height:22%"></span><span style="height:10%"></span></div>
-          <div style="font-size:12.5px;color:var(--muted);margin-top:8px">Most Software Engineer offers in Austin: <b style="color:var(--ink)">$152k – $190k</b></div>
-        </div>
-      </article>
-      <article class="feat reveal">
-        <h3>How hard the hire is</h3>
-        <p>Easy, competitive or hard to fill, with the plain reasons: competition, fresh demand, re-posted ads and where the market is heading.</p>
-        <div class="viz">
-          <div class="mini-row"><span>New ads this week</span><span class="t"><i style="width:71%"></i></span><b>71%</b></div>
-          <div class="mini-row"><span>Demand vs last year</span><span class="t"><i style="width:62%"></i></span><b>+23%</b></div>
-          <div class="mini-row"><span>Companies hiring</span><span class="t"><i class="dark" style="width:80%"></i></span><b>73</b></div>
-        </div>
-      </article>
-      <article class="feat reveal">
-        <h3>Who you are up against</h3>
-        <p>Every company hiring for the role, how many ads each has open, and how crowded the market is.</p>
-        <div class="viz">
-          <div class="mini-row"><span>Oracle</span><span class="t"><i class="dark" style="width:100%"></i></span><b>18</b></div>
-          <div class="mini-row"><span>Visa</span><span class="t"><i style="width:67%"></i></span><b>12</b></div>
-          <div class="mini-row"><span>Amazon</span><span class="t"><i style="width:39%"></i></span><b>7</b></div>
-          <div class="mini-row"><span>Apple</span><span class="t"><i style="width:39%"></i></span><b>7</b></div>
-        </div>
-      </article>
-      <article class="feat reveal">
-        <h3>What to write</h3>
-        <p>The title candidates actually search for, the skills to put first, a salary band to post and a ready opening line.</p>
-        <div class="viz"><div class="adtext"><b>Software Engineer, Austin, TX.</b> Pay: $152k to $190k a year. You will work with Java, Python and machine learning.</div></div>
-      </article>
+
+    <div class="board" aria-label="Three real briefs">
+      <table>
+        <thead><tr><th>Role</th><th class="r">Typical pay</th><th class="r">Most offers</th><th class="r">Job ads</th><th class="r">Companies</th><th>Hiring</th><th></th></tr></thead>
+        <tbody>
+          <tr data-q="Software Engineer, Austin, TX"><td class="role"><b>Software Engineer</b><span>Austin, TX</span></td><td class="n r" data-l="Typical pay">$168k</td><td class="n rng r" data-l="Most offers">$130k – $185k</td><td class="n r" data-l="Job ads">259</td><td class="n r" data-l="Companies">125</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
+          <tr data-q="Data Analyst, Manchester"><td class="role"><b>Data Analyst</b><span>Manchester</span></td><td class="n r" data-l="Typical pay">£42k</td><td class="n rng r" data-l="Most offers">£39k – £54k</td><td class="n r" data-l="Job ads">45</td><td class="n r" data-l="Companies">33</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
+          <tr data-q="Data Analyst, Bangalore"><td class="role"><b>Data Analyst</b><span>Bangalore</span></td><td class="n r" data-l="Typical pay">₹12.8L</td><td class="n rng r" data-l="Most offers">₹11.0L – ₹15.6L</td><td class="n r" data-l="Job ads">60</td><td class="n r" data-l="Companies">52</td><td data-l="Hiring"><span class="st"><i></i>Hard to fill</span></td><td class="go r" aria-hidden="true">→</td></tr>
+        </tbody>
+        <caption>Real briefs run on live job ads, 12 December 2026. Pick a row to run it again now.</caption>
+      </table>
     </div>
   </div>
 </section>
 
-<section class="s receipt" id="proof">
+<section class="sec">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">Why trust it</div>
-      <h2>Every number has a receipt.</h2>
-      <p class="sub">Clients push back on numbers they cannot check. So every figure in a brief opens the real job ads it came from, with the employer, the date and the pay as posted.</p>
-      <ul class="checks">
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8eef2"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#1f3a4d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Salary estimates made up by job sites are left out. Only pay that employers posted counts.</li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8eef2"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#1f3a4d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>The same ad on two job sites is counted once.</li>
-        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#e8eef2"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#1f3a4d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Each finding says how sure it is, and thin data is flagged, not hidden.</li>
-      </ul>
-    </div>
-    <div class="claim reveal">
-      <p class="big">Software engineers in Austin are typically offered <button class="hot num" id="hot" aria-expanded="false" aria-controls="ads">$169k</button> a year.</p>
+    <div class="side"><h2>What a brief answers</h2><p>One page a recruiter can walk a hiring manager through in five minutes, then share as a link, a PDF or slides.</p></div>
+    <ol class="qs">
+      <li><span class="no">01</span><div><h3>What should we pay?</h3><p>The typical offer, the range most ads sit in, pay by level, and a check of your budget against every offer.</p></div><div class="fig"><b>$130k – $185k</b><span>Software Engineer, Austin</span></div></li>
+      <li><span class="no">02</span><div><h3>How hard is this hire?</h3><p>Easy, competitive or hard to fill, with the plain reasons: competition, fresh demand, re-posted ads, the trend.</p></div><div class="fig"><b>66%</b><span>of Austin ads went up this week</span></div></li>
+      <li><span class="no">03</span><div><h3>Who are we up against?</h3><p>Every company hiring for the role, how many ads each has open, and who pays the most.</p></div><div class="fig"><b>52 companies</b><span>hiring data analysts in Bangalore</span></div></li>
+      <li><span class="no">04</span><div><h3>What should the ad say?</h3><p>The title candidates search for, the skills worth naming, a salary to post and a full draft job ad.</p></div><div class="fig"><b>10%</b><span>of Bangalore ads show pay: yours can stand out</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec receipt">
+  <div class="wrap">
+    <div class="side"><h2>Every number has a receipt</h2><p>Clients push back on numbers they cannot check. So each figure opens the job ads it came from.</p></div>
+    <div>
+      <p class="claim">Data analysts in Manchester are typically offered <button class="hot" id="hot" aria-expanded="false" aria-controls="ads">£42k</button> a year.</p>
       <div class="hint" id="hint">Click the number to see the job ads behind it.</div>
       <ul class="ads" id="ads">
-        <li><span>Senior Software Engineer for Infrastructure<small>Dell Technologies · Austin, TX</small></span><span class="p num">$123k – $169k</span></li>
-        <li><span>Senior Embedded Software Engineer<small>Russ Hadick &amp; Associates · Austin, TX</small></span><span class="p num">$130k – $190k</span></li>
-        <li><span>Software Verification Engineer<small>NVIDIA · Austin, TX</small></span><span class="p num">$120k – $247k</span></li>
-        <li><span>Senior Software Engineer (.NET C# and SQL)<small>Fathom Management · Austin, TX</small></span><span class="p num">$110k – $120k</span></li>
-        <li style="justify-content:center;color:var(--muted);border-style:dashed">+ 37 more job ads that show a salary</li>
+        <li><span>Data Analyst<small>Jacobs · Manchester</small></span><span class="p">£44k</span></li>
+        <li><span>Data Analyst<small>Department for Work and Pensions · Manchester</small></span><span class="p">£42k</span></li>
+        <li><span>Risk Data Analyst<small>First Central Services · Manchester</small></span><span class="p">£42k</span></li>
+        <li><span>Data Analyst<small>WEX · Manchester</small></span><span class="p">£39k – £44k</span></li>
+        <li class="more">and 23 more ads that show a salary</li>
+      </ul>
+      <ul class="rules">
+        <li><b>Posted pay only</b>Salary guesses made by job sites are left out.</li>
+        <li><b>Counted once</b>The same ad on two job sites counts as one.</li>
+        <li><b>Thin data flagged</b>Each finding says how many ads it rests on.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="s">
+<section class="sec">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">Where it helps</div>
-      <h2>Built for the conversations that decide a hire.</h2>
-    </div>
-    <div class="uses">
-      <div class="use reveal"><div class="when">Before the intake call</div><h3>Walk in with the market.</h3><p>Know the going rate, the must-have skills and the competition before the hiring manager tells you what they want.</p></div>
-      <div class="use reveal"><div class="when">When the budget is too low</div><h3>Show, don't argue.</h3><p>Put the pay range and the employers outbidding you in front of the client. Every number opens the ads behind it.</p></div>
-      <div class="use reveal"><div class="when">When the role will not fill</div><h3>Find out why.</h3><p>See if the market is hot, if competitors keep re-posting, and whether the title or the ask is out of line.</p></div>
-    </div>
-    <div class="band reveal">
-      <div><b class="num" data-count="19">19</b><span>countries with live job ads</span></div>
-      <div><b class="num" data-count="10">10</b><span>job boards and public data sources</span></div>
-      <div><b class="num">100%</b><span>of numbers link to their source</span></div>
-      <div><b>Minutes</b><span>from question to shareable brief</span></div>
+    <div class="side"><h2>Where the numbers come from</h2><p>Each brief lists exactly which of these it used.</p></div>
+    <div>
+      <dl class="src">
+        <div><dt>Adzuna</dt><dd>Job ads from many sites in 19 countries</dd></div>
+        <div><dt>Reed</dt><dd>UK job ads, with how many people applied</dd></div>
+        <div><dt>Jooble</dt><dd>Job ads from many more sites</dd></div>
+        <div><dt>Indeed Hiring Lab</dt><dd>How many job ads there are compared with 2020</dd></div>
+        <div><dt>US Bureau of Labor Statistics</dt><dd>Official pay by city, released each year</dd></div>
+        <div><dt>O*NET</dt><dd>The tools US employers ask for in each job</dd></div>
+      </dl>
+      <p class="countries"><b>Live job ads in 19 countries:</b> United States, United Kingdom, Canada, Australia, Germany, France, Spain, Italy, Netherlands, India, Singapore, New Zealand, Belgium, Austria, Switzerland, Poland, Brazil, Mexico and South Africa.</p>
     </div>
   </div>
 </section>
 
-<section class="s" id="coverage" style="padding-top:24px">
+<section class="sec">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kicker">Coverage</div>
-      <h2>Live job ads in 19 countries.</h2>
-      <p class="sub">Highlighted countries also get the long-term trend of job ads, and the United States adds official pay by city.</p>
-    </div>
-    <div class="cov reveal">
-      <span class="plus">United States</span><span class="plus">United Kingdom</span><span class="plus">Canada</span><span class="plus">Australia</span><span class="plus">Germany</span><span class="plus">France</span><span class="plus">Spain</span><span class="plus">Italy</span><span class="plus">Netherlands</span>
-      <span>India</span><span>Singapore</span><span>New Zealand</span><span>Belgium</span><span>Austria</span><span>Switzerland</span><span>Poland</span><span>Brazil</span><span>Mexico</span><span>South Africa</span>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="faq" style="padding-top:24px">
-  <div class="wrap">
-    <div class="kicker">FAQ</div>
-    <h2>Questions recruiters ask.</h2>
+    <div class="side"><h2>Questions recruiters ask</h2></div>
     <div class="faq">
-      <details><summary>Where does the data come from?</summary><p>Job ads posted in the last 30 days on major job boards (Adzuna, Reed, Jooble and others), plus public data: the Indeed Hiring Lab job ads index, and in the US the Bureau of Labor Statistics and O*NET. Each brief lists exactly which sources it used.</p></details>
-      <details><summary>How current is it?</summary><p>Each brief reads the job ads at the moment you ask, so it reflects the market this month, not last year's salary survey. Official US pay figures are released yearly and are marked with their year.</p></details>
-      <details><summary>Can I share it with a client or hiring manager?</summary><p>Yes. Every brief has its own link, a presentation mode, print to PDF and a document download.</p></details>
-      <details><summary>What if there are very few ads for the role?</summary><p>The search widens step by step (nearby area, similar titles), and the brief says clearly when the evidence is thin, so you never present a weak number as a strong one.</p></details>
-      <details><summary>Does it tell me how many candidates are out there?</summary><p>Mostly not: job ads show demand, not the number of people looking. Where a source reports it, the brief adds how many people applied, and for software roles a rough count of local developers. The brief always says which is which.</p></details>
+      <div><h3>How current is it?</h3><p>Each brief reads the job ads when you ask, so it shows this month's market, not last year's salary survey. Official US pay is yearly and marked with its year.</p></div>
+      <div><h3>Can I share it with a client?</h3><p>Yes. Every brief has its own link, a slide mode and a PDF. Add your own budget to see where it lands among real offers.</p></div>
+      <div><h3>What if there are very few ads?</h3><p>The search widens step by step (nearby area, similar titles), and the brief says plainly when the evidence is thin.</p></div>
+      <div><h3>Does it count candidates?</h3><p>Mostly not: job ads show demand, not how many people are looking. Where a source reports applicants, the brief adds it and says so.</p></div>
     </div>
   </div>
 </section>
 
-<section style="padding: 24px 0 40px">
+<footer class="end">
   <div class="wrap">
-    <div class="final reveal">
-      <div><h2>Get your first market brief.</h2><p>Type the role and the city. No setup, no spreadsheet.</p></div>
-      <form class="ask" id="askBottom" autocomplete="off">
-        <input name="q" placeholder="e.g. Registered Nurse, Seattle" aria-label="Role and city" required maxlength="120">
-        <button class="btn go" type="submit">Get the brief</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Talent Market Scout</span>
-    <span>Example figures from briefs run on live job ads, 12 December 2026.</span>
-    <a href="/dashboard">Open the dashboard →</a>
+    <h2>Try it with your next role.</h2>
+    <form class="ask" id="askBottom" autocomplete="off">
+      <input name="q" placeholder="Role and city, e.g. Registered Nurse, Seattle" aria-label="Role and city" required maxlength="120">
+      <button type="submit">Get the brief</button>
+    </form>
+    <div class="foot"><span>© 2026 Talent Market Scout</span><span>Figures on this page come from briefs run on live job ads, 12 December 2026.</span></div>
   </div>
 </footer>
 
 <script>
-// Real figures from three briefs run on live job ads on 12 Dec 2026.
-const EX = [
-  { tab: "Software Engineer", city: "Austin, TX", ads: 145, cos: 73, pay: 169, cur: "$", unit: "k", lo: 152, hi: 190, min: 80, max: 260,
-    diff: "Hard to fill", dc: "var(--bad)", step: 3, trend: "+23%", trendTxt: "Software job ads in the US vs a year ago",
-    skills: ["Java", "Python", "Machine learning"], show: "28%", off: "+26%", src: "Adzuna" },
-  { tab: "Data Analyst", city: "Manchester", ads: 32, cos: 25, pay: 50, cur: "£", unit: "k", lo: 40, hi: 68, min: 20, max: 120,
-    diff: "Competitive", dc: "var(--warn)", step: 2, trend: "−13%", trendTxt: "Data job ads in the UK vs a year ago",
-    skills: ["Data visualisation", "Python", "SAP"], show: "53%", off: "67", offLbl: "people apply per ad", src: "Adzuna, Reed" },
-  { tab: "Data Analyst", city: "Bangalore", ads: 80, cos: 68, pay: 14.5, cur: "₹", unit: "L", lo: 11.0, hi: 19.2, min: 5, max: 30,
-    diff: "Competitive", dc: "var(--warn)", step: 2, trend: "68", trendTxt: "companies hiring right now", trendNum: true,
-    skills: ["SQL", "Data visualisation", "Python"], show: "9%", off: "80", offLbl: "live job ads", src: "Adzuna" },
-];
-let cur = 0, timer = null, userPicked = false;
 const $ = (id) => document.getElementById(id);
-const fmt = (e, v) => `${e.cur}${e.unit === "L" ? v.toFixed(1) : Math.round(v)}${e.unit}`;
-
-function tabs() {
-  $("tabs").innerHTML = EX.map((e, i) => `<button class="tab ${i === cur ? "on" : ""}" role="tab" aria-selected="${i === cur}" data-i="${i}"><b>${e.tab}</b><small>${e.city}</small><span class="bar ${i === cur && !userPicked ? "run" : ""}"></span></button>`).join("");
-  $("tabs").querySelectorAll(".tab").forEach((t) => (t.onclick = () => { userPicked = true; clearInterval(timer); show(+t.dataset.i); }));
-}
-function countUp(el, to, e, ms = 700) {
-  const t0 = performance.now();
-  const step = (t) => { const k = Math.min(1, (t - t0) / ms), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = e ? fmt(e, v) : Math.round(v); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-function show(i) {
-  cur = i; tabs();
-  const e = EX[i], pos = (v) => ((v - e.min) / (e.max - e.min)) * 100;
-  $("pv").innerHTML = `<div class="fade">
-    <div class="pv-head"><div class="pv-title">${e.tab} · ${e.city}</div><div class="pv-meta">Live job ads · ${e.src}</div></div>
-    <div class="tiles">
-      <div class="tile"><div class="k">Typical yearly pay</div><div class="v num" id="vPay">${fmt(e, 0)}</div><div class="s">from ads that show pay</div></div>
-      <div class="tile"><div class="k">Open job ads</div><div class="v num" id="vAds">0</div><div class="s">last 30 days</div></div>
-      <div class="tile"><div class="k">Companies hiring</div><div class="v num" id="vCos">0</div><div class="s">competing for people</div></div>
-    </div>
-    <div class="range"><div class="range-top"><span>Where most offers sit</span><span class="num">${fmt(e, e.lo)} – ${fmt(e, e.hi)}</span></div>
-      <div class="track"><span class="rband" style="left:${pos(e.lo)}%;width:${pos(e.hi) - pos(e.lo)}%"></span><span class="pin" style="left:${pos(e.pay)}%"></span></div>
-      <div class="range-lbl num"><span>${fmt(e, e.min)}</span><span>${fmt(e, e.max)}</span></div></div>
-    <div class="duo">
-      <div class="tile diff"><div class="k">How hard is the hire?</div><div class="scale">${[1, 2, 3].map((s) => `<span style="${s <= e.step ? `background:${e.dc}` : ""}"></span>`).join("")}</div><div class="word"><i style="background:${e.dc}"></i>${e.diff}</div></div>
-      <div class="tile trend"><div class="k">${e.trendNum ? "Competition" : "Market trend"}</div><div class="v2 num">${e.trend}</div><div class="s">${e.trendTxt}</div></div>
-    </div>
-    <div class="tile" style="margin-top:10px"><div class="k">Lead the job ad with</div><div class="chips">${e.skills.map((s) => `<span>${s}</span>`).join("")}</div></div>
-    <div class="pv-foot"><span>Example brief · 12 Dec 2026</span><a href="/dashboard?q=${encodeURIComponent(e.tab + ", " + e.city)}" style="color:var(--d3);font-weight:600;text-decoration:none">Run it live →</a></div>
-  </div>`;
-  countUp($("vPay"), e.pay, e); countUp($("vAds"), e.ads); countUp($("vCos"), e.cos);
-  $("fShow").textContent = e.show;
-}
-show(0);
-timer = setInterval(() => { if (!userPicked) show((cur + 1) % EX.length); }, 6000);
-
-// ask boxes go straight to a brief
 const go = (q) => { location.href = "/dashboard?q=" + encodeURIComponent(q.trim()); };
 ["askTop", "askBottom"].forEach((id) => ($(id).onsubmit = (ev) => { ev.preventDefault(); const q = ev.target.q.value; if (q.trim()) go(q); }));
 document.querySelectorAll("[data-try]").forEach((b) => (b.onclick = () => { const inp = $("askTop").q; inp.value = b.dataset.try; inp.focus(); }));
-
-// receipts demo
+document.querySelectorAll(".board tbody tr").forEach((tr) => (tr.onclick = () => go(tr.dataset.q)));
 $("hot").onclick = () => {
   const open = $("ads").classList.toggle("open");
   $("hot").classList.toggle("on", open);
   $("hot").setAttribute("aria-expanded", open);
-  $("hint").textContent = open ? "41 job ads show a salary. These are four of them." : "Click the number to see the job ads behind it.";
-  $("ads").querySelectorAll("li").forEach((li, k) => (li.style.transitionDelay = open ? `${k * 70}ms` : "0ms"));
+  $("hint").textContent = open ? "27 of the 45 job ads show a salary. Here are four." : "Click the number to see the job ads behind it.";
 };
-
-// nav border + reveal on scroll
-addEventListener("scroll", () => $("nav").classList.toggle("scrolled", scrollY > 8), { passive: true });
-const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 </script>
 </body>
 </html>
