@@ -744,7 +744,8 @@ function renderBrief() {
 // ------------------------------------------------------------------ side menu: jump to a part of the dashboard
 function renderNav() {
   const nav = $("sectionNav");
-  const items = NAV.filter(([id]) => $(id));
+  const shown = (el) => el && el.getClientRects().length > 0; // skip sections hidden in this view (e.g. internal ones)
+  const items = NAV.filter(([id]) => shown($(id)));
   nav.innerHTML = `<div class="nav-title">This brief</div><div class="sections">${items.map(([id, label, d]) => `<a href="#${id}" data-sec="${id}">${I(d)}${esc(label)}</a>`).join("")}</div>`;
   nav.querySelectorAll("a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); const t = $(a.dataset.sec); if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
   spy();
@@ -753,7 +754,7 @@ function spy() {
   const links = [...$("sectionNav").querySelectorAll("a")];
   if (!links.length) return;
   let cur = links[0];
-  for (const a of links) { const el = $(a.dataset.sec); if (el && el.getBoundingClientRect().top < 140) cur = a; }
+  for (const a of links) { const el = $(a.dataset.sec); if (el && el.getClientRects().length && el.getBoundingClientRect().top < 140) cur = a; }
   links.forEach((a) => a.classList.toggle("on", a === cur));
 }
 window.addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
