@@ -126,7 +126,11 @@ def actions(stats: MarketStats) -> list[Action]:
             line += f" For a {lvl.replace('mid', 'mid-level')} hire, ads typically pay {lp.display}."
         out.append(Action(text=line, stat_ids=["pay_p25", "pay_p75", "pay_median"] + ([lp.id] if lp and lp.n >= 10 else [])))
     else:
-        out.append(Action(text=f"Agree the salary with the client using other sources: only {S['pay_disclosed_share'].display} of competing ads show a salary.", stat_ids=["pay_disclosed_share"]))
+        if not pay.n_disclosed:  # "only 0%" reads oddly; say it plainly
+            hint = "no matching job ads to compare with" if not stats.relevant else "no competing ads show a salary"
+            out.append(Action(text=f"Agree the salary with the client using other sources: {hint}.", stat_ids=[]))
+        else:
+            out.append(Action(text=f"Agree the salary with the client using other sources: only {S['pay_disclosed_share'].display} of competing ads show a salary.", stat_ids=["pay_disclosed_share"]))
     if stats.relevant and pay.share_disclosed < 0.5:
         out.append(Action(text=f"Put the salary in the job ad. Only {S['pay_disclosed_share'].display} of competing ads do, so yours will stand out.", stat_ids=["pay_disclosed_share"]))
     top = lead_skills(stats)[:3]
@@ -341,7 +345,7 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     if n == 0:
         summary = (f"No matching job ads were found for {role} in {place} in the last {S['window_days'].display}, so there is no local "
                    "evidence on pay, skills or demand. The wider market figures below are the best available guide.")
-        reason = "Very little local evidence; " + (reason[0].lower() + reason[1:] if reason else "no strong signals either way")
+        reason = "Very little local evidence, so treat this rating as a rough guess; " + (reason[0].lower() + reason[1:] if reason else "no strong signals either way")
     else:
         summary = None
     return BriefDraft(
@@ -583,7 +587,8 @@ def _one_minute(b: MarketBrief) -> list[str]:
         out.append(f"- **What to pay:** typically {S['pay_median'].display} a year; most offers sit between {S['pay_p25'].display} and {S['pay_p75'].display}.")
     else:
         out.append("- **What to pay:** too few job ads show a salary to set a range; agree it with the client.")
-    comp = f"- **Competition:** {S['relevant_postings'].display} open job ads from {S['distinct_employers'].display} companies"
+    comp = (f"- **Competition:** {S['relevant_postings'].display} open job ads from {S['distinct_employers'].display} companies"
+            if b.run_notes.postings_relevant else "- **Competition:** no matching job ads, so no competing employers to list")
     ag = S.get("agency_share")
     if ag and (ag.value or 0) > 0:
         comp += f" ({ag.display} of ads are from recruitment agencies)"
@@ -641,7 +646,7 @@ def to_markdown(b: MarketBrief, view: str = "internal", client: str | None = Non
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]
     L += ["## Key findings", ""]
     for i in b.insights:
-        basis = f"based on {i.n} job ads" if i.n else "based on public data"
+        basis = f"based on {i.n} job {'ad' if i.n == 1 else 'ads'}" if i.n else "based on public data"
         L += [f"**{i.headline}** · _{i.confidence} confidence, {basis}_  ", f"{i.claim}  ", f"→ {i.so_what}", ""]
     L += _competitors(b)
     L += _market_shape(b)

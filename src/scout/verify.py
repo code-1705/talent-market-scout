@@ -58,6 +58,9 @@ def check_text(text: str, allowed: list[float], where: str) -> list[str]:
             continue
         if v in (this_year, this_year - 1, this_year + 1):
             continue
+        if 2000 <= v <= this_year and float(v).is_integer() and re.search(
+            r"\b(?:since|in|from|before|after|of|early|late|mid|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)[\s-]+" + re.escape(raw) + r"\b", text, re.I):
+            continue  # a calendar year such as "since 2020" (the Hiring Lab trend starts there), not a market figure
         if re.search(re.escape(raw) + r"[\s-]*(?:months?|weeks?|days?|years? ago)\b", text) and v <= 24:
             continue  # a time span such as "12 months" or "3 months", not a market figure
         if not _matches(v, allowed):

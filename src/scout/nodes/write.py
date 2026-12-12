@@ -34,6 +34,8 @@ def _stats_table(state: ScoutState) -> str:
 def write_brief(state: ScoutState) -> dict:
     attempts = state.get("brief_attempts", 0) + 1
     req, stats = state["request"], state["stats"]
+    if stats.relevant == 0:  # no matching ads: nothing for the model to read, and the rules say it plainly
+        return {"draft": template_draft(stats, req), "brief_attempts": attempts}
     user = _stats_table(state)
     issues = state.get("verify_issues") or []
     if issues:
@@ -94,6 +96,8 @@ def finalize(state: ScoutState) -> dict:
         verifier = f"LLM draft failed {state.get('brief_attempts', 0)} times ({len(issues)} issues: {'; '.join(issues[:3])}); deterministic template used" + (f"; template issues: {leftover}" if leftover else "")
     elif llm.is_stub():
         verifier = "passed (offline template brief)"
+    elif stats.relevant == 0:
+        verifier = "passed: no matching ads, so the brief was written by rules (nothing for the model to read)"
     notes = RunNotes(
         questions_asked=state.get("qa_log", []),
         assumptions=state.get("assumptions", []),

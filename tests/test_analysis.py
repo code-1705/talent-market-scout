@@ -252,6 +252,10 @@ def test_zero_ads_template_reads_honestly():
     assert d.insights[0].headline == "No matching job ads found"
     assert all(s.points == 0 for s in st.outlook_signals if s.name == "New job ads")
     assert verify_draft(d, st) == []
+    assert "rough guess" in d.outlook_reason
+    from scout.brief import actions
+    acts = [a.text for a in actions(st)]
+    assert not any("only 0" in a for a in acts), acts  # say "no matching job ads", not "only 0%"
     assert _tidy("down −7.1% and up +6%, a change of +0.2%") == "down 7.1% and up 6%, a change of +0.2%"
 
 
@@ -260,6 +264,8 @@ def test_verifier_allows_time_spans_and_outlook_signal_numbers():
 
     assert check_text("Job ads are down over the past 12 months and up in the last 3 months.", [], "x") == []
     assert check_text("Pay rose 12 percent.", [], "x") != []
+    assert check_text("Job ads are below their level in February 2020 and since 2020.", [], "x") == []  # calendar years
+    assert check_text("There are 2020 job ads.", [], "x") != []  # a count that happens to look like a year
     st = compute_stats([P(i, company=f"Co{i}", location="Austin", created="2026-12-05") for i in range(20)], 20,
                        [PostingFacts(posting_id=str(i), seniority="senior" if i < 15 else "mid") for i in range(20)], "us", 30, today=date(2026, 12, 12))
     sig = next(s for s in st.outlook_signals if s.name == "Experience asked for")
@@ -276,3 +282,18 @@ def test_verifier_rejects_zero_counts_in_words():
     assert pat.search("We found 0 matching job ads") and pat.search("0% of job ads show a salary") and pat.search("only 0 ads")
     assert not pat.search("10% of ads") and not pat.search("100 job ads") and not pat.search("2.0 ads")
     assert "write 'no ads'" in src
+
+
+def test_no_ads_brief_skips_the_model(monkeypatch):
+    """With no matching ads the writer uses the rules brief and never calls the model."""
+    from scout import llm
+    from scout.nodes import write
+    from scout.schemas import HiringRequest
+
+    def boom(*a, **k):
+        raise AssertionError("model called")
+
+    monkeypatch.setattr(llm, "structured", boom)
+    st = compute_stats([], 1, [], "gb", 60, today=date(2026, 12, 12))
+    out = write.write_brief({"request": HiringRequest(role="Underwater Welder", location="Aberdeen", country="gb"), "stats": st})
+    assert out["draft"].summary.startswith("No matching job ads")
