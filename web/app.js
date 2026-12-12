@@ -825,16 +825,30 @@ function deckSlides() {
     const pts = st.pay_points || [];
     // Axis from the 5th to 95th percentile so one outlier does not squash the picture; dots beyond sit at the edge.
     const q = (f) => pts.length ? pts[Math.min(pts.length - 1, Math.max(0, Math.round(f * (pts.length - 1))))] : null;
-    const lo = Math.min(st.pay.p25 * 0.8, q(0.05) ?? st.pay.p25), hi = Math.max(st.pay.p75 * 1.2, q(0.95) ?? st.pay.p75);
+    // Lead with the level the recruiter is hiring for when 10+ salaries back it, as the dashboard does.
+    const tl = st.target_level, tlS = (k) => s[`${k}:${tl}`];
+    const lvOk = !!(tl && tlS("pay_median") && tlS("pay_p25") && tlS("pay_p75") && tlS("pay_median").n >= 10);
+    const P = lvOk
+      ? { p25: tlS("pay_p25"), p75: tlS("pay_p75"), med: tlS("pay_median") }
+      : { p25: s.pay_p25, p75: s.pay_p75, med: s.pay_median };
+    const v25 = lvOk ? P.p25.value : st.pay.p25, v75 = lvOk ? P.p75.value : st.pay.p75, vMed = lvOk ? P.med.value : st.pay.median;
+    const lvWord = lvOk ? (LEVEL_NAME[tl] || cap(tl)).toLowerCase() : "";
+    const lo = Math.min(v25 * 0.8, st.pay.p25 * 0.8, q(0.05) ?? st.pay.p25), hi = Math.max(v75 * 1.2, st.pay.p75 * 1.2, q(0.95) ?? st.pay.p75);
     const at = (v) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
     const bv = S.budget && budgetVerdict(parseBudget(S.budget));
     const dots = pts.map((v) => `<i style="left:${at(v)}%"></i>`).join("");
-    out.push(slideH("What to pay", `Half of all offers sit between <span class="hl">${esc(s.pay_p25.display)}</span> and <span class="hl">${esc(s.pay_p75.display)}</span> a year.`,
-      `<div class="s-range"><div class="s-range-track"><div class="s-range-band" style="left:${at(st.pay.p25)}%;width:${at(st.pay.p75) - at(st.pay.p25)}%"></div><div class="s-range-dots">${dots}</div>
-         <div class="s-range-mid" style="left:${at(st.pay.median)}%"><b>Typical ${esc(s.pay_median.display)}</b></div>
+    const head = lvOk
+      ? `For a ${esc(lvWord)} hire, half of offers sit between <span class="hl">${esc(P.p25.display)}</span> and <span class="hl">${esc(P.p75.display)}</span> a year.`
+      : `Half of all offers sit between <span class="hl">${esc(P.p25.display)}</span> and <span class="hl">${esc(P.p75.display)}</span> a year.`;
+    const note = lvOk
+      ? `The band is ${esc(lvWord)} pay, from ${P.med.n} salaries. Each dot is one job ad with a salary at any level (${pts.length || st.pay.n_disclosed} ads); typical across all levels is ${esc(s.pay_median.display)}.`
+      : `Each dot is one job ad that shows a salary (${pts.length || st.pay.n_disclosed} ads). ${esc(s.pay_p75.display)} would beat 3 out of 4 of them.`;
+    out.push(slideH("What to pay", head,
+      `<div class="s-range"><div class="s-range-track"><div class="s-range-band" style="left:${at(v25)}%;width:${at(v75) - at(v25)}%"></div><div class="s-range-dots">${dots}</div>
+         <div class="s-range-mid" style="left:${at(vMed)}%"><b>Typical${lvOk ? ` ${esc(lvWord)}` : ""} ${esc(P.med.display)}</b></div>
          ${bv ? `<div class="s-range-budget" style="left:${at(bv.n)}%"><b>Client budget ${esc(money(bv.n))}</b></div>` : ""}</div>
          <div class="s-range-axis"><span>${esc(money(lo))}</span><span>${esc(money(hi))}</span></div></div>
-       <p class="s-note">${bv ? `${esc(cap(bv.word))}: ${esc(bv.text)}` : `Each dot is one job ad that shows a salary (${pts.length || st.pay.n_disclosed} ads). ${esc(s.pay_p75.display)} would beat 3 out of 4 of them.`}</p>`));
+       <p class="s-note">${bv ? `${esc(cap(bv.word))}: ${esc(bv.text)}` : note}</p>`));
   }
 
   // 5. competition
