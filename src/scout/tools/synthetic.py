@@ -13,7 +13,7 @@ import hashlib
 import random
 from datetime import date, timedelta
 
-VERSION = 2  # bump when the generator changes, so cached sample results are not reused
+VERSION = 4  # bump when the generator changes, so cached sample results are not reused
 
 ROLE_POOLS = {
     "data analyst": {
@@ -59,6 +59,10 @@ CITIES = {"us": ["Austin", "Seattle", "New York", "Chicago", "Boston", "Denver"]
 # annual pay ranges (min, max) by country, used for mid-level; seniority scales it
 PAY = {"in": (350_000, 1_800_000), "us": (60_000, 140_000), "gb": (30_000, 75_000), "ca": (60_000, 120_000), "au": (70_000, 140_000)}
 HOURLY_US = (22, 65)
+
+SKILL_PAY = {"Python": 0.12, "Snowflake": 0.15, "Statistics": 0.06, "R": 0.05, "Kubernetes": 0.14, "AWS": 0.1, "TypeScript": 0.06, "Civil 3D": 0.08, "SolidWorks": 0.06, "Excel": -0.08, "dashboards": -0.04}
+
+PERK_TEXT = ["an annual bonus", "health insurance", "stock options", "a learning budget", "flexible hours", "relocation support", "a gym membership", "free meals", "extra leave", "a pension plan"]
 
 # sub-areas so the "where are the jobs" chart has something to show; keys are lower-case search locations
 AREAS = {
@@ -128,8 +132,12 @@ def search(country: str, page: int, params: dict) -> dict:
         company = r.choice(COMPANIES[: 8 + (i % 72)]) + " (synthetic)"
         skills = r.sample(pool["skills"], k=min(len(pool["skills"]), r.randint(2, 6)))
         mode = r.choice(["", "", "Hybrid working. ", "Fully remote. ", "On-site role. "])
-        desc = f"{mode}We are hiring a {t}. You will use {', '.join(skills)} day to day. " + ("5+ years experience. " if senior > 1.2 else "")
+        yrs = r.choice(["5+ years experience. ", "6-8 years experience. "]) if senior > 1.2 else r.choice(["0-1 years experience. ", "1-2 years experience. "]) if senior < 1 else r.choice(["2-4 years experience. ", "3-5 years experience. ", "", ""])
+        deg = r.choice(["Bachelor's degree required. ", "Degree preferred. ", "", ""])
+        perks = r.sample(PERK_TEXT, k=r.choice([0, 1, 1, 2, 2, 3]))
+        desc = f"{mode}We are hiring a {t}. You will use {', '.join(skills)} day to day. {yrs}{deg}" + (f"We offer {', '.join(perks)}. " if perks else "")
         lo, hi = PAY.get(country, (40_000, 90_000))
+        senior *= 1 + sum(SKILL_PAY.get(s, 0.0) for s in skills)  # some skills pay more, like real markets
         roll = r.random()
         sal_min = sal_max = None
         predicted = "0"

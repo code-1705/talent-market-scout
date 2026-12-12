@@ -49,5 +49,6 @@ def compute_stats(state: ScoutState) -> dict:
         country=state["request"].country,
         window_days=state["plan"].max_days_old,
         today=date.today(),
+        reposts=state.get("repost_counts", {}),
     )
     return {"stats": stats}

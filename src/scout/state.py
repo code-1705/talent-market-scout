@@ -49,6 +49,7 @@ class ScoutState(TypedDict, total=False):
     searches: Annotated[list[SearchLog], add]  # one line per tool search, for run notes
     relevant_ids: list[str]  # postings that passed de-duplication and relevance screening
     fetched_count: int  # unique postings after near-duplicate removal
+    repost_counts: dict[str, int]  # kept posting id -> how many copies of it were found (only jobs posted 2+ times)
     broaden_steps: Annotated[list[BroadenStep], add]  # how the search was widened, if it was
     errors: Annotated[list[str], add]  # handled failures (API, LLM), reported in run notes
 

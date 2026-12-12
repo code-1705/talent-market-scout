@@ -19,6 +19,7 @@ def score(
     senior_share: float,
     junior_share: float,
     pay_spread: float | None,
+    repost_share: float | None = None,
 ) -> tuple[list[OutlookSignal], int, OutlookRating]:
     s: list[OutlookSignal] = []
 
@@ -53,6 +54,12 @@ def score(
 
     if pay_spread is not None and pay_spread >= 0.6:
         s.append(OutlookSignal(name="Pay differences", value="Pay varies a lot", points=1, why="Some companies pay much more to win people"))
+
+    if repost_share is not None:
+        if repost_share >= 0.10:
+            s.append(OutlookSignal(name="Ads posted again", value=f"{repost_share:.0%} posted more than once", points=1, why="Companies keep re-posting, so these jobs stay open"))
+        else:
+            s.append(OutlookSignal(name="Ads posted again", value=f"{repost_share:.0%} posted more than once", points=0, why="Few jobs are re-posted"))
 
     total = sum(x.points for x in s)
     rating: OutlookRating = "Hard to fill" if total >= 2 else ("Competitive" if total >= 0 else "Favourable")

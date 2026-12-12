@@ -37,6 +37,11 @@ def _join(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def paying_skills(stats: MarketStats) -> list:
+    """Skills whose ads clearly pay more: at least +5% and 10+ ads with a salary that ask for it."""
+    return [b for b in stats.skill_pay if b.boost >= 0.05 and b.n_with >= 10]
+
+
 def actions(stats: MarketStats) -> list[Action]:
     """What a recruiter should do, as rules over the stats. Deterministic and fully traceable. Plain words only."""
     S, out = stats.stats, []
@@ -53,6 +58,15 @@ def actions(stats: MarketStats) -> list[Action]:
     if stats.titles:
         t = stats.titles[0]
         out.append(Action(text=f"Use the job title \"{t.title}\". It is the one candidates search for: {S[t.stat_id].display} competing ads use it.", stat_ids=[t.stat_id]))
+    boost = paying_skills(stats)[:2]
+    if boost:
+        out.append(Action(text="Expect to pay more if the job needs " + _join([f"{b.skill} ({S[b.stat_id].display})" for b in boost]) + (": ads asking for it pay more than ads that do not." if len(boost) == 1 else ": ads asking for these pay more than ads that do not."), stat_ids=[b.stat_id for b in boost]))
+    common_perks = [p for p in stats.perks if (S[p.stat_id].value or 0) >= 15][:3]
+    if common_perks:
+        out.append(Action(text="List the benefits in the job ad. Competitors most often offer " + _join([f"{p.title.lower()} ({S[p.stat_id].display})" for p in common_perks]) + ".", stat_ids=[p.stat_id for p in common_perks]))
+    ym = S.get("years_median")
+    if ym and ym.n >= 10:
+        out.append(Action(text=f"Ask for about {ym.display} of experience: that is what most competing ads ask. Asking for much more shrinks the pool.", stat_ids=["years_median"]))
     flex = S.get("flexible_share")
     if flex and flex.value is not None and flex.value >= 30:
         out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of competing ads already do.", stat_ids=["flexible_share"]))
@@ -121,6 +135,15 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
                 stat_ids=[hi_l.stat_id, lo_l.stat_id],
             )
         )
+    boost = paying_skills(stats)
+    if boost:
+        b = boost[0]
+        ins.insert(min(2, len(ins)), DraftInsight(
+            headline=f"{b.skill} adds to the pay",
+            claim=f"Ads asking for {b.skill} pay {S[b.stat_id].display} compared with ads that do not ({S[b.stat_id].alt_values[0]:.0f} ads with a salary ask for it).",
+            so_what=f"If the job truly needs {b.skill}, budget for it; if not, leave it out of the ad.",
+            stat_ids=[b.stat_id],
+        ))
     flex = S.get("flexible_share")
     if flex and flex.value is not None and flex.n >= 10:
         ins.append(
@@ -205,6 +228,28 @@ def _market_shape(b: MarketBrief) -> list[str]:
         out += ["## Where the jobs are", "", "| Area | Job ads | Share of all ads |", "|---|---|---|"]
         out += [f"| {st.label.removeprefix('Job ads in ')} | {st.display} | {st.alt_values[0]:.0f}% |" if st.alt_values else f"| {st.label.removeprefix('Job ads in ')} | {st.display} | |" for st in areas]
         out += [""]
+    boost = sorted((st for k, st in b.stats.items() if k.startswith("skill_pay:") and (st.value or 0) >= 5 and st.alt_values and st.alt_values[0] >= 10), key=lambda st: -(st.value or 0))
+    if boost:
+        out += ["## Skills that pay more", "", "| Skill | Pay vs ads without it | Ads with a salary asking for it |", "|---|---|---|"]
+        out += [f"| {st.label.removeprefix('Pay difference for ads asking for ').removesuffix(' vs ads that do not')} | {st.display} | {st.alt_values[0]:.0f} |" for st in boost] + [""]
+    payers = sorted((st for k, st in b.stats.items() if k.startswith("payer:")), key=lambda st: -(st.value or 0))
+    if payers:
+        out += ["## Companies that pay the most", "", "| Company | Typical yearly pay | Ads with a salary |", "|---|---|---|"]
+        out += [f"| {st.label.removeprefix('Typical yearly pay at ').rsplit(' (', 1)[0]} | {st.display} | {st.n} |" for st in payers] + [""]
+    perks = sorted((st for k, st in b.stats.items() if k.startswith("perk:")), key=lambda st: -(st.value or 0))
+    if perks:
+        out += ["## Benefits competitors offer", "", "| Benefit | Share of ads |", "|---|---|"]
+        out += [f"| {st.label.removeprefix('Job ads offering ').capitalize()} | {st.display} |" for st in perks] + [""]
+    years = [st for k, st in b.stats.items() if k.startswith("years:")]
+    if years:
+        ym = b.stats.get("years_median")
+        out += ["## Experience asked for", "", f"Typical ask: **{ym.display}** (from {ym.n} ads that state it)." if ym else "", "", "| Years | Share of ads |", "|---|---|"]
+        out += [f"| {st.label.removeprefix('Job ads asking for ').removesuffix(' of experience')} | {st.display} |" for st in years]
+        dr, dp = b.stats.get("degree_required_share"), b.stats.get("degree_preferred_share")
+        out += ["", f"Degree required in {dr.display} of ads, preferred in {dp.display}." if dr and dp else "", ""]
+    rp = b.stats.get("reposted_share")
+    if rp:
+        out += [f"**Posted more than once:** {rp.display} of job ads (re-posting is a sign a job is hard to fill).", ""]
     kinds = sorted((st for k, st in b.stats.items() if k.startswith("job_type:")), key=lambda st: -(st.value or 0))
     if kinds and not (len(kinds) == 1 and kinds[0].id == "job_type:not-stated"):
         out += ["## Type of job", "", "| Type | Share of ads | Job ads |", "|---|---|---|"]
@@ -230,6 +275,7 @@ def to_markdown(b: MarketBrief) -> str:
     L += ["## Job ad opener", "", f"> {r.jd_opener}", "", f"_Salary band: {r.salary_band_note}_", ""]
     L += ["## Why this outlook", "", "| Signal | Value | Points | Why |", "|---|---|---|---|"]
     L += [f"| {s.name} | {s.value} | {s.points:+d} | {s.why} |" for s in b.hiring_outlook.signals]
+    L += ["", "_This score uses job ads only, so it measures how many companies want these people. It cannot see how many candidates are looking._"]
     L += ["", "## Run notes", ""]
     if rn.questions_asked:
         L += ["**Questions asked**", ""] + [f"- Q: {q.question}  \n  A: {q.answer}" for q in rn.questions_asked] + [""]

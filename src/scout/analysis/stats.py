@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 
 from scout.analysis import countries, demand, outlook, salary, skills
-from scout.schemas import Bucket, EmployerCount, LevelPay, MarketStats, Posting, PostingFacts, SkillCount, Stat, TitleCount
+from scout.schemas import Bucket, EmployerCount, EmployerPay, LevelPay, MarketStats, Posting, PostingFacts, SkillCount, SkillPay, Stat, TitleCount
 
 SENIOR = {"senior", "lead"}
 LEVELS = ["intern", "junior", "mid", "senior", "lead"]
@@ -40,6 +40,7 @@ def compute_stats(
     country: str | None,
     window_days: int,
     today: date | None = None,
+    reposts: dict[str, int] | None = None,
 ) -> MarketStats:
     today = today or date.today()
     c = countries.get(country)
@@ -205,7 +206,76 @@ def compute_stats(
     senior_share = sum(sen[k] for k in SENIOR) / known if known else 0.0
     junior_share = sum(sen[k] for k in JUNIOR) / known if known else 0.0
 
-    signals, total, rating = outlook.score(n, fresh7, len(emp), top5_share, senior_share, junior_share, spread)
+    # ---- pay boost per skill: typical pay of ads asking for a skill vs ads that do not
+    pay_of = {p.posting_id: p.annual for p in pay_res.points}
+    skill_pay: list[SkillPay] = []
+    for k in skill_counts:
+        with_ = [pay_of[pid] for pid in st[k.stat_id].posting_ids if pid in pay_of]
+        without = [v for pid, v in pay_of.items() if pid in fact_by_id and k.skill not in fact_by_id[pid].skills]
+        if len(with_) >= 5 and len(without) >= 5:
+            mw, mo = statistics.median(with_), statistics.median(without)
+            boost = mw / mo - 1 if mo else 0.0
+            sid = f"skill_pay:{slug(k.skill)}"
+            paid_ids = [pid for pid in st[k.stat_id].posting_ids if pid in pay_of]
+            add(Stat(id=sid, label=f"Pay difference for ads asking for {k.skill} vs ads that do not", value=round(boost * 100), display=f"{boost:+.0%}".replace("-", "−"), n=len(with_) + len(without), posting_ids=paid_ids, alt_values=[len(with_)], consistent=len(with_) >= 10))
+            skill_pay.append(SkillPay(skill=k.skill, boost=boost, with_median=mw, without_median=mo, n_with=len(with_), n_without=len(without), stat_id=sid))
+    skill_pay.sort(key=lambda x: -x.boost)
+
+    # ---- companies that pay the most (needs 2+ ads with a salary from that company)
+    by_co: dict[str, list] = defaultdict(list)
+    co_of = {p.id: (p.company or "").strip() for p in relevant}
+    for pt in pay_res.points:
+        if co_of.get(pt.posting_id):
+            by_co[co_of[pt.posting_id]].append(pt)
+    top_payers: list[EmployerPay] = []
+    for co, pts in by_co.items():
+        if len(pts) >= 2:
+            med = statistics.median(p.annual for p in pts)
+            top_payers.append(EmployerPay(company=co, median=med, n=len(pts), stat_id=f"payer:{slug(co)}"))
+    top_payers = sorted(top_payers, key=lambda x: -x.median)[:8]
+    for tp in top_payers:
+        pts = by_co[tp.company]
+        add(Stat(id=tp.stat_id, label=f"Typical yearly pay at {tp.company} ({currency})", value=round(tp.median), display=countries.format_money(tp.median, country), n=tp.n, posting_ids=[p.posting_id for p in pts], consistent=tp.n >= 3))
+
+    # ---- perks competitors offer
+    perk_ids: dict[str, list[str]] = defaultdict(list)
+    for pid, f in fact_by_id.items():
+        for pk in set(f.perks):
+            perk_ids[pk].append(pid)
+    perks = []
+    for pk, pids in sorted(perk_ids.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        sid = f"perk:{slug(pk)}"
+        add(Stat(id=sid, label=f"Job ads offering {pk.lower()}", value=_pct(len(pids) / analysed), display=f"{len(pids) / analysed:.0%}", n=analysed, posting_ids=sorted(pids), alt_values=[len(pids)]))
+        perks.append(TitleCount(title=pk, count=len(pids), stat_id=sid))
+    no_perk = [pid for pid, f in fact_by_id.items() if not f.perks]
+    if analysed:
+        add(Stat(id="no_perks_share", label="Job ads that name no benefits", value=_pct(len(no_perk) / analysed), display=f"{len(no_perk) / analysed:.0%}", n=analysed, posting_ids=no_perk, alt_values=[len(no_perk)]))
+
+    # ---- experience and degree asked for
+    yrs = {pid: f.years_min for pid, f in fact_by_id.items() if f.years_min is not None}
+    experience: list[Bucket] = []
+    for label, lo, hi in [("0–1 years", 0, 1), ("2–3 years", 2, 3), ("4–5 years", 4, 5), ("6–8 years", 6, 8), ("9+ years", 9, 99)]:
+        pids = [pid for pid, y in yrs.items() if lo <= y <= hi]
+        sid = f"years:{lo}"
+        if yrs:
+            add(Stat(id=sid, label=f"Job ads asking for {label} of experience", value=_pct(len(pids) / len(yrs)), display=f"{len(pids) / len(yrs):.0%}", n=len(yrs), posting_ids=pids, alt_values=[len(pids)]))
+        experience.append(Bucket(label=label, count=len(pids), posting_ids=pids, lo=lo, hi=hi, stat_id=sid))
+    if yrs:
+        my = statistics.median(yrs.values())
+        add(Stat(id="years_median", label="Typical years of experience asked for", value=my, display=f"{my:g} years", n=len(yrs), posting_ids=sorted(yrs)))
+    deg = Counter(f.degree for f in fact_by_id.values())
+    for d in ("required", "preferred"):
+        pids = [pid for pid, f in fact_by_id.items() if f.degree == d]
+        if analysed:
+            add(Stat(id=f"degree_{d}_share", label=f"Job ads where a degree is {d}", value=_pct(len(pids) / analysed), display=f"{len(pids) / analysed:.0%}", n=analysed, posting_ids=pids, alt_values=[len(pids)]))
+
+    # ---- jobs posted more than once (re-posting is a sign a job is hard to fill)
+    rep = {pid: c for pid, c in (reposts or {}).items() if pid in set(ids)}
+    repost_share = len(rep) / n if n and reposts is not None else None
+    if repost_share is not None:
+        add(Stat(id="reposted_share", label="Job ads posted more than once", value=_pct(repost_share), display=f"{repost_share:.0%}", n=n, posting_ids=sorted(rep), alt_values=[len(rep)]))
+
+    signals, total, rating = outlook.score(n, fresh7, len(emp), top5_share, senior_share, junior_share, spread, repost_share)
 
     return MarketStats(
         relevant=n,
@@ -223,6 +293,13 @@ def compute_stats(
         areas=areas,
         contract_mix={k: len(v) for k, v in kinds.items()},
         median_age_days=med_age,
+        skill_pay=skill_pay,
+        top_payers=top_payers,
+        perks=perks,
+        experience=experience,
+        n_years_stated=len(yrs),
+        degree_mix=dict(deg),
+        reposted=len(rep),
         n_not_stated=len(pay_res.undisclosed),
         outlook_signals=signals,
         outlook_score=total,

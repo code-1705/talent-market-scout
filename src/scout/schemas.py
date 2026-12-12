@@ -16,6 +16,8 @@ PayPeriod = Literal["hour", "day", "week", "month", "year", "unknown"]
 # ---------------------------------------------------------------- intake & clarification
 
 
+PERKS = ["Bonus", "Health insurance", "Stock options", "Learning budget", "Flexible hours", "Relocation support", "Wellness", "Meals", "Extra leave", "Retirement plan"]
+
 class HiringRequest(BaseModel):
     """What the user wants to hire. Filled by the intake node, refined by clarification."""
 
@@ -118,6 +120,9 @@ class PostingFacts(BaseModel):
     seniority: Seniority = "unspecified"
     work_mode: WorkMode = "unspecified"
     pay_period: PayPeriod = Field("unknown", description="Pay period if the text states one (per hour, per month...).")
+    years_min: int | None = Field(None, ge=0, le=40, description="Least years of experience the ad asks for, e.g. 3 for '3-5 years'. None if not stated.")
+    degree: Literal["required", "preferred", "not mentioned"] = Field("not mentioned", description="Is a university degree required, preferred, or not mentioned?")
+    perks: list[str] = Field(default_factory=list, description="Benefits the ad offers, using only these names: " + ", ".join(PERKS) + ".")
 
 
 class BatchFacts(BaseModel):
@@ -172,6 +177,25 @@ class TitleCount(BaseModel):
     stat_id: str
 
 
+class SkillPay(BaseModel):
+    """Typical pay of ads that ask for a skill vs ads that do not."""
+
+    skill: str
+    boost: float  # e.g. 0.18 = ads asking for it pay 18% more
+    with_median: float
+    without_median: float
+    n_with: int
+    n_without: int
+    stat_id: str
+
+
+class EmployerPay(BaseModel):
+    company: str
+    median: float
+    n: int
+    stat_id: str
+
+
 class EmployerCount(BaseModel):
     company: str
     count: int
@@ -218,6 +242,13 @@ class MarketStats(BaseModel):
     contract_mix: dict[str, int] = Field(default_factory=dict, description="permanent / contract / part-time / not stated.")
     median_age_days: float | None = None
     n_not_stated: int = 0
+    skill_pay: list[SkillPay] = Field(default_factory=list)
+    top_payers: list[EmployerPay] = Field(default_factory=list)
+    perks: list[TitleCount] = Field(default_factory=list, description="Benefits offered, most common first (title = perk).")
+    experience: list[Bucket] = Field(default_factory=list, description="Ads by least years of experience asked.")
+    n_years_stated: int = 0
+    degree_mix: dict[str, int] = Field(default_factory=dict)
+    reposted: int = 0
     outlook_signals: list[OutlookSignal]
     outlook_score: int
     outlook: OutlookRating

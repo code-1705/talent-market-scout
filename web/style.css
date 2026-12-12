@@ -147,6 +147,8 @@ button.kpi:hover { border-color: var(--d1); }
 .tag.easier { background: var(--good-bg); color: var(--good-ink); }
 .tag.blue { background: var(--sel); color: var(--d4); }
 
+.supply-note { margin-top: 10px; padding: 9px 12px; background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; color: var(--muted); }
+
 /* stats under a chart */
 .ministats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-2); }
 .ministats button { border: 0; background: none; padding: 0; text-align: left; font-size: 12px; color: var(--muted); }

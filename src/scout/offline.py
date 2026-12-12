@@ -175,6 +175,13 @@ def title_relevance(role: str, variants: list[str], titles: list[str]) -> TitleV
     return TitleVerdicts(verdicts=out)
 
 
+PERK_WORDS = {
+    "Bonus": r"\bbonus", "Health insurance": r"health (?:insurance|cover)|medical insurance", "Stock options": r"stock options|\besops?\b|\bequity\b|\brsus?\b",
+    "Learning budget": r"learning budget|training budget|certification", "Flexible hours": r"flexible (?:hours|working)", "Relocation support": r"relocation",
+    "Wellness": r"wellness|\bgym\b", "Meals": r"free meals|\bmeals\b|lunch", "Extra leave": r"extra leave|paid time off|\bpto\b|annual leave", "Retirement plan": r"pension|401\(?k|retirement",
+}
+
+
 def facts_for(postings: list[Posting]) -> BatchFacts:
     out = []
     for p in postings:
@@ -183,5 +190,8 @@ def facts_for(postings: list[Posting]) -> BatchFacts:
         sen = "lead" if re.search(r"\b(lead|principal|staff)\b", t) else "senior" if "senior" in t or re.search(r"\b[5-9]\+? years", text) else "junior" if re.search(r"\b(junior|graduate|entry)\b", t) else "intern" if "intern" in t else "mid"
         mode = "remote" if re.search(r"\bremote\b", text, re.I) else "hybrid" if re.search(r"\bhybrid\b", text, re.I) else "onsite" if re.search(r"\bon-?site\b", text, re.I) else "unspecified"
         period = "hour" if re.search(r"per hour|/hr|hourly", text, re.I) else "month" if re.search(r"per month|monthly", text, re.I) else "unknown"
-        out.append(PostingFacts(posting_id=p.id, skills=keyword_skills(text), seniority=sen, work_mode=mode, pay_period=period))
+        yrs = [int(m) for m in re.findall(r"\b(\d{1,2})\s*(?:\+|-\s*\d{1,2}|to\s*\d{1,2})?\s*(?:years|yrs)", text, re.I)]
+        deg = "required" if re.search(r"degree[^.]{0,30}required|(?:bachelor|master)'?s?[^.]{0,30}(?:required|must)", text, re.I) else "preferred" if re.search(r"degree[^.]{0,30}(?:preferred|a plus|desirable)", text, re.I) else "not mentioned"
+        perks = [name for name, pat in PERK_WORDS.items() if re.search(pat, text, re.I)]
+        out.append(PostingFacts(posting_id=p.id, skills=keyword_skills(text), seniority=sen, work_mode=mode, pay_period=period, years_min=min(yrs) if yrs else None, degree=deg, perks=perks))
     return BatchFacts(facts=out)

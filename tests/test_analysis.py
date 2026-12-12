@@ -145,3 +145,22 @@ def test_markdown_has_areas_and_job_type():
     md = to_markdown(b)
     assert "## Where the jobs are" in md and "Whitefield" in md
     assert "## Type of job" in md and "Permanent" in md
+
+
+def test_pay_boost_payers_perks_experience_reposts():
+    """The deeper insights are built from traceable stats, like every other number."""
+    from scout.analysis.stats import compute_stats
+    from scout.offline import facts_for
+    from scout.tools import adzuna
+
+    posts = []
+    for pg in (1, 2, 3):
+        posts += adzuna.search("in", "Data Analyst", "Bangalore", page=pg)[1]
+    st = compute_stats(posts, len(posts), facts_for(posts).facts, "in", 30, reposts={posts[0].id: 3})
+    assert st.skill_pay and all(st.stats[x.stat_id].posting_ids for x in st.skill_pay)
+    assert st.skill_pay == sorted(st.skill_pay, key=lambda x: -x.boost)
+    assert st.top_payers and all(x.n >= 2 for x in st.top_payers)
+    assert st.perks and st.stats[st.perks[0].stat_id].posting_ids
+    assert sum(b.count for b in st.experience) == st.n_years_stated > 0
+    assert st.reposted == 1 and st.stats["reposted_share"].posting_ids == [posts[0].id]
+    assert any(s.name == "Ads posted again" for s in st.outlook_signals)

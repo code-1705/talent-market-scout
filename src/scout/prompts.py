@@ -63,6 +63,10 @@ EXTRACT = """You extract facts from job postings. For each posting return:
 - seniority: intern | junior | mid | senior | lead | unspecified (use title and years of experience).
 - work_mode: remote | hybrid | onsite | unspecified (only if stated).
 - pay_period: hour | day | week | month | year if the text states how pay is quoted, else unknown.
+- years_min: the least years of experience asked ("3-5 years" -> 3, "5+ years" -> 5), or null if not stated.
+- degree: required | preferred | not mentioned, for a university degree.
+- perks: benefits the ad offers, using ONLY these names: Bonus, Health insurance, Stock options, Learning budget,
+  Flexible hours, Relocation support, Wellness, Meals, Extra leave, Retirement plan. Empty if none are stated.
 Return exactly one entry per posting id you were given. Descriptions may be cut off; do not guess beyond the text."""
 
 WRITE = """You write a short talent-market brief for a recruitment account manager to hand to a client.

@@ -1,12 +1,12 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-12T04:24:59+00:00",
-  "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: lots of new ads, so companies are hiring right now.",
+  "generated_at": "2026-12-12T05:03:38+00:00",
+  "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.",
   "insights": [
     {
       "headline": "Very few open jobs",
-      "claim": "14 job ads from 11 companies in the last 60 days; 43% went up in the last week.",
+      "claim": "14 job ads from 11 companies in the last 60 days; 21% went up in the last week.",
       "so_what": "With this little data, treat every number as a rough guide and check it with the client.",
       "stat_ids": [
         "relevant_postings",
@@ -18,20 +18,20 @@
       "n": 14
     },
     {
-      "headline": "Typical pay is £64k a year",
-      "claim": "Half of all offers fall between £56k and £73k a year.",
-      "so_what": "An offer below £64k will look weak next to other ads.",
+      "headline": "Typical pay is £51k a year",
+      "claim": "Half of all offers fall between £46k and £62k a year.",
+      "so_what": "An offer below £51k will look weak next to other ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
         "pay_p75"
       ],
       "confidence": "Low",
-      "n": 8
+      "n": 7
     },
     {
       "headline": "Most ads show the salary",
-      "claim": "57% of job ads show a salary.",
+      "claim": "50% of job ads show a salary.",
       "so_what": "Leaving the salary out would look unusual here.",
       "stat_ids": [
         "pay_disclosed_share"
@@ -75,17 +75,17 @@
   ],
   "recommendations": {
     "job_title": "Underwater Welder",
-    "salary_band": "£56k – £73k per year",
-    "salary_band_note": "Half of the 8 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
+    "salary_band": "£46k – £62k per year",
+    "salary_band_note": "Half of the 7 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
       "Welding",
       "Communication",
       "Customer Service"
     ],
-    "jd_opener": "Underwater Welder, Aberdeen. Pay: £56k to £73k a year. You will work with Welding, Communication and Customer Service.",
+    "jd_opener": "Underwater Welder, Aberdeen. Pay: £46k to £62k a year. You will work with Welding, Communication and Customer Service.",
     "actions": [
       {
-        "text": "Offer at least £64k a year. That is the typical offer here; £73k would beat 3 out of 4 competing ads.",
+        "text": "Offer at least £51k a year. That is the typical offer here; £62k would beat 3 out of 4 competing ads.",
         "stat_ids": [
           "pay_median",
           "pay_p75"
@@ -106,6 +106,14 @@
         ]
       },
       {
+        "text": "List the benefits in the job ad. Competitors most often offer relocation support (36%), extra leave (29%) and stock options (29%).",
+        "stat_ids": [
+          "perk:relocation-support",
+          "perk:extra-leave",
+          "perk:stock-options"
+        ]
+      },
+      {
         "text": "Offer hybrid or remote work if possible: 50% of competing ads already do.",
         "stat_ids": [
           "flexible_share"
@@ -121,13 +129,13 @@
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Lots of new ads, so companies are hiring right now.",
+    "reason": "Companies keep re-posting, so these jobs stay open.",
     "signals": [
       {
         "name": "New job ads",
-        "value": "43% went up this week",
-        "points": 1,
-        "why": "Lots of new ads, so companies are hiring right now"
+        "value": "21% went up this week",
+        "points": 0,
+        "why": "Normal number of new ads"
       },
       {
         "name": "Companies competing",
@@ -146,6 +154,12 @@
         "value": "14 job ads",
         "points": 0,
         "why": "Very few ads, so this is a rare role; treat the numbers with care"
+      },
+      {
+        "name": "Ads posted again",
+        "value": "29% posted more than once",
+        "points": 1,
+        "why": "Companies keep re-posting, so these jobs stay open"
       }
     ]
   },
@@ -233,19 +247,19 @@
       "display": "14",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "8e35ce3b80",
-        "4e0707128f",
-        "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
-        "51ea286349",
-        "680e4b8af5",
-        "0d8d9f2670",
-        "3b6af622bb",
-        "c394493c67",
         "d1ff017f29",
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "7f96afe906",
+        "3b6af622bb",
+        "680e4b8af5",
+        "4a36cdc21b",
+        "8e6e4ca51b",
+        "4652b15461",
+        "4e0707128f",
         "a4dcdc68d3"
       ],
       "alt_values": [],
@@ -274,44 +288,37 @@
     "fresh_7d_share": {
       "id": "fresh_7d_share",
       "label": "Job ads posted in the last 7 days",
-      "value": 42.9,
-      "display": "43%",
+      "value": 21.4,
+      "display": "21%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "8e35ce3b80",
-        "4e0707128f",
-        "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461"
+        "dbdc8d1db3"
       ],
       "alt_values": [
-        6.0
+        3.0
       ],
       "consistent": true
     },
     "fresh_30d_share": {
       "id": "fresh_30d_share",
       "label": "Job ads posted in the last 30 days",
-      "value": 85.7,
-      "display": "86%",
+      "value": 57.1,
+      "display": "57%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "8e35ce3b80",
-        "4e0707128f",
         "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
+        "c394493c67",
         "51ea286349",
-        "680e4b8af5",
         "0d8d9f2670",
-        "3b6af622bb",
-        "c394493c67"
+        "7f96afe906",
+        "3b6af622bb"
       ],
       "alt_values": [
-        12.0
+        8.0
       ],
       "consistent": true
     },
@@ -322,19 +329,19 @@
       "display": "11",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "8e35ce3b80",
-        "4e0707128f",
-        "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
-        "51ea286349",
-        "680e4b8af5",
-        "0d8d9f2670",
-        "3b6af622bb",
-        "c394493c67",
         "d1ff017f29",
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "7f96afe906",
+        "3b6af622bb",
+        "680e4b8af5",
+        "4a36cdc21b",
+        "8e6e4ca51b",
+        "4652b15461",
+        "4e0707128f",
         "a4dcdc68d3"
       ],
       "alt_values": [],
@@ -349,10 +356,10 @@
       "posting_ids": [
         "dbdc8d1db3",
         "c394493c67",
-        "4a36cdc21b",
         "3b6af622bb",
-        "8e6e4ca51b",
+        "4a36cdc21b",
         "8e35ce3b80",
+        "8e6e4ca51b",
         "680e4b8af5",
         "d1ff017f29"
       ],
@@ -383,8 +390,8 @@
       "display": "2",
       "n": 14,
       "posting_ids": [
-        "4a36cdc21b",
-        "3b6af622bb"
+        "3b6af622bb",
+        "4a36cdc21b"
       ],
       "alt_values": [
         14.3
@@ -398,8 +405,8 @@
       "display": "2",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "8e35ce3b80"
+        "8e35ce3b80",
+        "8e6e4ca51b"
       ],
       "alt_values": [
         14.3
@@ -479,39 +486,37 @@
     "pay_disclosed_share": {
       "id": "pay_disclosed_share",
       "label": "Job ads that show a salary",
-      "value": 57.1,
-      "display": "57%",
+      "value": 50.0,
+      "display": "50%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "dbdc8d1db3",
-        "4652b15461",
-        "7f96afe906",
-        "680e4b8af5",
-        "3b6af622bb",
         "c394493c67",
-        "a4dcdc68d3"
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f"
       ],
       "alt_values": [
-        8.0
+        7.0
       ],
       "consistent": true
     },
     "pay_median": {
       "id": "pay_median",
       "label": "Typical yearly pay (middle value) (GBP)",
-      "value": 64500.0,
-      "display": "£64k",
-      "n": 8,
+      "value": 51000.0,
+      "display": "£51k",
+      "n": 7,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "dbdc8d1db3",
-        "4652b15461",
-        "7f96afe906",
-        "680e4b8af5",
-        "3b6af622bb",
         "c394493c67",
-        "a4dcdc68d3"
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f"
       ],
       "alt_values": [],
       "consistent": true
@@ -519,18 +524,17 @@
     "pay_p25": {
       "id": "pay_p25",
       "label": "Lower end of the usual pay range (GBP)",
-      "value": 55625.0,
-      "display": "£56k",
-      "n": 8,
+      "value": 45500.0,
+      "display": "£46k",
+      "n": 7,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "dbdc8d1db3",
-        "4652b15461",
-        "7f96afe906",
-        "680e4b8af5",
-        "3b6af622bb",
         "c394493c67",
-        "a4dcdc68d3"
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f"
       ],
       "alt_values": [],
       "consistent": true
@@ -538,18 +542,17 @@
     "pay_p75": {
       "id": "pay_p75",
       "label": "Upper end of the usual pay range (GBP)",
-      "value": 73375.0,
-      "display": "£73k",
-      "n": 8,
+      "value": 62250.0,
+      "display": "£62k",
+      "n": 7,
       "posting_ids": [
-        "8e6e4ca51b",
+        "d1ff017f29",
         "dbdc8d1db3",
-        "4652b15461",
-        "7f96afe906",
-        "680e4b8af5",
-        "3b6af622bb",
         "c394493c67",
-        "a4dcdc68d3"
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f"
       ],
       "alt_values": [],
       "consistent": true
@@ -638,27 +641,40 @@
     "seniority:mid": {
       "id": "seniority:mid",
       "label": "Job ads at mid level",
-      "value": 100.0,
-      "display": "100%",
+      "value": 71.4,
+      "display": "71%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "8e35ce3b80",
-        "4e0707128f",
-        "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
-        "51ea286349",
-        "680e4b8af5",
-        "0d8d9f2670",
-        "3b6af622bb",
-        "c394493c67",
         "d1ff017f29",
+        "8e35ce3b80",
+        "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "7f96afe906",
+        "680e4b8af5",
+        "8e6e4ca51b",
+        "4652b15461",
+        "4e0707128f"
+      ],
+      "alt_values": [
+        10.0
+      ],
+      "consistent": true
+    },
+    "seniority:senior": {
+      "id": "seniority:senior",
+      "label": "Job ads at senior level",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "dbdc8d1db3",
+        "3b6af622bb",
+        "4a36cdc21b",
         "a4dcdc68d3"
       ],
       "alt_values": [
-        14.0
+        4.0
       ],
       "consistent": true
     },
@@ -669,10 +685,10 @@
       "display": "29%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "4e0707128f",
+        "d1ff017f29",
         "680e4b8af5",
-        "d1ff017f29"
+        "8e6e4ca51b",
+        "4e0707128f"
       ],
       "alt_values": [
         4.0
@@ -717,11 +733,11 @@
       "display": "36%",
       "n": 14,
       "posting_ids": [
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
+        "c394493c67",
         "51ea286349",
-        "c394493c67"
+        "7f96afe906",
+        "4a36cdc21b",
+        "4652b15461"
       ],
       "alt_values": [
         5.0
@@ -731,18 +747,16 @@
     "pay_median:mid": {
       "id": "pay_median:mid",
       "label": "Typical yearly pay at mid level (GBP)",
-      "value": 64500.0,
-      "display": "£64k",
-      "n": 8,
+      "value": 49500.0,
+      "display": "£50k",
+      "n": 6,
       "posting_ids": [
-        "8e6e4ca51b",
-        "dbdc8d1db3",
-        "4652b15461",
-        "7f96afe906",
-        "680e4b8af5",
-        "3b6af622bb",
+        "d1ff017f29",
         "c394493c67",
-        "a4dcdc68d3"
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f"
       ],
       "alt_values": [],
       "consistent": false
@@ -754,13 +768,13 @@
       "display": "8",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "4e0707128f",
         "dbdc8d1db3",
-        "4652b15461",
         "51ea286349",
-        "680e4b8af5",
         "3b6af622bb",
+        "680e4b8af5",
+        "8e6e4ca51b",
+        "4652b15461",
+        "4e0707128f",
         "a4dcdc68d3"
       ],
       "alt_values": [
@@ -775,15 +789,31 @@
       "display": "6",
       "n": 14,
       "posting_ids": [
+        "d1ff017f29",
         "8e35ce3b80",
-        "4a36cdc21b",
-        "7f96afe906",
-        "0d8d9f2670",
         "c394493c67",
-        "d1ff017f29"
+        "0d8d9f2670",
+        "7f96afe906",
+        "4a36cdc21b"
       ],
       "alt_values": [
         42.9
+      ],
+      "consistent": true
+    },
+    "job_type:contract": {
+      "id": "job_type:contract",
+      "label": "Job ads that are contract",
+      "value": 21.4,
+      "display": "21%",
+      "n": 14,
+      "posting_ids": [
+        "d1ff017f29",
+        "3b6af622bb",
+        "4a36cdc21b"
+      ],
+      "alt_values": [
+        3.0
       ],
       "consistent": true
     },
@@ -794,14 +824,14 @@
       "display": "64%",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
         "8e35ce3b80",
-        "4a36cdc21b",
-        "7f96afe906",
-        "51ea286349",
-        "680e4b8af5",
-        "0d8d9f2670",
+        "dbdc8d1db3",
         "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "680e4b8af5",
+        "4652b15461",
+        "4e0707128f",
         "a4dcdc68d3"
       ],
       "alt_values": [
@@ -812,28 +842,12 @@
     "job_type:part-time": {
       "id": "job_type:part-time",
       "label": "Job ads that are part-time",
-      "value": 21.4,
-      "display": "21%",
-      "n": 14,
-      "posting_ids": [
-        "4e0707128f",
-        "dbdc8d1db3",
-        "3b6af622bb"
-      ],
-      "alt_values": [
-        3.0
-      ],
-      "consistent": true
-    },
-    "job_type:contract": {
-      "id": "job_type:contract",
-      "label": "Job ads that are contract",
       "value": 14.3,
       "display": "14%",
       "n": 14,
       "posting_ids": [
-        "4652b15461",
-        "d1ff017f29"
+        "7f96afe906",
+        "8e6e4ca51b"
       ],
       "alt_values": [
         2.0
@@ -843,23 +857,23 @@
     "median_age_days": {
       "id": "median_age_days",
       "label": "Typical age of a job ad (days)",
-      "value": 10.0,
-      "display": "10 days",
+      "value": 22.0,
+      "display": "22 days",
       "n": 14,
       "posting_ids": [
-        "8e6e4ca51b",
-        "8e35ce3b80",
-        "4e0707128f",
-        "dbdc8d1db3",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
-        "51ea286349",
-        "680e4b8af5",
-        "0d8d9f2670",
-        "3b6af622bb",
-        "c394493c67",
         "d1ff017f29",
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "51ea286349",
+        "0d8d9f2670",
+        "7f96afe906",
+        "3b6af622bb",
+        "680e4b8af5",
+        "4a36cdc21b",
+        "8e6e4ca51b",
+        "4652b15461",
+        "4e0707128f",
         "a4dcdc68d3"
       ],
       "alt_values": [],
@@ -873,15 +887,319 @@
       "n": 14,
       "posting_ids": [
         "8e35ce3b80",
-        "4a36cdc21b",
-        "4652b15461",
-        "7f96afe906",
+        "c394493c67",
         "51ea286349",
         "0d8d9f2670",
-        "c394493c67"
+        "7f96afe906",
+        "4a36cdc21b",
+        "4652b15461"
       ],
       "alt_values": [
         7.0
+      ],
+      "consistent": true
+    },
+    "payer:contoso-synthetic": {
+      "id": "payer:contoso-synthetic",
+      "label": "Typical yearly pay at Contoso (synthetic) (GBP)",
+      "value": 57500.0,
+      "display": "£58k",
+      "n": 2,
+      "posting_ids": [
+        "dbdc8d1db3",
+        "c394493c67"
+      ],
+      "alt_values": [],
+      "consistent": false
+    },
+    "perk:relocation-support": {
+      "id": "perk:relocation-support",
+      "label": "Job ads offering relocation support",
+      "value": 35.7,
+      "display": "36%",
+      "n": 14,
+      "posting_ids": [
+        "7f96afe906",
+        "8e35ce3b80",
+        "a4dcdc68d3",
+        "c394493c67",
+        "d1ff017f29"
+      ],
+      "alt_values": [
+        5.0
+      ],
+      "consistent": true
+    },
+    "perk:extra-leave": {
+      "id": "perk:extra-leave",
+      "label": "Job ads offering extra leave",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "680e4b8af5",
+        "7f96afe906",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        4.0
+      ],
+      "consistent": true
+    },
+    "perk:stock-options": {
+      "id": "perk:stock-options",
+      "label": "Job ads offering stock options",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "4652b15461",
+        "4a36cdc21b",
+        "dbdc8d1db3"
+      ],
+      "alt_values": [
+        4.0
+      ],
+      "consistent": true
+    },
+    "perk:bonus": {
+      "id": "perk:bonus",
+      "label": "Job ads offering bonus",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "4e0707128f",
+        "8e6e4ca51b"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "perk:health-insurance": {
+      "id": "perk:health-insurance",
+      "label": "Job ads offering health insurance",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "51ea286349",
+        "8e6e4ca51b"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "perk:meals": {
+      "id": "perk:meals",
+      "label": "Job ads offering meals",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "3b6af622bb",
+        "8e35ce3b80"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "perk:wellness": {
+      "id": "perk:wellness",
+      "label": "Job ads offering wellness",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "0d8d9f2670",
+        "4e0707128f"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "perk:flexible-hours": {
+      "id": "perk:flexible-hours",
+      "label": "Job ads offering flexible hours",
+      "value": 7.1,
+      "display": "7%",
+      "n": 14,
+      "posting_ids": [
+        "4652b15461"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "perk:retirement-plan": {
+      "id": "perk:retirement-plan",
+      "label": "Job ads offering retirement plan",
+      "value": 7.1,
+      "display": "7%",
+      "n": 14,
+      "posting_ids": [
+        "4652b15461"
+      ],
+      "alt_values": [
+        1.0
+      ],
+      "consistent": true
+    },
+    "no_perks_share": {
+      "id": "no_perks_share",
+      "label": "Job ads that name no benefits",
+      "value": 0.0,
+      "display": "0%",
+      "n": 14,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "years:0": {
+      "id": "years:0",
+      "label": "Job ads asking for 0–1 years of experience",
+      "value": 0.0,
+      "display": "0%",
+      "n": 9,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "years:2": {
+      "id": "years:2",
+      "label": "Job ads asking for 2–3 years of experience",
+      "value": 100.0,
+      "display": "100%",
+      "n": 9,
+      "posting_ids": [
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "0d8d9f2670",
+        "7f96afe906",
+        "3b6af622bb",
+        "680e4b8af5",
+        "4a36cdc21b",
+        "a4dcdc68d3"
+      ],
+      "alt_values": [
+        9.0
+      ],
+      "consistent": true
+    },
+    "years:4": {
+      "id": "years:4",
+      "label": "Job ads asking for 4–5 years of experience",
+      "value": 0.0,
+      "display": "0%",
+      "n": 9,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "years:6": {
+      "id": "years:6",
+      "label": "Job ads asking for 6–8 years of experience",
+      "value": 0.0,
+      "display": "0%",
+      "n": 9,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "years:9": {
+      "id": "years:9",
+      "label": "Job ads asking for 9+ years of experience",
+      "value": 0.0,
+      "display": "0%",
+      "n": 9,
+      "posting_ids": [],
+      "alt_values": [
+        0.0
+      ],
+      "consistent": true
+    },
+    "years_median": {
+      "id": "years_median",
+      "label": "Typical years of experience asked for",
+      "value": 2.0,
+      "display": "2 years",
+      "n": 9,
+      "posting_ids": [
+        "0d8d9f2670",
+        "3b6af622bb",
+        "4a36cdc21b",
+        "680e4b8af5",
+        "7f96afe906",
+        "8e35ce3b80",
+        "a4dcdc68d3",
+        "c394493c67",
+        "dbdc8d1db3"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
+    "degree_required_share": {
+      "id": "degree_required_share",
+      "label": "Job ads where a degree is required",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "8e35ce3b80",
+        "dbdc8d1db3",
+        "c394493c67",
+        "8e6e4ca51b"
+      ],
+      "alt_values": [
+        4.0
+      ],
+      "consistent": true
+    },
+    "degree_preferred_share": {
+      "id": "degree_preferred_share",
+      "label": "Job ads where a degree is preferred",
+      "value": 14.3,
+      "display": "14%",
+      "n": 14,
+      "posting_ids": [
+        "d1ff017f29",
+        "4e0707128f"
+      ],
+      "alt_values": [
+        2.0
+      ],
+      "consistent": true
+    },
+    "reposted_share": {
+      "id": "reposted_share",
+      "label": "Job ads posted more than once",
+      "value": 28.6,
+      "display": "29%",
+      "n": 14,
+      "posting_ids": [
+        "4a36cdc21b",
+        "8e35ce3b80",
+        "8e6e4ca51b",
+        "c394493c67"
+      ],
+      "alt_values": [
+        4.0
       ],
       "consistent": true
     }

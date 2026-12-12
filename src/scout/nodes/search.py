@@ -98,8 +98,10 @@ def screen(state: ScoutState) -> dict:
 
     # near-duplicates: same title + employer + place -> keep the newest
     best: dict[str, str] = {}
+    copies: dict[str, int] = {}
     for pid, p in postings.items():
         k = dedupe_key(p)
+        copies[k] = copies.get(k, 0) + 1
         if k not in best or (p.created or "") > (postings[best[k]].created or ""):
             best[k] = pid
     unique = [postings[i] for i in best.values()]
@@ -125,7 +127,7 @@ def screen(state: ScoutState) -> dict:
     relevant = [p for p in unique if verdicts.get(p.title)]
     relevant.sort(key=lambda p: p.created or "", reverse=True)
     relevant = relevant[: settings().max_postings]
-    out = {"relevant_ids": [p.id for p in relevant], "fetched_count": len(unique)}
+    out = {"relevant_ids": [p.id for p in relevant], "fetched_count": len(unique), "repost_counts": {pid: copies[k] for k, pid in best.items() if copies[k] > 1}}
     if errors:
         out["errors"] = errors
     return out

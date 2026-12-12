@@ -33,7 +33,9 @@ written in plain English for a recruiting head or a board, not for analysts.
 - **Six key numbers**: open job ads (weekly trend and change), companies hiring, typical yearly pay and usual range,
   share of ads showing salary, typical ad age, and hiring difficulty.
 - **Panels**: how hard the hire is (easy / competitive / hard, with what makes it harder or easier), new ads per week,
-  pay spread and pay by experience level, skills (must-have / often asked / nice to have), a competitor table, where
+  pay spread and pay by experience level, skills that pay more (pay of ads asking for a skill vs ads that
+  do not), companies that pay the most, benefits competitors offer, years of experience and degree asked for,
+  jobs posted more than once (a hard-to-fill sign), skills (must-have / often asked / nice to have), a competitor table, where
   the jobs are, type of job / work mode / experience mix, job titles in use, what to do, key findings with
   confidence, and a job ad kit (title, salary range, skills, ready opening text).
 - **Click any number, bar or table row** to see the job ads behind it. Hover for exact values.
