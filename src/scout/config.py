@@ -65,6 +65,10 @@ class Settings:
     pay_company_cap: int = field(default_factory=lambda: _int("SCOUT_PAY_COMPANY_CAP", 5))
     max_brief_attempts: int = 3  # writer gets two chances to fix what the checks flag
 
+    # Public server guard: caps on new runs so a public link cannot run up the API bill (0 = no cap)
+    runs_per_day: int = field(default_factory=lambda: _int("SCOUT_RUNS_PER_DAY", 0))
+    runs_per_ip_hour: int = field(default_factory=lambda: _int("SCOUT_RUNS_PER_IP_HOUR", 0))
+
     # Storage
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("SCOUT_DATA_DIR", ROOT / ".scout")))
 

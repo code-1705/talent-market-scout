@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from langgraph.types import Command
@@ -193,11 +193,35 @@ def history() -> list[dict]:
     return server().history()
 
 
+_starts: list[tuple[float, str]] = []  # (time, client ip) of recent new runs
+_starts_lock = threading.Lock()
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for", "")  # set by the reverse proxy in front of the app
+    return fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
+
+
+def check_run_limits(ip: str, now: float | None = None) -> None:
+    """Refuse a new run past the daily or per-IP hourly cap (both off by default; set on a public server)."""
+    s, now = settings(), now if now is not None else time.time()
+    with _starts_lock:
+        _starts[:] = [x for x in _starts if now - x[0] < 86400]
+        if s.runs_per_day and len(_starts) >= s.runs_per_day:
+            raise HTTPException(429, f"This demo runs at most {s.runs_per_day} new briefs a day. Try again tomorrow, or open one of the saved briefs.")
+        if s.runs_per_ip_hour and sum(1 for t, i in _starts if i == ip and now - t < 3600) >= s.runs_per_ip_hour:
+            raise HTTPException(429, f"At most {s.runs_per_ip_hour} new briefs an hour from one place. Try again a bit later.")
+        _starts.append((now, ip))
+
+
 @app.post("/api/runs")
-def start(body: StartBody) -> dict:
+def start(body: StartBody, request: Request) -> dict:
     text = body.request.strip()
     if not text:
         raise HTTPException(400, "Empty request")
+    if len(text) > 300:
+        raise HTTPException(400, "Request is too long: give a role and a place.")
+    check_run_limits(_client_ip(request))
     S = server()
     run = Run(id=uuid.uuid4().hex[:12], request=text)
     S.runs[run.id] = run

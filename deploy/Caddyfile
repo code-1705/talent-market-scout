@@ -1,0 +1,7 @@
+{$DOMAIN} {
+	encode gzip
+	# Progress events stream over Server-Sent Events: send them on at once.
+	reverse_proxy app:8000 {
+		flush_interval -1
+	}
+}

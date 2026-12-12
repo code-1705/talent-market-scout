@@ -196,7 +196,12 @@ async function nextQuestion() {
 // ------------------------------------------------------------------ running
 async function post(url, body) {
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(await r.text());
+  if (!r.ok) {
+    const t = await r.text();
+    let msg = t;
+    try { msg = JSON.parse(t).detail || t; } catch { /* not JSON */ }
+    throw new Error(msg);
+  }
   return r.json();
 }
 

@@ -1,0 +1,32 @@
+# Production on one small server: the app behind Caddy, which gets and renews the HTTPS certificate.
+#   DOMAIN=scout.example.com docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file: ../.env            # API keys: copied to the server by hand, never committed
+    environment:
+      SCOUT_DATA_DIR: /data
+      SCOUT_RUNS_PER_DAY: ${SCOUT_RUNS_PER_DAY:-40}         # caps so a public link cannot run up the bill
+      SCOUT_RUNS_PER_IP_HOUR: ${SCOUT_RUNS_PER_IP_HOUR:-5}
+    volumes:
+      - scout-data:/data         # saved briefs, paused runs and the cache survive restarts
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN, e.g. scout.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  scout-data:
+  caddy-data:
