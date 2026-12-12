@@ -8,6 +8,8 @@ Rules (each one is tested in tests/test_salary.py):
    the number using per-currency thresholds (a USD figure of 45 is hourly, 45,000 is yearly).
 4. Everything is annualised: hour x 2080, day x 260, week x 52, month x 12.
 5. Annual values outside a per-country plausible band are dropped and counted, not silently kept.
+6. One company counts for at most `cap` salaries (its newest ads), so one busy employer or agency posting the same
+   job 25 times cannot set the market rate on its own.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ import statistics
 from dataclasses import dataclass
 
 from scout.analysis.countries import get
+from scout.analysis.demand import employers
 from scout.schemas import PayStats, Posting
 
 ANNUALISE = {"hour": 2080, "day": 260, "week": 52, "month": 12, "year": 1}
@@ -103,3 +106,26 @@ def pay_stats(res: PayResult, total: int, currency: str) -> PayStats:
         hourly_converted=sum(1 for p in res.points if p.period == "hour"),
         monthly_converted=sum(1 for p in res.points if p.period == "month"),
     )
+
+
+def cap_per_company(res: PayResult, postings: list[Posting], cap: int) -> tuple[PayResult, list[str]]:
+    """Keep at most `cap` salaries per company (the newest). Ads with no company name are never capped.
+    Returns the capped result and the ids left out."""
+    if cap <= 0:
+        return res, []
+    by_id = {p.id: p for p in postings}
+    co_of = {pid: name for name, pids in employers(postings).items() for pid in pids}
+    kept: list[PayPoint] = []
+    out: list[str] = []
+    per: dict[str, int] = {}
+    for pt in sorted(res.points, key=lambda x: ((by_id[x.posting_id].created or "") if x.posting_id in by_id else ""), reverse=True):
+        co = co_of.get(pt.posting_id)
+        if co is not None:
+            per[co] = per.get(co, 0) + 1
+            if per[co] > cap:
+                out.append(pt.posting_id)
+                continue
+        kept.append(pt)
+    keep_order = {pt.posting_id: i for i, pt in enumerate(res.points)}
+    kept.sort(key=lambda x: keep_order[x.posting_id])
+    return PayResult(kept, res.predicted_excluded, res.dropped, res.undisclosed), out

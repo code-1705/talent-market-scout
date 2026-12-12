@@ -113,6 +113,19 @@ def _total(title: str, where: str, max_days_old: int, distance: int) -> int:
 
 
 def search(country: str, page: int, params: dict) -> dict:
+    if params.get("salary_min"):  # like Adzuna's salary filter: walk the plain listing, keep ads that state a salary
+        plain = {k: v for k, v in params.items() if k != "salary_min"}
+        per_page = int(plain.get("results_per_page", 50))
+        first = search(country, 1, plain)
+        rows, pg, want = [], 1, page * per_page
+        data = first
+        while True:
+            rows += [x for x in data["results"] if (x["salary_min"] or x["salary_max"]) and x["salary_is_predicted"] == "0"]
+            if len(rows) >= want or pg * per_page >= data["count"]:
+                break
+            pg += 1
+            data = search(country, pg, plain)
+        return {"count": int(first["count"] * 0.45), "results": rows[(page - 1) * per_page : want]}
     title = params.get("title_only") or params.get("what") or ""
     where = params.get("where", "")
     per_page = int(params.get("results_per_page", 50))

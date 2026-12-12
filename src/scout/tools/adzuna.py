@@ -138,9 +138,13 @@ def _to_posting(r: dict, found_by: str) -> Posting:
     )
 
 
-def search(country: str, title: str, where: str = "", distance_km: int = 25, max_days_old: int = 30, page: int = 1, per_page: int = 50) -> tuple[int, list[Posting]]:
-    """One page of results. Returns (total count Adzuna reports, postings). Raises JobsAPIError after retries."""
+def search(country: str, title: str, where: str = "", distance_km: int = 25, max_days_old: int = 30, page: int = 1, per_page: int = 50, salary_only: bool = False) -> tuple[int, list[Posting]]:
+    """One page of results. Returns (total count Adzuna reports, postings). Raises JobsAPIError after retries.
+    salary_only=True asks Adzuna for ads with a salary only (it may still include its own salary guesses: callers
+    drop those)."""
     params: dict[str, Any] = {"title_only": title, "results_per_page": per_page, "max_days_old": max_days_old, "sort_by": "date"}
+    if salary_only:
+        params["salary_min"] = 1
     if where:
         params["where"] = where
         params["distance"] = distance_km

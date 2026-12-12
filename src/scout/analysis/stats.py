@@ -82,7 +82,13 @@ def compute_stats(
     today: date | None = None,
     reposts: dict[str, int] | None = None,
     market: MarketContext | None = None,
+    pay_extra: list[Posting] | None = None,
+    pay_window_days: int | None = None,
+    target_level: str | None = None,
+    company_cap: int = 5,
 ) -> MarketStats:
+    """`relevant` are the main job ads: every count, share and list comes from them. `pay_extra` are ads from the
+    extra search for ads that show a salary: they only add salaries to the pay figures."""
     today = today or date.today()
     c = countries.get(country)
     currency = c.currency if c else "USD"
@@ -124,13 +130,30 @@ def compute_stats(
         employer_counts.append(EmployerCount(company=name, count=len(pids), stat_id=sid, agency=name in agencies))
 
     # ---- compensation
-    hints = {pid: f.pay_period for pid, f in fact_by_id.items() if f.pay_period != "unknown"}
-    pay_res = salary.normalise(relevant, country, hints)
+    # The share of ads showing pay is about the main ads only. The pay figures use the main ads plus the extra ads
+    # with a salary, at most `company_cap` salaries per company.
+    id_set = set(ids)
+    extra = [p for p in (pay_extra or []) if p.id not in id_set]
+    extra_ids = {p.id for p in extra}
+    all_facts = {f.posting_id: f for f in facts if f.posting_id in id_set | extra_ids}
+    hints = {pid: f.pay_period for pid, f in all_facts.items() if f.pay_period != "unknown"}
+    own = salary.normalise(relevant, country, hints)
+    pay_res, capped = salary.cap_per_company(salary.normalise(relevant + extra, country, hints), relevant + extra, company_cap)
     pay = salary.pay_stats(pay_res, n, currency)
+    share_own = len(own.points) / n if n else 0.0
+    pay = pay.model_copy(update={
+        "share_disclosed": share_own,
+        "n_in_sample": len(own.points),
+        "n_extra": sum(1 for pt in pay_res.points if pt.posting_id in extra_ids),
+        "n_capped": len(capped),
+        "company_cap": company_cap,
+        "window_days": pay_window_days if extra else None,
+        "n_predicted_excluded": len(own.predicted_excluded),
+    })
     pay_ids = [p.posting_id for p in pay_res.points]
     spread = ((pay.p75 - pay.p25) / pay.median) if pay.median else None
     consistent_pay = spread is not None and spread <= 0.5
-    add(Stat(id="pay_disclosed_share", label="Job ads that show a salary", value=_pct(pay.share_disclosed), display=f"{pay.share_disclosed:.0%}", n=n, posting_ids=pay_ids, alt_values=[pay.n_disclosed]))
+    add(Stat(id="pay_disclosed_share", label="Job ads that show a salary", value=_pct(share_own), display=f"{share_own:.0%}", n=n, posting_ids=[p.posting_id for p in own.points], alt_values=[len(own.points)]))
     for key, val, label in [
         ("pay_median", pay.median, "Typical yearly pay (middle value)"),
         ("pay_p25", pay.p25, "Lower end of the usual pay range"),
@@ -178,16 +201,24 @@ def compute_stats(
             hist.append(Bucket(label=f"{countries.format_money(lo, country)}–{countries.format_money(hi, country)}", count=len(pids), posting_ids=pids, lo=lo, hi=hi))
     by_level: list[LevelPay] = []
     level_of = {pid: f.seniority for pid, f in fact_by_id.items()}
+    pay_level_of = {pid: f.seniority for pid, f in all_facts.items()}  # main ads and extra ads with pay
     grouped: dict[str, list] = defaultdict(list)
     for pt in pay_res.points:
-        grouped[level_of.get(pt.posting_id, "unspecified")].append(pt)
+        grouped[pay_level_of.get(pt.posting_id, "unspecified")].append(pt)
     for level in LEVELS:
         pts = grouped.get(level, [])
         if len(pts) >= 5:  # fewer salaries than this at one level is too thin to quote
-            med = statistics.median(p.annual for p in pts)
+            vals = sorted(p.annual for p in pts)
+            med = statistics.median(vals)
             sid = f"pay_median:{level}"
-            add(Stat(id=sid, label=f"Typical yearly pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=[p.posting_id for p in pts], consistent=len(pts) >= 10))
+            pids = [p.posting_id for p in pts]
+            add(Stat(id=sid, label=f"Typical yearly pay at {level} level ({currency})", value=round(med), display=countries.format_money(med, country), n=len(pts), posting_ids=pids, consistent=len(pts) >= 10))
+            if level == target_level:  # the level the recruiter is hiring for: its own usual range too
+                for q, key, label in ((0.25, "pay_p25", "Lower end"), (0.75, "pay_p75", "Upper end")):
+                    v = salary.percentile(vals, q)
+                    add(Stat(id=f"{key}:{level}", label=f"{label} of the usual pay range at {level} level ({currency})", value=round(v), display=countries.format_money(v, country), n=len(pts), posting_ids=pids, consistent=len(pts) >= 10))
             by_level.append(LevelPay(level=level, median=med, n=len(pts), stat_id=sid))
+    target_n = len(grouped.get(target_level, [])) if target_level in LEVELS else 0
 
     # ---- postings per week (newest week last)
     weeks = max(1, window_days // 7)  # full weeks only, so the oldest bar is not a misleading partial week
@@ -381,7 +412,9 @@ def compute_stats(
         n_agency_ads=len(agency_ids),
         n_agencies=len(agencies),
         market=market,
-        n_not_stated=len(pay_res.undisclosed),
+        target_level=target_level if target_level in LEVELS else None,
+        target_level_n=target_n,
+        n_not_stated=len(own.undisclosed),
         outlook_signals=signals,
         outlook_score=total,
         outlook=rating,

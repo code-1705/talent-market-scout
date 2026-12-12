@@ -4,7 +4,9 @@
                         |(clear)
                     plan_search -> review_plan [PAUSE] -> scout <-> tools
                                                             |
-                                    broaden <--(too few)-- screen --(enough)--> extract_batch x N (parallel, Send)
+                                    broaden <--(too few)-- screen --(enough)--> pay_search (more ads that show pay)
+                                                                                      |
+                                                                                extract_batch x N (parallel, Send)
                                                                                       |
                                                                                 gather_market (public data: trend, official pay, skills, developer pool)
                                                                                       |
@@ -33,7 +35,7 @@ from scout import schemas
 from scout.config import settings
 from scout.nodes.analyse import compute_stats, extract_batch, gather_market
 from scout.nodes.intake import assess_clarity, clarify, load_prefs, route_after_assess
-from scout.nodes.search import broaden, plan_search, review_plan, route_after_screen, route_after_scout, route_after_tools, scout, screen
+from scout.nodes.search import broaden, pay_search, plan_search, review_plan, route_after_pay, route_after_screen, route_after_scout, route_after_tools, scout, screen
 from scout.nodes.write import finalize, route_after_verify, save_prefs, verify_brief, write_brief
 from scout.state import ScoutState
 from scout.tools.jobs import TOOLS
@@ -50,6 +52,7 @@ def build_graph() -> StateGraph:
     g.add_node("tools", ToolNode(TOOLS, handle_tool_errors=True))
     g.add_node("screen", screen)
     g.add_node("broaden", broaden)
+    g.add_node("pay_search", pay_search)
     g.add_node("extract_batch", extract_batch)
     g.add_node("gather_market", gather_market)
     g.add_node("compute_stats", compute_stats)
@@ -67,8 +70,10 @@ def build_graph() -> StateGraph:
     g.add_edge("review_plan", "scout")
     g.add_conditional_edges("scout", route_after_scout, ["tools", "screen"])
     g.add_conditional_edges("tools", route_after_tools, ["scout", "screen"])
-    # Decision 2: enough relevant postings? If not, broaden (max 2). If yes, fan out extraction in parallel.
-    g.add_conditional_edges("screen", route_after_screen, ["broaden", "extract_batch", "gather_market"])
+    # Decision 2: enough relevant postings? If not, broaden (max 2). If yes, look for more ads that show pay
+    # (pay figures only), then fan out extraction in parallel.
+    g.add_conditional_edges("screen", route_after_screen, ["broaden", "pay_search", "gather_market"])
+    g.add_conditional_edges("pay_search", route_after_pay, ["extract_batch", "gather_market"])
     g.add_edge("broaden", "scout")
     g.add_edge("extract_batch", "gather_market")
     g.add_edge("gather_market", "compute_stats")

@@ -136,7 +136,7 @@ def test_route_after_scout():
     assert route_after_scout({"messages": [AIMessage("done")]}) == "screen"
 
 
-@pytest.mark.parametrize("relevant,steps,want", [(5, 0, "broaden"), (5, 2, "compute_stats_or_send"), (0, 2, "gather_market")])
+@pytest.mark.parametrize("relevant,steps,want", [(5, 0, "broaden"), (5, 2, "pay_search"), (0, 2, "gather_market")])
 def test_route_after_screen(relevant, steps, want):
     from scout.schemas import Posting
 
@@ -148,8 +148,22 @@ def test_route_after_screen(relevant, steps, want):
         "postings": {i: Posting(id=i, title="x") for i in ids},
         "request": HiringRequest(role="x"),
     }
-    out = route_after_screen(st)
-    if want == "compute_stats_or_send":
-        assert isinstance(out, list) and out[0].node == "extract_batch"
-    else:
-        assert out == want
+    assert route_after_screen(st) == want
+
+
+def test_route_after_pay_fans_out_main_and_extra_ads():
+    from scout.nodes.search import route_after_pay
+    from scout.schemas import Posting
+
+    ids = [str(i) for i in range(30)]
+    extra = [f"x{i}" for i in range(30)]
+    st = {
+        "relevant_ids": ids,
+        "pay_extra_ids": extra,
+        "postings": {i: Posting(id=i, title="x") for i in ids + extra},
+        "request": HiringRequest(role="x"),
+    }
+    out = route_after_pay(st)
+    assert isinstance(out, list) and {s.node for s in out} == {"extract_batch"}
+    assert sum(len(s.arg["batch"]) for s in out) == 60
+    assert route_after_pay({"relevant_ids": [], "pay_extra_ids": [], "postings": {}, "request": HiringRequest()}) == "gather_market"

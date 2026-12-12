@@ -34,6 +34,7 @@ class ScoutState(TypedDict, total=False):
     raw_request: str  # what the user typed or said
     auto_approve: bool  # skip the plan-review pause (CLI batch runs, samples)
     prefs: dict  # saved preferences loaded from the long-term Store (currency, country)
+    ask_level: bool  # ask which level the recruiter is hiring for (the dashboard does; batch runs do not)
 
     # ---- understanding the request
     request: HiringRequest  # structured request, refined after each clarification round
@@ -52,6 +53,8 @@ class ScoutState(TypedDict, total=False):
     fetched_count: int  # unique postings after near-duplicate removal
     repost_counts: dict[str, int]  # kept posting id -> how many copies of it were found (only jobs posted 2+ times)
     broaden_steps: Annotated[list[BroadenStep], add]  # how the search was widened, if it was
+    pay_extra_ids: list[str]  # ads from the extra search for ads with pay: used for pay figures only
+    pay_window_days: int  # date window that extra search used (30, or 90 when 30 gave too few salaries)
     errors: Annotated[list[str], add]  # handled failures (API, LLM), reported in run notes
 
     # ---- analysis

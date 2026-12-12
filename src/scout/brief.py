@@ -44,7 +44,35 @@ def lead_skills(stats: MarketStats) -> list:
     return [s for s in _hard_first(stats.skills) if s.share >= LEAD_SHARE and s.skill.lower() not in SOFT][:5]
 
 
+def _lvl_word(level: str) -> str:
+    return "mid-level" if level == "mid" else level
+
+
+def pay_source(pay) -> str:
+    """Where the salaries behind the pay figures came from, in one or two plain sentences."""
+    out = []
+    if pay.n_extra:
+        main = pay.n_disclosed - pay.n_extra
+        out.append(f"Salaries: {main} from the matching job ads and {pay.n_extra} from an extra search for ads that show a salary (last {pay.window_days} days).")
+    if pay.n_capped:
+        out.append(f"At most {pay.company_cap} salaries per company are counted ({pay.n_capped} left out).")
+    out.append("Salary guesses added by the job site are not counted.")
+    return " ".join(out)
+
+
+def target_pay(stats: MarketStats):
+    """The pay figures for the level the recruiter is hiring for, when there are 10+ salaries at that level."""
+    lvl = stats.target_level
+    S = stats.stats
+    if not lvl:
+        return None
+    m, lo, hi = S.get(f"pay_median:{lvl}"), S.get(f"pay_p25:{lvl}"), S.get(f"pay_p75:{lvl}")
+    return (lvl, m, lo, hi) if m and lo and hi and m.n >= 10 else None
+
+
 def _job_level(stats: MarketStats) -> str | None:
+    if stats.target_level:  # the recruiter said which level they hire for
+        return stats.target_level
     known = {k: v for k, v in stats.seniority_mix.items() if k != "unspecified" and v}
     total = sum(stats.seniority_mix.values())
     if not known or not total:
@@ -71,7 +99,11 @@ def actions(stats: MarketStats) -> list[Action]:
     """What a recruiter should do, as rules over the stats. Deterministic and fully traceable. Plain words only."""
     S, out = stats.stats, []
     pay = stats.pay
-    if pay.n_disclosed >= MIN_PAY_N:
+    tp = target_pay(stats)
+    if tp:
+        lvl, m, lo, hi = tp
+        out.append(Action(text=f"Budget within {lo.display} to {hi.display} a year for a {_lvl_word(lvl)} hire: half of {_lvl_word(lvl)} offers sit there and {m.display} is typical. {hi.display} would beat 3 out of 4 of them.", stat_ids=[lo.id, hi.id, m.id]))
+    elif pay.n_disclosed >= MIN_PAY_N:
         lvl = _job_level(stats)
         lp = S.get(f"pay_median:{lvl}") if lvl else None
         line = f"Budget within {S['pay_p25'].display} to {S['pay_p75'].display} a year: half of all offers sit there and {S['pay_median'].display} is typical. {S['pay_p75'].display} would beat 3 out of 4 competing ads."
@@ -167,7 +199,16 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
             so_what=("Candidates have choices, so the job ad must stand out on pay and clarity." if stats.outlook != "Favourable" else "A clear, fairly paid job ad should attract enough candidates.") if busy else "With this little data, treat every number as a rough guide and check it with the client.",
             stat_ids=["relevant_postings", "distinct_employers", "window_days", "fresh_7d_share"],
         ))
-    if stats.pay.n_disclosed >= MIN_PAY_N:
+    tp = target_pay(stats)
+    if tp:
+        lvl, m, lo, hi = tp
+        ins.append(DraftInsight(
+            headline=f"A {_lvl_word(lvl)} hire typically earns {m.display}",
+            claim=f"Half of the {_lvl_word(lvl)} offers fall between {lo.display} and {hi.display} a year; across all levels the typical offer is {S['pay_median'].display}.",
+            so_what=f"Budget from the {_lvl_word(lvl)} range, not the all-level figure.",
+            stat_ids=[m.id, lo.id, hi.id, "pay_median"],
+        ))
+    elif stats.pay.n_disclosed >= MIN_PAY_N:
         ins.append(
             DraftInsight(
                 headline=f"Typical pay is {S['pay_median'].display} a year",
@@ -266,7 +307,8 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
         ins.append(DraftInsight(headline="Small sample", claim=f"{S['fetched_postings'].display} job ads were found before filtering.", so_what="Results are based on a small sample.", stat_ids=["fetched_postings"]))
 
     lead = [s.skill for s in lead_skills(stats)[:3]]
-    pay_line = f" Pay: {S['pay_p25'].display} to {S['pay_p75'].display} a year." if stats.pay.n_disclosed >= MIN_PAY_N else ""
+    tp = target_pay(stats)
+    pay_line = f" Pay: {tp[2].display} to {tp[3].display} a year." if tp else (f" Pay: {S['pay_p25'].display} to {S['pay_p75'].display} a year." if stats.pay.n_disclosed >= MIN_PAY_N else "")
     title = stats.titles[0].title if stats.titles else role
     opener = f"{title}, {place}.{pay_line}" + (f" You will work with {_join(lead)}." if lead else "")
     reasons = [s for s in stats.outlook_signals if s.points != 0] or stats.outlook_signals[:1]
@@ -388,9 +430,17 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
     lead = [backed[x.lower()] for x in draft.lead_skills if x.lower() in backed] or list(backed.values())[:3] or [NO_SKILLS]
 
     pay = stats.pay
-    if pay.n_disclosed >= MIN_PAY_N and pay.p25 is not None:
+    tp = target_pay(stats)
+    pay_level = None
+    if tp:
+        lvl, m, lo, hi = tp
+        band = f"{lo.display} – {hi.display} per year"
+        pay_level = lvl
+        note = f"Half of the {m.n} {_lvl_word(lvl)} salaries fall in this range. " + pay_source(pay)
+    elif pay.n_disclosed >= MIN_PAY_N and pay.p25 is not None:
         band = f"{format_money(pay.p25, req.country)} – {format_money(pay.p75, req.country)} per year"
-        note = f"Half of the {pay.n_disclosed} job ads that show a salary fall in this range. Salary guesses added by the job site are not counted."
+        thin = f" Only {stats.target_level_n} salaries are for {_lvl_word(stats.target_level)} roles, so this range covers all levels." if stats.target_level else ""
+        note = f"Half of the {pay.n_disclosed} salaries fall in this range.{thin} " + pay_source(pay)
     else:
         band = None
         note = f"Only {pay.n_disclosed} job ads show a salary: not enough for a reliable range." if pay.n_disclosed else "No job ads show a salary, so there is no pay range."
@@ -405,6 +455,7 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
             job_title=draft.suggested_title,
             salary_band=band,
             salary_band_note=note,
+            pay_level=pay_level,
             top_skills=lead,
             jd_opener=draft.jd_opener,
             actions=actions(stats),
@@ -505,7 +556,9 @@ def _one_minute(b: MarketBrief) -> list[str]:
     """Five lines a busy hiring manager reads first."""
     S, r = b.stats, b.recommendations
     out = [f"- **How hard to hire:** {b.hiring_outlook.rating}. {b.hiring_outlook.reason}"]
-    if r.salary_band:
+    if r.salary_band and r.pay_level and f"pay_median:{r.pay_level}" in S:
+        out.append(f"- **What to pay:** for a {_lvl_word(r.pay_level)} hire, typically {S[f'pay_median:{r.pay_level}'].display} a year; most offers sit between {r.salary_band.replace(' per year', '').replace(' – ', ' and ')}. Across all levels: {S['pay_median'].display}.")
+    elif r.salary_band:
         out.append(f"- **What to pay:** typically {S['pay_median'].display} a year; most offers sit between {S['pay_p25'].display} and {S['pay_p75'].display}.")
     else:
         out.append("- **What to pay:** too few job ads show a salary to set a range; agree it with the client.")

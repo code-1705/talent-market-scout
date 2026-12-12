@@ -10,8 +10,9 @@ from langgraph.types import Send, interrupt
 from scout import llm, offline, prompts
 from scout.analysis.demand import dedupe_key
 from scout.config import settings
-from scout.schemas import BroadenStep, SearchPlan, TitleVerdicts
+from scout.schemas import BroadenStep, Posting, SearchLog, SearchPlan, TitleVerdicts
 from scout.state import ScoutState
+from scout.tools import adzuna
 from scout.tools.jobs import TOOLS
 
 
@@ -90,6 +91,27 @@ def route_after_tools(state: ScoutState) -> str:
     return "scout" if state.get("scout_steps", 0) < settings().max_scout_steps else "screen"
 
 
+def _judge_titles(role: str, plan: SearchPlan, titles: list[str]) -> tuple[dict[str, bool], list[str]]:
+    """Is each job title the requested role? One LLM call per 80 titles, rules as the fallback."""
+    verdicts: dict[str, bool] = {}
+    errors: list[str] = []
+    for i in range(0, len(titles), 80):
+        chunk = titles[i : i + 80]
+        user = json.dumps({"requested_role": role, "searched_titles": plan.title_variants, "titles": chunk}, ensure_ascii=False)
+        fallback = lambda c=chunk: offline.title_relevance(role, plan.title_variants, c)  # noqa: E731
+        try:
+            res = llm.structured(TitleVerdicts, prompts.SCREEN, user, offline=fallback, kind="extract", effort="low")
+        except llm.LLMError as e:
+            errors.append(f"title screening fell back to rules: {e}")
+            res = fallback()
+        got = {v.title: v.relevant for v in res.verdicts}
+        missing = [t for t in chunk if t not in got]
+        if missing:  # model skipped some titles: judge those by rule rather than drop them
+            got.update({v.title: v.relevant for v in offline.title_relevance(role, plan.title_variants, missing).verdicts})
+        verdicts.update(got)
+    return verdicts, errors
+
+
 def screen(state: ScoutState) -> dict:
     """De-duplicate re-posts, then judge relevance on unique titles (one LLM call per 80 titles, not per posting)."""
     postings = state.get("postings", {})
@@ -109,23 +131,7 @@ def screen(state: ScoutState) -> dict:
             best[k] = pid
     unique = [postings[i] for i in best.values()]
 
-    titles = sorted({p.title for p in unique})
-    verdicts: dict[str, bool] = {}
-    errors = []
-    for i in range(0, len(titles), 80):
-        chunk = titles[i : i + 80]
-        user = json.dumps({"requested_role": role, "searched_titles": plan.title_variants, "titles": chunk}, ensure_ascii=False)
-        fallback = lambda c=chunk: offline.title_relevance(role, plan.title_variants, c)  # noqa: E731
-        try:
-            res = llm.structured(TitleVerdicts, prompts.SCREEN, user, offline=fallback, kind="extract", effort="low")
-        except llm.LLMError as e:
-            errors.append(f"title screening fell back to rules: {e}")
-            res = fallback()
-        got = {v.title: v.relevant for v in res.verdicts}
-        missing = [t for t in chunk if t not in got]
-        if missing:  # model skipped some titles: judge those by rule rather than drop them
-            got.update({v.title: v.relevant for v in offline.title_relevance(role, plan.title_variants, missing).verdicts})
-        verdicts.update(got)
+    verdicts, errors = _judge_titles(role, plan, sorted({p.title for p in unique}))
 
     relevant = [p for p in unique if verdicts.get(p.title)]
     relevant.sort(key=lambda p: p.created or "", reverse=True)
@@ -143,7 +149,75 @@ def _enough(state: ScoutState) -> bool:
 def route_after_screen(state: ScoutState):
     if not _enough(state) and len(state.get("broaden_steps", [])) < settings().max_broaden:
         return "broaden"
-    ids = state.get("relevant_ids", [])
+    return "pay_search" if state.get("relevant_ids") else "gather_market"
+
+
+def pay_search(state: ScoutState) -> dict:
+    """Most job ads hide pay, so the main search alone often gives a thin pay sample (13 salaries in 274 Indian
+    software engineer ads). This asks the jobs API for ads that DO show a salary, for the same titles and place.
+    Those ads feed the pay figures only: counts, competitors, skills and the share of ads showing pay still come
+    from the main search, so none of them is skewed toward ads with a salary. If the planned window gives too few
+    salaries, it looks back 90 days, and says so."""
+    s = settings()
+    plan = state["plan"]
+    postings = state.get("postings", {})
+    if not (s.use_offline_jobs or s.adzuna_ready) or s.source_off("adzuna"):
+        return {"pay_extra_ids": [], "pay_window_days": plan.max_days_old}
+    country = (state["request"].country or plan.country or "us").lower()
+    role = state["request"].role or plan.title_variants[0]
+    relevant = [postings[i] for i in state.get("relevant_ids", []) if i in postings]
+    taken = {dedupe_key(p) for p in relevant}
+    have_pay = sum(1 for p in relevant if _paid(p))
+    cap = s.max_pay_extra
+    errors: list[str] = []
+    logs: list[SearchLog] = []
+    found: dict[str, Posting] = {}
+    window = plan.max_days_old
+    windows = [window] + ([90] if window < 90 else [])
+    for days in windows:
+        found.clear()
+        keys = set(taken)
+        for title in plan.title_variants:
+            page, got, total, err = 1, 0, None, None
+            while len(found) < cap and page <= 8:
+                try:
+                    total, res = adzuna.search(country, title, plan.where, distance_km=plan.distance_km, max_days_old=days, page=page, per_page=50, salary_only=True)
+                except adzuna.JobsAPIError as e:
+                    err = str(e)
+                    errors.append(f"pay search: '{title}' / '{plan.where}': {e}")
+                    break
+                for p in res:
+                    k = dedupe_key(p)
+                    if _paid(p) and p.id not in postings and k not in keys and len(found) < cap:
+                        keys.add(k)
+                        found[p.id] = p.model_copy(update={"found_by": f"pay search: {title}"})
+                        got += 1
+                if len(res) < 50:
+                    break
+                page += 1
+            logs.append(SearchLog(query=f"{title} (ads with pay, {days} days)", where=plan.where or "(whole country)", returned=got, new=got, total_available=total, error=err))
+            if len(found) >= cap:
+                break
+        # keep only ads whose title is the requested role
+        verdicts, errs = _judge_titles(role, plan, sorted({p.title for p in found.values()}))
+        errors += errs
+        found = {i: p for i, p in found.items() if verdicts.get(p.title)}
+        if have_pay + len(found) >= s.enough_pay or days == windows[-1]:
+            break
+    out: dict = {"postings": dict(found), "pay_extra_ids": list(found), "pay_window_days": days, "searches": logs}
+    if errors:
+        out["errors"] = errors
+    return out
+
+
+def _paid(p: Posting) -> bool:
+    return bool(p.salary_min or p.salary_max) and not p.salary_is_predicted
+
+
+def route_after_pay(state: ScoutState):
+    """Fan out fact extraction in parallel: the main ads plus the extra ads with pay (their level and pay period
+    are needed for pay by level)."""
+    ids = list(state.get("relevant_ids", [])) + [i for i in state.get("pay_extra_ids", []) if i not in set(state.get("relevant_ids", []))]
     if not ids:
         return "gather_market"
     postings = state["postings"]

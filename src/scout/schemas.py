@@ -232,6 +232,13 @@ class PayStats(BaseModel):
     max: float | None
     hourly_converted: int = 0
     monthly_converted: int = 0
+    # Where the salaries came from. share_disclosed is always about the main job ads; the pay figures may also use
+    # ads from an extra search for ads that show a salary (most job ads hide pay, so the main ads alone are thin).
+    n_in_sample: int = 0  # salaries among the main job ads
+    n_extra: int = 0  # salaries from the extra search for ads with pay
+    n_capped: int = 0  # salaries left out because one company already had `company_cap` of them
+    company_cap: int = 0
+    window_days: int | None = None  # date window of the extra pay search, when it ran
 
 
 class OutlookSignal(BaseModel):
@@ -344,6 +351,8 @@ class MarketStats(BaseModel):
     n_agency_ads: int = 0
     n_agencies: int = 0
     market: MarketContext | None = None
+    target_level: str | None = Field(None, description="The level the recruiter is hiring for, if they said one.")
+    target_level_n: int = Field(0, description="Salaries at the target level.")
     outlook_signals: list[OutlookSignal]
     outlook_score: int
     outlook: OutlookRating
@@ -420,6 +429,7 @@ class Recommendations(BaseModel):
     job_title: str
     salary_band: str | None
     salary_band_note: str
+    pay_level: str | None = None  # the level the salary band is for; None = all levels
     top_skills: list[str]
     jd_opener: str
     actions: list[Action] = Field(default_factory=list)

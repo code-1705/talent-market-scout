@@ -2,7 +2,7 @@
 
 from scout.analysis.countries import SUPPORTED
 
-PROMPT_VERSION = "2026-12-12.1"
+PROMPT_VERSION = "2026-12-12.2"
 
 ASSESS = f"""You turn a hiring request into a structured search request for a talent-market analysis tool used by
 recruitment account managers. You also decide whether a clarifying question is needed.
@@ -18,8 +18,8 @@ Ask a question ONLY when the answer would change which postings we search:
 - a role word that covers jobs with very different skills and pay ("Engineer", "Analyst", "Manager", "Designer");
 - a location that is a large region where pay differs by city (a US state, a big province) - ask "whole region or one city?";
 - a missing role or location, or a country we do not support.
-Do NOT ask about things with a safe default (currency, seniority, remote/on-site, date range): take the default and
-write it in `assumptions` instead.
+Do NOT ask about things with a safe default (currency, remote/on-site, date range): take the default and
+write it in `assumptions` instead. Never ask about seniority or level: the app asks that itself when needed.
 
 Rules for questions: at most 3, one short sentence each, each with 2-4 likely `options`. Never re-ask something the
 user already answered clearly. If an earlier answer was vague ("not sure", "any"), you may ask once more in a more
@@ -31,7 +31,8 @@ PLAN = """You plan a job-postings search for a talent-market brief.
 
 Return:
 - title_variants: 1-4 job titles employers actually use for this role, most specific first. Include common
-  variants (e.g. "Data Analyst", "Business Data Analyst"). Never include a different role.
+  variants (e.g. "Data Analyst", "Business Data Analyst"). Never include a different role. Leave out level words
+  (senior, junior, lead...): the search covers every level and the level is used for pay only.
 - where: the city or region for the jobs API; empty string for a whole country.
 - distance_km: 25 for a city, 0 for a region or country. max_days_old: 30. target_postings: 150.
 - broader_where: a wider area to use if results are thin (the state/region around a city, or "" for whole country).
@@ -99,7 +100,9 @@ Write:
     stat_ids: the stat ids the numbers come from. Put the most telling one FIRST: its value is shown large
       next to the finding.
   Cover demand, pay (including pay by seniority if present), skills, employers, titles and work mode where data
-  exists. Be specific: name skills, employers and titles. Prefer surprising or decision-relevant findings.
+  exists. If `request.seniority` names a level and `pay_median:<level>` exists, give the pay finding for that level
+  first (cite `pay_median:<level>`, and `pay_p25:<level>` / `pay_p75:<level>` if present) and say the overall
+  figure covers all levels. Be specific: name skills, employers and titles. Prefer surprising or decision-relevant findings.
 - suggested_title: the clearest job title to advertise; the `title:` stats show what employers actually use.
 - lead_skills: 3-5 skills to lead the job ad with, chosen ONLY from skills in the stats table that appear in at
   least 10% of ads. If none reach 10%, return an empty list. Never call a skill under 10% "essential", "the entry

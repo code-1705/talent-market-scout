@@ -14,7 +14,9 @@ graph TD;
 	tools(tools<hr/><small><em>__tools = count_postings, search_jobs</em></small>)
 	screen(screen)
 	broaden(broaden)
+	pay_search(pay_search)
 	extract_batch(extract_batch)
+	gather_market(gather_market)
 	compute_stats(compute_stats)
 	write_brief(write_brief)
 	verify_brief(verify_brief)
@@ -27,16 +29,19 @@ graph TD;
 	broaden --> scout;
 	clarify --> assess_clarity;
 	compute_stats --> write_brief;
-	extract_batch --> compute_stats;
+	extract_batch --> gather_market;
 	finalize --> save_prefs;
+	gather_market --> compute_stats;
 	load_prefs --> assess_clarity;
+	pay_search -.-> extract_batch;
+	pay_search -.-> gather_market;
 	plan_search --> review_plan;
 	review_plan --> scout;
 	scout -.-> screen;
 	scout -.-> tools;
 	screen -.-> broaden;
-	screen -.-> compute_stats;
-	screen -.-> extract_batch;
+	screen -.-> gather_market;
+	screen -.-> pay_search;
 	tools -.-> scout;
 	tools -.-> screen;
 	verify_brief -.-> finalize;
@@ -46,4 +51,3 @@ graph TD;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc
-

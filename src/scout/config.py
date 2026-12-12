@@ -59,6 +59,10 @@ class Settings:
     max_scout_steps: int = 6
     max_postings: int = field(default_factory=lambda: _int("SCOUT_MAX_POSTINGS", 400))
     batch_size: int = 25
+    # Extra search for ads that show a salary (pay figures only). Stop at enough_pay salaries; at most max_pay_extra ads.
+    enough_pay: int = field(default_factory=lambda: _int("SCOUT_ENOUGH_PAY", 20))
+    max_pay_extra: int = field(default_factory=lambda: _int("SCOUT_MAX_PAY_EXTRA", 200))
+    pay_company_cap: int = field(default_factory=lambda: _int("SCOUT_PAY_COMPANY_CAP", 5))
     max_brief_attempts: int = 3  # writer gets two chances to fix what the checks flag
 
     # Storage

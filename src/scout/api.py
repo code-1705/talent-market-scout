@@ -41,6 +41,7 @@ NODE_LABELS = {
     "tools": "Fetched postings",
     "screen": "Removed duplicates and unrelated titles",
     "broaden": "Too few postings: widened the search",
+    "pay_search": "Looked for more ads that show a salary",
     "extract_batch": "Read a batch of postings",
     "gather_market": "Checked public market data (trend, official pay, skills)",
     "compute_stats": "Counted pay, skills and employers",
@@ -130,6 +131,9 @@ class Server:
             ev["detail"] = [m.content for m in upd.get("messages", [])]
         elif node == "screen":
             ev["detail"] = [f"{len(upd.get('relevant_ids', []))} relevant of {upd.get('fetched_count', 0)} unique postings"]
+        elif node == "pay_search":
+            w = upd.get("pay_window_days")
+            ev["detail"] = [f"{len(upd.get('pay_extra_ids', []))} more ads that show a salary" + (f" (last {w} days)" if w else "")]
         elif node == "broaden":
             ev["detail"] = [s.action for s in upd.get("broaden_steps", [])]
         elif node == "plan_search" and "plan" in upd:
@@ -171,6 +175,7 @@ def server() -> Server:
 class StartBody(BaseModel):
     request: str
     auto_approve: bool = False
+    ask_level: bool = True  # ask which level the recruiter is hiring for, if the request does not say
 
 
 class ResumeBody(BaseModel):
@@ -197,7 +202,7 @@ def start(body: StartBody) -> dict:
     run = Run(id=uuid.uuid4().hex[:12], request=text)
     S.runs[run.id] = run
     S.emit(run, {"type": "started", "request": text})
-    S.start(run, {"raw_request": text, "auto_approve": body.auto_approve})
+    S.start(run, {"raw_request": text, "auto_approve": body.auto_approve, "ask_level": body.ask_level})
     return {"id": run.id}
 
 
@@ -252,7 +257,7 @@ def _state(run_id: str) -> dict:
 def get_run(run_id: str) -> dict:
     st = _state(run_id)
     postings = st.get("postings", {})
-    rel = st.get("relevant_ids", [])
+    rel = list(st.get("relevant_ids", [])) + list(st.get("pay_extra_ids", []))  # extra ads with pay back the pay figures
     return {
         "brief": json.loads(st["brief"].model_dump_json()),
         "stats": json.loads(st["stats"].model_dump_json()),

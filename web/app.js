@@ -300,6 +300,13 @@ const MODES = ["onsite", "hybrid", "remote", "unspecified"];
 const KINDS = ["Permanent", "Contract", "Part-time", "Not stated"];
 const MODE_NAME = { remote: "Remote", hybrid: "Hybrid", onsite: "In the office", unspecified: "Not stated" };
 const LEVEL_NAME = { intern: "Intern", junior: "Junior", mid: "Mid-level", senior: "Senior", lead: "Lead", unspecified: "Not stated" };
+// Where the salaries behind the pay figures came from (same words as the brief's note).
+function paySource(p) {
+  const out = [];
+  if (p.n_extra) out.push(`${p.n_disclosed - p.n_extra} salaries from the matching job ads and ${p.n_extra} from an extra search for ads that show a salary (last ${p.window_days} days).`);
+  if (p.n_capped) out.push(`At most ${p.company_cap} salaries per company are counted (${p.n_capped} left out).`);
+  return out.join(" ");
+}
 const KIND_NAME = { Permanent: "Permanent", Contract: "Contract", "Part-time": "Part-time", "Not stated": "Not stated" };
 const RAMP = ["var(--d1)", "var(--d2)", "var(--d3)", "var(--d4)"];
 const SOFT = new Set(["communication", "customer service", "stakeholder management", "teamwork", "problem solving", "leadership", "time management", "attention to detail"]);
@@ -496,6 +503,10 @@ function renderBrief() {
   const oi = ORDER.indexOf(st.outlook);
   const has = (id) => s[id] && s[id].display;
   const payOk = st.pay.n_disclosed >= 5 && has("pay_median");
+  // The level the recruiter is hiring for: lead with its pay when 10+ salaries back it.
+  const tl = st.target_level, tlName = tl ? (LEVEL_NAME[tl] || cap(tl)) : "";
+  const tlOk = !!(tl && s[`pay_median:${tl}`] && s[`pay_p25:${tl}`] && s[`pay_p75:${tl}`] && s[`pay_median:${tl}`].n >= 10);
+  const paySrc = payOk ? paySource(st.pay) : "";
   const date = new Date(b ? b.generated_at : Date.now()).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   const offline = b ? /SAMPLE/i.test(b.run_notes.data_source) : S.offline;
   const wk = st.weekly || [];
@@ -508,7 +519,7 @@ function renderBrief() {
   // ---------- header + filters
   let html = `<div class="dash-head" id="overview">
       <div class="title"><div class="crumb">Hiring market dashboard · updated ${esc(date)}</div>
-        <h1>${esc(role)}${b ? ` · ${esc(b.location)}` : ""}</h1></div>
+        <h1>${esc(role)}${b ? ` · ${esc(b.location)}` : ""}</h1>${tl ? `<div class="crumb">Hiring at ${esc(tlName.toLowerCase())} level</div>` : ""}</div>
       <div class="filters">
         <span class="filter">Period <b>${has("window_days") ? `Last ${esc(s.window_days.display)}` : "–"}</b></span>
       </div>
@@ -517,7 +528,8 @@ function renderBrief() {
         <button class="btn primary" id="presentBtn">${I("M2 3h12v8H2zM8 11v3M5 14h6")}Present</button></div>` : ""}
     </div>`;
   if (thin) html += `<div class="flag">${st.relevant ? `<b>Limited data.</b> Only ${st.relevant} matching job ads were found` : `<b>No matching job ads.</b> None were found`}${b && b.run_notes.broaden_steps.length ? `, even after widening the search ${b.run_notes.broaden_steps.length} times` : ""}. Treat the numbers as a rough guide.</div>`;
-  else if (st.pay.share_disclosed < 0.5 && st.pay.n_disclosed >= 5) html += `<div class="flag"><span><b>About the pay numbers:</b> only ${pct(st.pay.share_disclosed)} of job ads show a salary, so pay figures come from those ${st.pay.n_disclosed} ads.</span></div>`;
+  else if (st.pay.share_disclosed < 0.5 && st.pay.n_disclosed >= 5) html += `<div class="flag"><span><b>About the pay numbers:</b> only ${pct(st.pay.share_disclosed)} of job ads show a salary, so ${st.pay.n_extra ? `we also searched for ads that do. Pay figures come from ${st.pay.n_disclosed} salaries (${st.pay.n_extra} from that extra search, last ${st.pay.window_days} days).` : `pay figures come from those ${st.pay.n_disclosed} ads.`}</span></div>`;
+  if (tl && !tlOk && payOk) html += `<div class="flag"><span><b>${esc(tlName)} pay:</b> only ${st.target_level_n} salaries are for ${esc(tlName.toLowerCase())} roles, too few for their own range. Pay figures below cover all levels.</span></div>`;
 
   // ---------- KPI strip
   const kpi = (id, label, value, note, extra = "", style = "") => `<button class="kpi" ${id ? `data-stat="${esc(id)}"` : ""}><span class="kpi-label">${esc(label)}</span><span class="kpi-value" style="${style}">${value}</span><span class="kpi-note">${note}</span>${extra}</button>`;
@@ -525,8 +537,9 @@ function renderBrief() {
   html += `<div class="kpis">
     ${kpi("relevant_postings", "Open job ads", st.relevant, deltaTxt || (has("fresh_7d_share") ? `${esc(s.fresh_7d_share.display)} posted this week` : ""), sparkline(wk))}
     ${kpi("distinct_employers", "Companies hiring", has("distinct_employers") ? esc(s.distinct_employers.display) : "0", has("top5_employer_share") ? `Top 5 post ${esc(s.top5_employer_share.display)} of ads` : "")}
-    ${kpi(payOk ? "pay_median" : "", "Typical yearly pay", payOk ? esc(s.pay_median.display) : "–", payOk ? `Usual range ${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "Too few ads show a salary")}
-    ${kpi("pay_disclosed_share", "Ads that show salary", has("pay_disclosed_share") ? esc(s.pay_disclosed_share.display) : "–", `${st.pay.n_disclosed} of ${st.relevant} job ads`, `<div class="meterbar"><span style="width:${st.pay.share_disclosed * 100}%"></span></div>`)}
+    ${tlOk ? kpi(`pay_median:${tl}`, `Typical pay, ${tlName.toLowerCase()}`, esc(s[`pay_median:${tl}`].display), `Usual range ${esc(s[`pay_p25:${tl}`].display)} – ${esc(s[`pay_p75:${tl}`].display)} · all levels ${esc(s.pay_median.display)}`)
+      : kpi(payOk ? "pay_median" : "", "Typical yearly pay", payOk ? esc(s.pay_median.display) : "–", payOk ? `Usual range ${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "Too few ads show a salary")}
+    ${kpi("pay_disclosed_share", "Ads that show salary", has("pay_disclosed_share") ? esc(s.pay_disclosed_share.display) : "–", `${st.pay.n_in_sample ?? st.pay.n_disclosed} of ${st.relevant} job ads`, `<div class="meterbar"><span style="width:${st.pay.share_disclosed * 100}%"></span></div>`)}
     ${kpi(has("median_age_days") ? "median_age_days" : "", "Typical ad age", has("median_age_days") ? esc(s.median_age_days.display) : "–", "Half the ads are newer than this")}
     <a class="kpi" href="#difficulty" style="text-decoration:none;color:inherit"><span class="kpi-label">Hiring difficulty</span><span class="kpi-value" style="display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.5vw,22px);white-space:nowrap"><i class="dot" style="background:${V.color}"></i>${esc(V.short)}</span><span class="kpi-note">${V.score} of 3 on our scale · see why</span></a>
   </div>`;
@@ -582,14 +595,14 @@ function renderBrief() {
   let lvSub = "Typical yearly pay, by the experience level the ad asks for.";
   if (lv.length) {
     const max = Math.max(...lv.map((x) => x.median));
-    R.lvl = lv.map((x, i) => ({ name: LEVEL_NAME[x.level] || cap(x.level), value: x.median / max, label: `${s[x.stat_id].display} · ${x.n} ads`, tip: `${LEVEL_NAME[x.level]}: typical pay ${s[x.stat_id].display}, from ${x.n} job ads with a salary`, stat: x.stat_id, cls: RAMP[Math.min(3, Math.round((i / Math.max(1, lv.length - 1)) * 3))].replace("var(--", "f-").replace(")", "") }));
+    R.lvl = lv.map((x, i) => ({ name: (LEVEL_NAME[x.level] || cap(x.level)) + (x.level === tl ? " (your level)" : ""), value: x.median / max, label: `${s[x.stat_id].display} · ${x.n} ads`, tip: `${LEVEL_NAME[x.level]}: typical pay ${s[x.stat_id].display}, from ${x.n} job ads with a salary`, stat: x.stat_id, cls: RAMP[Math.min(3, Math.round((i / Math.max(1, lv.length - 1)) * 3))].replace("var(--", "f-").replace(")", "") }));
     lvBody = hbars(R.lvl, "lvl") + `<div class="legend">Only levels with 5 or more ads that show a salary.</div>`;
     if (lv.length >= 2 && lv[0].median) lvSub = `A ${LEVEL_NAME[lv[lv.length - 1].level].toLowerCase()} earns about ${(lv[lv.length - 1].median / lv[0].median).toFixed(1)}× a ${LEVEL_NAME[lv[0].level].toLowerCase()}.`;
   }
   const payNotes = [st.pay.n_predicted_excluded ? `${st.pay.n_predicted_excluded} salary guesses added by the job site are not counted` : "", st.pay.hourly_converted + st.pay.monthly_converted ? `${st.pay.hourly_converted + st.pay.monthly_converted} hourly or monthly salaries changed to yearly` : ""].filter(Boolean).join(" · ");
   const pts = st.pay_points || [];
   if (payOk && pts.length >= 5) histBody += `<div class="budget"><label for="budgetIn">Check the client's budget</label><div class="budget-row"><span class="budget-cur">${esc(CUR_SYM[st.pay.currency] || st.pay.currency)}</span><input id="budgetIn" inputmode="numeric" placeholder="${esc(Math.round(st.pay.median).toLocaleString())}" value="${S.budget ? esc(S.budget) : ""}" aria-describedby="budgetOut"><span class="muted">a year</span></div><p id="budgetOut" class="budget-out" aria-live="polite"></p></div>`;
-  html += `<div class="row r-75">${panel("pay", "What companies pay", payOk ? `Half of all offers fall between <b>${esc(s.pay_p25.display)}</b> and <b>${esc(s.pay_p75.display)}</b> a year. From ${st.pay.n_disclosed} ads that show a salary.` : "Too few job ads show a salary to set a pay range.", histBody + (payNotes ? `<div class="legend internal" style="margin-top:8px">${esc(payNotes)}.</div>` : ""), `Yearly, ${esc(st.pay.currency)}`)}
+  html += `<div class="row r-75">${panel("pay", "What companies pay", payOk ? `Half of all offers fall between <b>${esc(s.pay_p25.display)}</b> and <b>${esc(s.pay_p75.display)}</b> a year, across all levels. From ${st.pay.n_disclosed} salaries.` : "Too few job ads show a salary to set a pay range.", histBody + (paySrc ? `<div class="legend" style="margin-top:8px">${esc(paySrc)}</div>` : "") + (payNotes ? `<div class="legend internal" style="margin-top:8px">${esc(payNotes)}.</div>` : ""), `Yearly, ${esc(st.pay.currency)}`)}
     ${panel("", "Pay by experience level", esc(lvSub), lvBody)}</div>`;
 
   // ---------- who pays more: skills and companies
@@ -782,8 +795,13 @@ function deckSlides() {
   // 2. in one minute
   const tiles = [
     ["How hard to hire", `<i class="s-dot" style="background:${V.color}"></i>${esc(V.word)}`],
-    ["Typical yearly pay", payOk ? esc(s.pay_median.display) : "Not enough data"],
-    ["Most offers", payOk ? `${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "–"],
+    ...(r.pay_level && s[`pay_median:${r.pay_level}`] ? [
+      [`Typical pay, ${(LEVEL_NAME[r.pay_level] || r.pay_level).toLowerCase()}`, esc(s[`pay_median:${r.pay_level}`].display)],
+      ["Most offers", esc(r.salary_band.replace(" per year", ""))],
+    ] : [
+      ["Typical yearly pay", payOk ? esc(s.pay_median.display) : "Not enough data"],
+      ["Most offers", payOk ? `${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "–"],
+    ]),
     ["Companies hiring", esc(s.distinct_employers.display)],
   ];
   const first = r.actions[0];
@@ -941,7 +959,7 @@ function coverHtml(client) {
   const date = new Date(b.generated_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
   const facts = [
     ["How hard to hire", b.hiring_outlook.rating],
-    ["Typical yearly pay", r.salary_band ? s.pay_median.display : "Not enough data"],
+    [r.pay_level ? `Typical pay, ${(LEVEL_NAME[r.pay_level] || r.pay_level).toLowerCase()}` : "Typical yearly pay", r.salary_band ? (r.pay_level && s[`pay_median:${r.pay_level}`] ? s[`pay_median:${r.pay_level}`].display : s.pay_median.display) : "Not enough data"],
     ["Usual range", r.salary_band ? r.salary_band.replace(" per year", "") : "–"],
     ["Open job ads", s.relevant_postings.display],
     ["Companies hiring", s.distinct_employers.display],

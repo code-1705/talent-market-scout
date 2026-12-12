@@ -87,7 +87,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 65 tests, all offline
+uv run pytest                                         # 75 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
@@ -111,9 +111,11 @@ graph TD
     tools -. step limit .-> screen
     screen -. "too few, < 2 retries" .-> broaden
     broaden --> scout
-    screen -. "enough (Send × N)" .-> extract_batch
-    screen -. none relevant .-> compute_stats
-    extract_batch --> compute_stats
+    screen -. enough .-> pay_search["pay_search: more ads that show a salary"]
+    pay_search -. "Send × N" .-> extract_batch
+    screen -. none relevant .-> gather_market
+    extract_batch --> gather_market
+    gather_market --> compute_stats
     compute_stats --> write_brief
     write_brief --> verify_brief
     verify_brief -. "numbers or words wrong, up to 2 rewrites" .-> write_brief
@@ -125,13 +127,15 @@ graph TD
 |---|---|---|
 | `load_prefs` | Reads saved currency/country for this user from the LangGraph **Store** (long-term memory) | – |
 | `assess_clarity` | Parses the request (+ answers so far) into `HiringRequest`; decides whether to ask | Claude |
-| `clarify` | **Pause 1**: `interrupt()` with 1–3 questions; resumed with `Command(resume=answers)` | – |
+| `clarify` | **Pause 1**: `interrupt()` with 1–3 questions; resumed with `Command(resume=answers)`. The dashboard also asks the level (junior / mid / senior / lead / any) when the request does not say | – |
 | `plan_search` | Title variants, place, radius, date window, fallback area/titles | Claude |
 | `review_plan` | **Pause 2**: approve or edit the plan before any API call (skippable) | – |
 | `scout` ⇄ `tools` | The model decides which tool calls to make (probe counts, fetch, in parallel), bounded to 6 turns | Claude + tools |
 | `screen` | Removes re-posts, then judges relevance on **unique titles** (60 titles, not 300 postings) | Claude |
 | `broaden` | Widen dates and radius, then titles and area. At most twice | – |
+| `pay_search` | Asks Adzuna for ads that **show a salary** (same titles and place), for the pay figures only; looks back 90 days if 30 give under 20 salaries | Claude (title check) |
 | `extract_batch` × N | Per-posting facts in batches of 25, **in parallel via `Send`** | Claude |
+| `gather_market` | Public data around the job ads: trend, official pay, tools asked for, developer pool | – |
 | `compute_stats` | Every number, in Python | – |
 | `write_brief` | Draft from the stats table, citing stat ids | Claude |
 | `verify_brief` | Checks every number against the table, then words against numbers (one small LLM call) | – |
@@ -141,8 +145,9 @@ graph TD
 
 1. **Request clear?** `assess_clarity → clarify | plan_search`. After 2 rounds of vague answers it stops asking,
    takes the most likely reading and records it as an assumption.
-2. **Enough postings?** `screen → broaden | extract_batch (Send) | compute_stats`. "Enough" = 30 *relevant* postings
-   (not raw hits). At most 2 broadening steps, then continue and say so in the brief.
+2. **Enough postings?** `screen → broaden | pay_search | gather_market`. "Enough" = 30 *relevant* postings
+   (not raw hits). At most 2 broadening steps, then continue and say so in the brief. `pay_search` then fans out
+   extraction in parallel (`Send`) over the matching ads plus the extra ads with pay.
 3. **Numbers correct?** `verify_brief → write_brief | finalize`.
 
 ### State
@@ -173,6 +178,21 @@ batches merge without coordination); the stats table; the draft and the final br
 - **Failures never crash a run**: jobs-API calls retry with exponential backoff (429/5xx/timeouts), then the error is
   recorded and the run continues with what it has; every LLM step has a deterministic fallback.
 - **Checkpointer is SQLite**, so a paused run survives a server restart or a browser refresh.
+
+### Pay figures
+
+Most job ads hide pay: in India about 5% show a salary, so 274 matching ads gave only 13 salaries, mostly senior.
+Three rules fix that without skewing anything else ([`pay_search`](src/scout/nodes/search.py), [`salary.py`](src/scout/analysis/salary.py)):
+
+- **An extra search for ads that show a salary** (Adzuna's salary filter), same titles and place. Those ads feed
+  the pay figures only; counts, competitors, skills and "share of ads showing pay" still come from the main ads.
+  Software Engineer, India: 13 salaries became 113. If 30 days give fewer than 20 salaries it looks back 90 days.
+- **At most 5 salaries per company** (its newest), so one company posting the same job 25 times cannot set the rate.
+- **The level the recruiter hires for**: asked in the dashboard, used only to pick which pay to lead with. With 10+
+  salaries at that level, the KPI, salary band, budget advice, slides and PDF show that level's pay, with the
+  all-level figure next to it; with fewer, they say so and show all levels. The search itself stays wide.
+
+Every pay panel says where its salaries came from. Adzuna's own salary guesses are never counted.
 
 ## Data sources
 

@@ -97,5 +97,9 @@ def compute_stats(state: ScoutState) -> dict:
         today=date.today(),
         reposts=state.get("repost_counts", {}),
         market=state.get("market"),
+        pay_extra=[postings[i] for i in state.get("pay_extra_ids", []) if i in postings],
+        pay_window_days=state.get("pay_window_days"),
+        target_level=state["request"].seniority if state["request"].seniority != "unspecified" else None,
+        company_cap=settings().pay_company_cap,
     )
     return {"stats": stats}
