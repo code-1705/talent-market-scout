@@ -4,6 +4,8 @@ A LangGraph agent that turns a hiring request ("Data Analyst, Bangalore") into a
 market brief: how many jobs are open, what they pay, which skills employers want, and how hard the role will be to
 fill. If the request is unclear, it asks first. **Every number in the brief links back to the job postings it came from.**
 
+**Live demo: https://scout.vansshagarrwal.in** (real job ads and Claude; capped at 40 new briefs a day).
+
 ## The one idea
 
 > **The LLM reads. Python counts. The LLM writes. Python checks.**
@@ -87,12 +89,26 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 82 tests, all offline
+uv run pytest                                         # 85 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
 `--offline` forces synthetic data and no LLM. Without keys the agent switches to offline mode by itself and says so
 on screen and in the brief.
+
+### Deploy
+
+The live demo runs on one AWS Lightsail server (1 GB, Mumbai, about $7 a month): Docker Compose runs the app behind
+Caddy, which gets and renews the HTTPS certificate. Files are in `deploy/`.
+
+1. Create an Ubuntu 24.04 server with `deploy/setup.sh` as its launch script (adds swap, installs Docker, clones the
+   repo to `/opt/scout`). Open ports 80 and 443, and point a DNS A record at its fixed IP.
+2. Copy your `.env` to `/opt/scout/.env` with `scp` (keys never go in the repo).
+3. `sudo /opt/scout/deploy/up.sh your.domain`. Run it again to update after a push.
+
+One long-lived server suits the agent: a brief takes 1 to 3 minutes and a paused run must resume in the same process
+(or from its checkpoint on disk), which short-lived serverless functions do not offer. On a public link,
+`SCOUT_RUNS_PER_DAY` and `SCOUT_RUNS_PER_IP_HOUR` cap new runs so the API bill stays small (40 and 5 in the deploy).
 
 ## The graph
 
@@ -245,6 +261,7 @@ src/scout/
   api.py · cli.py  dashboard server and command line
 web/               dashboard: index.html, app.js, style.css (no build step)
 scripts/           make_samples.py · scorecard.py
+deploy/            docker-compose.yml · Caddyfile · setup.sh · up.sh (one-server deploy)
 samples/           sample runs (brief.json, brief.md, transcript.md)
 docs/WRITEUP.md    one-page write-up
 ```
