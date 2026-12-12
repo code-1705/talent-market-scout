@@ -56,7 +56,8 @@ NODE_LABELS = {
 class Run:
     id: str
     request: str
-    status: str = "running"  # running | waiting | done | error
+    status: str = "running"  # running | waiting | done | error | cancelled
+    cancelled: bool = False
     events: list[dict] = field(default_factory=list)
     created: float = field(default_factory=time.time)
 
@@ -99,6 +100,10 @@ class Server:
         try:
             paused = None
             for chunk in self.graph.stream(inp, self.cfg(run.id), stream_mode="updates"):
+                if run.cancelled:  # the user closed the dialog: stop between steps, keep nothing running
+                    run.status = "cancelled"
+                    self.emit(run, {"type": "cancelled"})
+                    return
                 for node, upd in chunk.items():
                     if node == "__interrupt__":
                         paused = upd[0].value
@@ -245,8 +250,23 @@ def resume(run_id: str, body: ResumeBody) -> dict:
         S.runs[run_id] = run
     if run.status == "running":
         raise HTTPException(409, "Run is already running")
+    if run.status == "cancelled":
+        raise HTTPException(409, "This run was cancelled. Start a new brief.")
     S.emit(run, {"type": "resumed"})
     S.start(run, Command(resume=body.value))
+    return {"ok": True}
+
+
+@app.post("/api/runs/{run_id}/cancel")
+def cancel(run_id: str) -> dict:
+    """Stop a run the user walked away from. A paused run just stays as a checkpoint; a running one stops at its next step."""
+    run = server().runs.get(run_id)
+    if run is None or run.status in ("done", "error", "cancelled"):
+        return {"ok": True}
+    run.cancelled = True
+    if run.status == "waiting":
+        run.status = "cancelled"
+        server().emit(run, {"type": "cancelled"})
     return {"ok": True}
 
 
@@ -266,7 +286,7 @@ async def events(run_id: str, start: int = 0):
             for ev in new:
                 yield f"id: {i}\ndata: {json.dumps(ev, ensure_ascii=False)}\n\n"
                 i += 1
-            if new and new[-1]["type"] in ("done", "error", "interrupt"):
+            if new and new[-1]["type"] in ("done", "error", "interrupt", "cancelled"):
                 return
             idle = 0 if new else idle + 1
             if idle and idle % 75 == 0:

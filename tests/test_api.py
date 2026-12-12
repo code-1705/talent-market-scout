@@ -14,7 +14,7 @@ def _events(client, run_id, start=0, timeout=30):
             if line.startswith("data: "):
                 ev = json.loads(line[6:])
                 out.append(ev)
-                if ev["type"] in ("done", "error", "interrupt"):
+                if ev["type"] in ("done", "error", "interrupt", "cancelled"):
                     break
             if time.time() - t0 > timeout:
                 break
@@ -70,3 +70,18 @@ def test_front_page_and_dashboard_routes():
     dash = c.get("/dashboard")
     assert dash.status_code == 200 and 'id="brief"' in dash.text
     assert c.get("/brief/abc123").text == dash.text
+
+
+def test_closing_the_questions_cancels_the_run():
+    """Closing the dialog while questions wait stops the run: it cannot be resumed and its events end."""
+    from scout import api
+
+    api.srv = None
+    c = TestClient(api.app)
+    rid = c.post("/api/runs", json={"request": "Engineer, Texas", "auto_approve": True}).json()["id"]
+    evs = _events(c, rid)
+    assert evs[-1]["type"] == "interrupt"
+    assert c.post(f"/api/runs/{rid}/cancel").json() == {"ok": True}
+    assert _events(c, rid, start=len(evs))[-1]["type"] == "cancelled"
+    assert c.post(f"/api/runs/{rid}/resume", json={"value": {}}).status_code == 409
+    assert c.post("/api/runs/nope/cancel").json() == {"ok": True}  # unknown or finished runs: nothing to do

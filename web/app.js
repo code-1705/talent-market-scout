@@ -105,7 +105,17 @@ function setupVoice() {
     $("say").value = t;
     if (e.results[e.results.length - 1].isFinal) { stopListening(); sendInput(); }
   };
-  recog.onerror = (e) => { stopListening(); if (e.error === "not-allowed") $("voiceNote").textContent = "Microphone blocked. Type instead."; };
+  recog.onerror = (e) => {
+    stopListening();
+    const why = {
+      "not-allowed": "The microphone is blocked. Allow it from the icon in the address bar, or type instead.",
+      "service-not-allowed": "This browser does not allow voice input here. Try Chrome or Edge, or type instead.",
+      "audio-capture": "No microphone was found. Plug one in, or type instead.",
+      network: "Voice input could not reach the browser's speech service. Try Chrome or Edge, or type instead.",
+      "no-speech": "I did not hear anything. Tap the mic and speak, or type instead.",
+    }[e.error];
+    if (why) { $("voiceNote").textContent = why; noteSay(why); }
+  };
   recog.onend = () => stopListening();
   $("mic").onclick = () => { S.voice = true; listening ? recog.stop() : startListening(); };
 }
@@ -134,6 +144,19 @@ function openIntake() {
   speak(hello);
   $("say").value = "";
   setTimeout(() => $("say").focus(), 50);
+}
+// The × button: closing while the agent is reading the request or waiting for answers stops that run,
+// so nothing is left paused on the server and the page does not show a timer that never ends.
+async function cancelIntake() {
+  const live = S.runId && (S.phase === "working" || S.phase === "answer");
+  closeIntake();
+  if (!live) return;
+  const id = S.runId;
+  S.phase = "request"; S.runId = null; S.qQueue = []; S.curQ = null;
+  if (S.es) S.es.close();
+  clearInterval(S.timer);
+  goHome();
+  try { await post(`/api/runs/${id}/cancel`, {}); } catch { /* the run is gone already */ }
 }
 function closeIntake() { $("intake").classList.add("hidden"); window.speechSynthesis?.cancel(); if (listening) recog.stop(); }
 
@@ -247,6 +270,10 @@ function onEvent(ev) {
     clearInterval(S.timer);
     $("steps").querySelectorAll("li.live").forEach((l) => l.classList.remove("live"));
     openPast(S.runId).then(() => { show("progress+brief"); setTimeout(() => $("progress").classList.add("hidden"), 2500); });
+  } else if (ev.type === "cancelled") {
+    S.es.close();
+    clearInterval(S.timer);
+    goHome();
   } else if (ev.type === "error") {
     S.es.close();
     clearInterval(S.timer);
