@@ -848,7 +848,9 @@ function deckSlides() {
   // 3. difficulty
   const sig = b.hiring_outlook.signals.filter((x) => x.points !== 0).concat(b.hiring_outlook.signals.filter((x) => x.points === 0)).slice(0, 4);
   const ORDER = ["Favourable", "Competitive", "Hard to fill"], oi = ORDER.indexOf(st.outlook);
-  out.push(slideH("How hard is this hire?", `${esc(V.word)}. ${esc(b.hiring_outlook.reason.split(". ")[0])}.`,
+  // First sentence of the reason, without a repeated "Rated hard to fill because" and without a doubled full stop.
+  const why = cap(b.hiring_outlook.reason.split(". ")[0].replace(/\.+$/, "").replace(/^rated [a-z ]+?(?: because|:)\s*/i, ""));
+  out.push(slideH("How hard is this hire?", `${esc(V.word)}. ${esc(why)}.`,
     `<div class="s-scale">${ORDER.map((o, k) => `<div class="${k === oi ? "on" : ""}" style="${k === oi ? `--c:${V.color}` : ""}"><span></span>${esc(VERDICT[o].word)}</div>`).join("")}</div>
      <ul class="s-signals">${sig.map((x) => `<li><span class="s-chip ${x.points > 0 ? "up" : x.points < 0 ? "down" : ""}">${x.points > 0 ? "Harder" : x.points < 0 ? "Easier" : "Neutral"}</span><div><b>${esc(x.name)}</b> · ${esc(x.value)}<small>${esc(x.why)}</small></div></li>`).join("")}</ul>`));
 
