@@ -26,7 +26,7 @@ async function boot() {
   $("say").addEventListener("keydown", (e) => { if (e.key === "Enter") sendInput(); });
   setupVoice();
   setupExport();
-  try { setClientView(localStorage.getItem("scout.clientView") === "1"); } catch (e) { /* private mode */ }
+  setClientView(true); // the dashboard always shows the client view; the internal version is a download only
   // From the front page: /dashboard?q=Data%20Analyst%2C%20Manchester starts that brief straight away
   const q = new URLSearchParams(location.search).get("q");
   if (q && !briefIdFromUrl()) {
@@ -501,11 +501,8 @@ function renderBrief() {
         <h1>${esc(role)}${b ? ` · ${esc(b.location)}` : ""}</h1></div>
       <div class="filters">
         <span class="filter">Period <b>${has("window_days") ? `Last ${esc(s.window_days.display)}` : "–"}</b></span>
-        <span class="filter">Job ads <b>${st.relevant}</b></span>
-        <span class="filter">Data <b>${offline ? "Sample (demo)" : "Live job ads"}</b></span>
       </div>
       ${b ? `<div class="tools">
-        <label class="switch" data-tip="Hide internal notes, ready to show a client"><input type="checkbox" id="clientView" ${S.clientView ? "checked" : ""}><span></span>Client view</label>
         <button class="btn" id="shareBtn">${I("M8 2v8M5 7l3 3 3-3M3 13h10")}Share / export</button>
         <button class="btn primary" id="presentBtn">${I("M2 3h12v8H2zM8 11v3M5 14h6")}Present</button></div>` : ""}
     </div>`;
@@ -726,7 +723,6 @@ function renderBrief() {
     root.querySelectorAll("[data-action]").forEach((el) => (el.onclick = () => openEvidence(b.recommendations.actions[el.dataset.action].stat_ids[0])));
     root.querySelectorAll("[data-ins]").forEach((el) => (el.onclick = () => openEvidence(b.insights[el.dataset.ins].stat_ids[0])));
     $("shareBtn").onclick = () => $("exportDlg").showModal();
-    $("clientView").onchange = (e) => setClientView(e.target.checked);
     $("presentBtn").onclick = startPresent;
     const cj = $("copyJd");
     cj.onclick = () => { navigator.clipboard.writeText($("jd").textContent); cj.textContent = "Copied"; };
@@ -926,8 +922,6 @@ function closeDrawer() { $("drawer").classList.add("hidden"); }
 function setClientView(on) {
   S.clientView = on;
   document.body.classList.toggle("client-view", on);
-  try { localStorage.setItem("scout.clientView", on ? "1" : ""); } catch (e) { /* private mode */ }
-  if ($("clientView")) $("clientView").checked = on;
 }
 function coverHtml(client) {
   const b = S.data.brief, s = S.data.stats.stats, r = b.recommendations;

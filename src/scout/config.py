@@ -31,8 +31,9 @@ def _float(name: str, default: float) -> float:
 class Settings:
     # LLM
     llm_mode: str = field(default_factory=lambda: os.getenv("SCOUT_LLM", "auto"))  # auto | anthropic | stub
-    model: str = field(default_factory=lambda: os.getenv("SCOUT_MODEL", "claude-opus-5-5"))
-    extract_model: str = field(default_factory=lambda: os.getenv("SCOUT_EXTRACT_MODEL", "") or os.getenv("SCOUT_MODEL", "claude-opus-5-5"))
+    model: str = field(default_factory=lambda: os.getenv("SCOUT_MODEL", "claude-haiku-5-5"))
+    extract_model: str = field(default_factory=lambda: os.getenv("SCOUT_EXTRACT_MODEL", "") or os.getenv("SCOUT_MODEL", "claude-haiku-5-5"))
+    effort: str = field(default_factory=lambda: os.getenv("SCOUT_EFFORT", "low"))  # one effort level for every call
 
     # Jobs data
     adzuna_app_id: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_ID", ""))

@@ -42,7 +42,7 @@ def chat(kind: str = "main", effort: str = "medium", max_tokens: int = 16000):
     return ChatAnthropic(
         model=s.extract_model if kind == "extract" else s.model,
         max_tokens=max_tokens,
-        reasoning_effort=effort,
+        reasoning_effort=s.effort,  # every call runs at the configured effort (default "low")
         max_retries=3,
         default_request_timeout=180,
     )
