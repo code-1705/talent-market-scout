@@ -67,6 +67,23 @@ def actions(stats: MarketStats) -> list[Action]:
     ym = S.get("years_median")
     if ym and ym.n >= 10:
         out.append(Action(text=f"Ask for about {ym.display} of experience: that is what most competing ads ask. Asking for much more shrinks the pool.", stat_ids=["years_median"]))
+    om, gap = S.get("ext:official_median"), S.get("ext:ads_vs_official")
+    if om and stats.market and stats.market.official_pay:
+        o = stats.market.official_pay[0]
+        line = f"Check the offer against official pay: the US government's figure for {o.occupation} in {o.area} is {om.display} a year ({o.year})"
+        if gap and pay.n_disclosed >= MIN_PAY_N:
+            line += f"; the job ads here typically pay {gap.display} {'more' if (gap.value or 0) >= 0 else 'less'}"
+        out.append(Action(text=line + ".", stat_ids=["ext:official_median"] + (["ext:ads_vs_official"] if gap and pay.n_disclosed >= MIN_PAY_N else [])))
+    tr = S.get("ext:trend_12m")
+    if tr and tr.value is not None and abs(tr.value) >= 10 and stats.market and stats.market.trends:
+        name = stats.market.trends[0].name
+        if tr.value > 0:
+            out.append(Action(text=f"Start the search early: {name} are up {tr.display.lstrip('+')} in a year, so more companies are chasing the same people.", stat_ids=["ext:trend_12m"]))
+        else:
+            out.append(Action(text=f"Use the slower market: {name} are down {tr.display.lstrip('−')} in a year, so candidates have fewer other offers.", stat_ids=["ext:trend_12m"]))
+    am = S.get("applicants_median")
+    if am:
+        out.append(Action(text=f"Plan screening for about {am.display} per job ad: that is how many usually apply to similar jobs.", stat_ids=["applicants_median"]))
     flex = S.get("flexible_share")
     if flex and flex.value is not None and flex.value >= 30:
         out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of competing ads already do.", stat_ids=["flexible_share"]))
@@ -165,6 +182,16 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
                 stat_ids=["top5_employer_share", e.stat_id],
             )
         )
+    tr = S.get("ext:trend_12m")
+    if tr and tr.value is not None and stats.market and stats.market.trends:
+        name = stats.market.trends[0].name
+        up = tr.value >= 0
+        ins.insert(min(2, len(ins)), DraftInsight(
+            headline="Demand is rising" if tr.value >= 10 else ("Demand is falling" if tr.value <= -10 else "Demand is steady"),
+            claim=f"{name} are {'up' if up else 'down'} {tr.display.lstrip('+−')} compared with a year ago (Indeed Hiring Lab).",
+            so_what="Expect more competition for candidates." if tr.value >= 10 else ("Candidates have fewer options, which helps you." if tr.value <= -10 else "No big change in competition from last year."),
+            stat_ids=["ext:trend_12m"],
+        ))
     if len(ins) < 3:
         ins.append(DraftInsight(headline="Small sample", claim=f"{S['fetched_postings'].display} job ads were found before filtering.", so_what="Results are based on a small sample.", stat_ids=["fetched_postings"]))
 
@@ -217,6 +244,7 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
         hiring_outlook=HiringOutlook(rating=stats.outlook, reason=draft.outlook_reason, signals=stats.outlook_signals),
         run_notes=notes,
         stats=stats.stats,
+        market=stats.market,
     )
 
 
@@ -250,11 +278,43 @@ def _market_shape(b: MarketBrief) -> list[str]:
     rp = b.stats.get("reposted_share")
     if rp:
         out += [f"**Posted more than once:** {rp.display} of job ads (re-posting is a sign a job is hard to fill).", ""]
+    am = b.stats.get("applicants_median")
+    if am:
+        out += [f"**People applying:** typically {am.display} per job ad (from {am.n} ads whose board reports it).", ""]
     kinds = sorted((st for k, st in b.stats.items() if k.startswith("job_type:")), key=lambda st: -(st.value or 0))
     if kinds and not (len(kinds) == 1 and kinds[0].id == "job_type:not-stated"):
         out += ["## Type of job", "", "| Type | Share of ads | Job ads |", "|---|---|---|"]
         out += [f"| {st.label.removeprefix('Job ads that are ').capitalize()} | {st.display} | {st.alt_values[0]:.0f} |" if st.alt_values else f"| {st.label.removeprefix('Job ads that are ').capitalize()} | {st.display} | |" for st in kinds]
         out += [""]
+    return out
+
+
+def _wider_market(b: MarketBrief) -> list[str]:
+    """Public data around the job ads, and which sources were used or why not."""
+    m = b.market
+    if not m:
+        return []
+    out: list[str] = []
+    if m.trends or m.official_pay or m.tech_skills or m.talent_pool:
+        out += ["## Wider market (public data)", ""]
+    if m.trends:
+        out += ["**Job ads over time** (Indeed Hiring Lab; 100 = level on 1 Feb 2020)", "", "| Series | Level now | 3 months | 12 months |", "|---|---|---|---|"]
+        sg = lambda v: "–" if v is None else (f"+{v:g}%" if v >= 0 else f"−{abs(v):g}%")  # noqa: E731
+        out += [f"| {t.name} | {t.latest:g} (week of {t.latest_date}) | {sg(t.change_3m)} | {sg(t.change_12m)} |" for t in m.trends] + [""]
+    if m.official_pay:
+        out += [f"**Official pay** (US Bureau of Labor Statistics, {m.official_pay[0].occupation}, SOC {m.official_pay[0].soc})", "", "| Area | Year | 25th percentile | Median | 75th percentile | People employed |", "|---|---|---|---|---|---|"]
+        money = lambda v: "–" if v is None else f"${v:,.0f}"  # noqa: E731
+        out += [f"| {o.area} | {o.year} | {money(o.p25)} | {money(o.median)} | {money(o.p75)} | {o.employment:,} |" if o.employment else f"| {o.area} | {o.year} | {money(o.p25)} | {money(o.median)} | {money(o.p75)} | – |" for o in m.official_pay]
+        gap = b.stats.get("ext:ads_vs_official")
+        out += ["", f"Typical pay in the job ads is {gap.display} compared with the official median." if gap else "", ""]
+    if m.tech_skills and m.tech_skills.skills:
+        out += [f"**Software and tools asked for** (O*NET, {m.tech_skills.occupation}): " + ", ".join(f"{s.name}" + (f" ({s.share}% of ads)" if s.share is not None else "") + (" (hot)" if s.hot else "") for s in m.tech_skills.skills), ""]
+    if m.talent_pool:
+        tp = m.talent_pool
+        out += [f"**Developers on GitHub in {tp.location}:** {tp.total:,} users list it as their location" + ("; " + ", ".join(f"{x.count:,} code in {x.title}" for x in tp.by_language) if tp.by_language else "") + ". A rough sign of the local pool: not everyone is looking for a job.", ""]
+    if m.sources:
+        out += ["## Where the data came from", "", "| Source | Gives | Status | Used |", "|---|---|---|---|"]
+        out += [f"| [{s.label}]({s.url}) | {s.what} | {s.status} | {s.count if s.count is not None else ''} |" for s in m.sources] + [""]
     return out
 
 
@@ -269,13 +329,15 @@ def to_markdown(b: MarketBrief) -> str:
     if r.actions:
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]
     L += _market_shape(b)
+    L += _wider_market(b)
     L += ["## Key insights", ""]
     for i in b.insights:
         L += [f"**{i.headline}** · _{i.confidence} confidence, based on {i.n} job ads_  ", f"{i.claim}  ", f"→ {i.so_what}", ""]
     L += ["## Job ad opener", "", f"> {r.jd_opener}", "", f"_Salary band: {r.salary_band_note}_", ""]
     L += ["## Why this outlook", "", "| Signal | Value | Points | Why |", "|---|---|---|---|"]
     L += [f"| {s.name} | {s.value} | {s.points:+d} | {s.why} |" for s in b.hiring_outlook.signals]
-    L += ["", "_This score uses job ads only, so it measures how many companies want these people. It cannot see how many candidates are looking._"]
+    supply = [x for x in ("applicants_median",) if x in b.stats]
+    L += ["", "_This score is mostly about demand: how many companies want these people." + (" It also uses how many people applied, where the job board reports it._" if supply else " It cannot see how many candidates are looking._")]
     L += ["", "## Run notes", ""]
     if rn.questions_asked:
         L += ["**Questions asked**", ""] + [f"- Q: {q.question}  \n  A: {q.answer}" for q in rn.questions_asked] + [""]
@@ -293,5 +355,5 @@ def to_markdown(b: MarketBrief) -> str:
         L += ["", "**Errors handled**", ""] + [f"- {e}" for e in rn.errors[:10]]
     L += ["", "## Evidence", "", "| Number | Value | Based on (job ads) | Job ads behind it |", "|---|---|---|---|"]
     for s in b.stats.values():
-        L.append(f"| {s.label} | {s.display} | {s.n} | {len(s.posting_ids)} |")
+        L.append(f"| {s.label} | {s.display} | public data | – |" if s.id.startswith("ext:") else f"| {s.label} | {s.display} | {s.n} | {len(s.posting_ids)} |")
     return "\n".join(L) + "\n"

@@ -1,12 +1,12 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-12T05:03:37+00:00",
+  "generated_at": "2026-12-12T05:24:32+00:00",
   "summary": "There are 180 job ads for Data Analyst in Bangalore, from 53 companies. This role will be hard to fill: lots of new ads, so companies are hiring right now.",
   "insights": [
     {
       "headline": "Strong, active demand",
-      "claim": "180 job ads from 53 companies in the last 30 days; 48% went up in the last week.",
+      "claim": "180 job ads from 53 companies in the last 30 days; 47% went up in the last week.",
       "so_what": "Candidates have choices, so the job ad must stand out on pay and clarity.",
       "stat_ids": [
         "relevant_postings",
@@ -18,30 +18,30 @@
       "n": 180
     },
     {
-      "headline": "Typical pay is ₹15.1L a year",
-      "claim": "Half of all offers fall between ₹10.0L and ₹18.2L a year.",
-      "so_what": "An offer below ₹15.1L will look weak next to other ads.",
+      "headline": "Typical pay is ₹15.3L a year",
+      "claim": "Half of all offers fall between ₹10.0L and ₹17.9L a year.",
+      "so_what": "An offer below ₹15.3L will look weak next to other ads.",
       "stat_ids": [
         "pay_median",
         "pay_p25",
         "pay_p75"
       ],
       "confidence": "Medium",
-      "n": 78
+      "n": 81
     },
     {
-      "headline": "Snowflake adds to the pay",
-      "claim": "Ads asking for Snowflake pay +36% compared with ads that do not (28 ads with a salary ask for it).",
-      "so_what": "If the job truly needs Snowflake, budget for it; if not, leave it out of the ad.",
+      "headline": "Statistics adds to the pay",
+      "claim": "Ads asking for Statistics pay +33% compared with ads that do not (21 ads with a salary ask for it).",
+      "so_what": "If the job truly needs Statistics, budget for it; if not, leave it out of the ad.",
       "stat_ids": [
-        "skill_pay:snowflake"
+        "skill_pay:statistics"
       ],
       "confidence": "High",
-      "n": 78
+      "n": 81
     },
     {
       "headline": "Most ads hide the salary",
-      "claim": "Only 43% of job ads show a salary.",
+      "claim": "Only 45% of job ads show a salary.",
       "so_what": "Showing a salary range is an easy way to stand out.",
       "stat_ids": [
         "pay_disclosed_share"
@@ -51,7 +51,7 @@
     },
     {
       "headline": "PostgreSQL is a must-have",
-      "claim": "PostgreSQL appears in 56% of ads, Tableau in 34% and Looker in 32%.",
+      "claim": "PostgreSQL appears in 57% of ads, Tableau in 34% and Looker in 32%.",
       "so_what": "Put these skills in the first lines of the job ad; candidates look for them first.",
       "stat_ids": [
         "skill:postgresql",
@@ -63,7 +63,7 @@
     },
     {
       "headline": "More experience, much higher pay",
-      "claim": "Typical pay goes from ₹8.6L for junior roles to ₹21.6L for lead roles.",
+      "claim": "Typical pay goes from ₹8.9L for junior roles to ₹21.6L for lead roles.",
       "so_what": "Agree the experience level with the client first: it changes the budget more than anything else.",
       "stat_ids": [
         "pay_median:lead",
@@ -85,30 +85,30 @@
   ],
   "recommendations": {
     "job_title": "Data Analyst",
-    "salary_band": "₹10.0L – ₹18.2L per year",
-    "salary_band_note": "Half of the 78 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
+    "salary_band": "₹10.0L – ₹17.9L per year",
+    "salary_band_note": "Half of the 81 job ads that show a salary fall in this range. Salary guesses added by the job site are not counted.",
     "top_skills": [
       "PostgreSQL",
       "Tableau",
       "Looker"
     ],
-    "jd_opener": "Data Analyst, Bangalore. Pay: ₹10.0L to ₹18.2L a year. You will work with PostgreSQL, Tableau and Looker.",
+    "jd_opener": "Data Analyst, Bangalore. Pay: ₹10.0L to ₹17.9L a year. You will work with PostgreSQL, Tableau and Looker.",
     "actions": [
       {
-        "text": "Offer at least ₹15.1L a year. That is the typical offer here; ₹18.2L would beat 3 out of 4 competing ads.",
+        "text": "Offer at least ₹15.3L a year. That is the typical offer here; ₹17.9L would beat 3 out of 4 competing ads.",
         "stat_ids": [
           "pay_median",
           "pay_p75"
         ]
       },
       {
-        "text": "Put the salary in the job ad. Only 43% of competing ads do, so yours will stand out.",
+        "text": "Put the salary in the job ad. Only 45% of competing ads do, so yours will stand out.",
         "stat_ids": [
           "pay_disclosed_share"
         ]
       },
       {
-        "text": "Open the job ad with the skills companies ask for most: PostgreSQL (56% of ads), Tableau (34% of ads) and Looker (32% of ads).",
+        "text": "Open the job ad with the skills companies ask for most: PostgreSQL (57% of ads), Tableau (34% of ads) and Looker (32% of ads).",
         "stat_ids": [
           "skill:postgresql",
           "skill:tableau",
@@ -122,18 +122,18 @@
         ]
       },
       {
-        "text": "Expect to pay more if the job needs Snowflake (+36%) and Statistics (+33%): ads asking for these pay more than ads that do not.",
+        "text": "Expect to pay more if the job needs Statistics (+33%) and Snowflake (+31%): ads asking for these pay more than ads that do not.",
         "stat_ids": [
-          "skill_pay:snowflake",
-          "skill_pay:statistics"
+          "skill_pay:statistics",
+          "skill_pay:snowflake"
         ]
       },
       {
-        "text": "List the benefits in the job ad. Competitors most often offer wellness (19%), stock options (17%) and learning budget (17%).",
+        "text": "List the benefits in the job ad. Competitors most often offer wellness (19%), stock options (17%) and health insurance (16%).",
         "stat_ids": [
           "perk:wellness",
           "perk:stock-options",
-          "perk:learning-budget"
+          "perk:health-insurance"
         ]
       },
       {
@@ -149,7 +149,7 @@
         ]
       },
       {
-        "text": "Expect a longer search or a higher offer: 53 companies are hiring and 48% of their ads went up this week.",
+        "text": "Expect a longer search or a higher offer: 53 companies are hiring and 47% of their ads went up this week.",
         "stat_ids": [
           "distinct_employers",
           "fresh_7d_share"
@@ -163,7 +163,7 @@
     "signals": [
       {
         "name": "New job ads",
-        "value": "48% went up this week",
+        "value": "47% went up this week",
         "points": 1,
         "why": "Lots of new ads, so companies are hiring right now"
       },
@@ -175,7 +175,7 @@
       },
       {
         "name": "Experience asked for",
-        "value": "53% want senior people",
+        "value": "54% want senior people",
         "points": 1,
         "why": "Experienced people are harder to find"
       },
@@ -222,7 +222,8 @@
         "returned": 100,
         "new": 100,
         "total_available": 200,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       },
       {
         "query": "Business Data Analyst",
@@ -230,7 +231,8 @@
         "returned": 80,
         "new": 80,
         "total_available": 80,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       },
       {
         "query": "Analytics Analyst",
@@ -238,7 +240,8 @@
         "returned": 80,
         "new": 80,
         "total_available": 80,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       }
     ],
     "broaden_steps": [],
@@ -268,7 +271,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -314,7 +316,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -349,7 +350,6 @@
         "33e3d0949f",
         "471394e80f",
         "20a67e1233",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "12ae703dd5",
@@ -369,6 +369,7 @@
         "c80d8f9fc4",
         "abeaa7a234",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -416,10 +417,12 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -466,8 +469,8 @@
     "fresh_7d_share": {
       "id": "fresh_7d_share",
       "label": "Job ads posted in the last 7 days",
-      "value": 48.3,
-      "display": "48%",
+      "value": 47.2,
+      "display": "47%",
       "n": 180,
       "posting_ids": [
         "e9db6d8fb9",
@@ -479,7 +482,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -525,7 +527,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -559,7 +560,7 @@
         "2fe407c18a"
       ],
       "alt_values": [
-        87.0
+        85.0
       ],
       "consistent": true
     },
@@ -579,7 +580,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -625,7 +625,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -660,7 +659,6 @@
         "33e3d0949f",
         "471394e80f",
         "20a67e1233",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "12ae703dd5",
@@ -680,6 +678,7 @@
         "c80d8f9fc4",
         "abeaa7a234",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -727,10 +726,12 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -772,7 +773,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -818,7 +818,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -853,7 +852,6 @@
         "33e3d0949f",
         "471394e80f",
         "20a67e1233",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "12ae703dd5",
@@ -873,6 +871,7 @@
         "c80d8f9fc4",
         "abeaa7a234",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -920,10 +919,12 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -958,12 +959,12 @@
         "c42b5c24d1",
         "0c844b0da6",
         "a62e66f899",
-        "091a1b5e0b",
-        "c80d000dd7",
         "b4d9a113e5",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "3151b71008",
+        "cbd88e081a",
         "55546d7b1f",
         "1bf215581b",
         "92c848c4ba",
@@ -1019,12 +1020,12 @@
         "c42b5c24d1",
         "0c844b0da6",
         "a62e66f899",
-        "091a1b5e0b",
-        "c80d000dd7",
         "b4d9a113e5",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "3151b71008",
+        "cbd88e081a",
         "55546d7b1f"
       ],
       "alt_values": [
@@ -1184,8 +1185,8 @@
     "pay_disclosed_share": {
       "id": "pay_disclosed_share",
       "label": "Job ads that show a salary",
-      "value": 43.3,
-      "display": "43%",
+      "value": 45.0,
+      "display": "45%",
       "n": 180,
       "posting_ids": [
         "e9db6d8fb9",
@@ -1233,6 +1234,7 @@
         "a34b0432c9",
         "e2ca992f08",
         "c80d8f9fc4",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -1259,7 +1261,9 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "bb72e3ebde",
@@ -1268,16 +1272,16 @@
         "3b488b472e"
       ],
       "alt_values": [
-        78.0
+        81.0
       ],
       "consistent": true
     },
     "pay_median": {
       "id": "pay_median",
       "label": "Typical yearly pay (middle value) (INR)",
-      "value": 1509500.0,
-      "display": "₹15.1L",
-      "n": 78,
+      "value": 1528000.0,
+      "display": "₹15.3L",
+      "n": 81,
       "posting_ids": [
         "e9db6d8fb9",
         "a35d030da3",
@@ -1324,6 +1328,7 @@
         "a34b0432c9",
         "e2ca992f08",
         "c80d8f9fc4",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -1350,7 +1355,9 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "bb72e3ebde",
@@ -1364,9 +1371,9 @@
     "pay_p25": {
       "id": "pay_p25",
       "label": "Lower end of the usual pay range (INR)",
-      "value": 1003000.0,
+      "value": 998000.0,
       "display": "₹10.0L",
-      "n": 78,
+      "n": 81,
       "posting_ids": [
         "e9db6d8fb9",
         "a35d030da3",
@@ -1413,6 +1420,7 @@
         "a34b0432c9",
         "e2ca992f08",
         "c80d8f9fc4",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -1439,7 +1447,9 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "bb72e3ebde",
@@ -1453,9 +1463,9 @@
     "pay_p75": {
       "id": "pay_p75",
       "label": "Upper end of the usual pay range (INR)",
-      "value": 1820000.0,
-      "display": "₹18.2L",
-      "n": 78,
+      "value": 1790000.0,
+      "display": "₹17.9L",
+      "n": 81,
       "posting_ids": [
         "e9db6d8fb9",
         "a35d030da3",
@@ -1502,6 +1512,7 @@
         "a34b0432c9",
         "e2ca992f08",
         "c80d8f9fc4",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -1528,7 +1539,9 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "bb72e3ebde",
@@ -1542,8 +1555,8 @@
     "skill:postgresql": {
       "id": "skill:postgresql",
       "label": "Job ads asking for PostgreSQL",
-      "value": 56.1,
-      "display": "56%",
+      "value": 57.2,
+      "display": "57%",
       "n": 180,
       "posting_ids": [
         "071fe6ef8e",
@@ -1575,6 +1588,8 @@
         "48d433e150",
         "4bfcbb0599",
         "4ee3253fa7",
+        "5287e51655",
+        "541d2802bd",
         "55993ce02c",
         "59599efbb9",
         "5ac040a6f1",
@@ -1626,9 +1641,9 @@
         "bbe628aa51",
         "bc1e631e3d",
         "c42b5c24d1",
-        "c80d000dd7",
         "c80d8f9fc4",
         "c916fcab35",
+        "cbd88e081a",
         "cc3b336726",
         "cc766e0015",
         "cd68ff748c",
@@ -1649,14 +1664,14 @@
         "fed8041c29"
       ],
       "alt_values": [
-        101.0
+        103.0
       ],
       "consistent": true
     },
     "skill:tableau": {
       "id": "skill:tableau",
       "label": "Job ads asking for Tableau",
-      "value": 33.9,
+      "value": 34.4,
       "display": "34%",
       "n": 180,
       "posting_ids": [
@@ -1711,6 +1726,7 @@
         "bdf2d82f33",
         "c66734c4b0",
         "c80d8f9fc4",
+        "cbd88e081a",
         "cc3b336726",
         "da1332ffd9",
         "db30d2d528",
@@ -1723,7 +1739,7 @@
         "f5a0e583f3"
       ],
       "alt_values": [
-        61.0
+        62.0
       ],
       "consistent": true
     },
@@ -1748,6 +1764,7 @@
         "45b20bba79",
         "4bfcbb0599",
         "4ee3253fa7",
+        "5287e51655",
         "529384b73a",
         "5b242b7b8b",
         "5b972cc0c7",
@@ -1781,7 +1798,6 @@
         "b1f6a66ac1",
         "b95e9d14c7",
         "bc1e631e3d",
-        "bf430d22b4",
         "c916fcab35",
         "cd68ff748c",
         "cfbc2206ea",
@@ -1933,8 +1949,8 @@
     "skill:power-bi": {
       "id": "skill:power-bi",
       "label": "Job ads asking for Power BI",
-      "value": 26.7,
-      "display": "27%",
+      "value": 26.1,
+      "display": "26%",
       "n": 180,
       "posting_ids": [
         "033fab8982",
@@ -1978,133 +1994,12 @@
         "bdf2d82f33",
         "bf412a2f8a",
         "c4f9f8f092",
-        "c80d000dd7",
         "dc91d13095",
         "e053fbf515",
         "e5d44024eb",
         "efcfe4dd56",
         "f054bbf1af",
         "fb7d4992ae"
-      ],
-      "alt_values": [
-        48.0
-      ],
-      "consistent": true
-    },
-    "skill:stakeholder-management": {
-      "id": "skill:stakeholder-management",
-      "label": "Job ads asking for Stakeholder Management",
-      "value": 26.1,
-      "display": "26%",
-      "n": 180,
-      "posting_ids": [
-        "05077fe8b0",
-        "091a1b5e0b",
-        "0948b3d7ac",
-        "0d0174921f",
-        "1b69297e4c",
-        "1bf215581b",
-        "2a6f7ec794",
-        "3232218187",
-        "339eaf5907",
-        "3640ceceba",
-        "372a53f734",
-        "3da227a22f",
-        "45b20bba79",
-        "4630aa7dce",
-        "471394e80f",
-        "59599efbb9",
-        "5b242b7b8b",
-        "5da7f60116",
-        "5f8d73ff13",
-        "634cbc937a",
-        "6c645e8210",
-        "6c7f469e1f",
-        "7483949df4",
-        "875ff5f992",
-        "8fe2fcc445",
-        "9437a2779e",
-        "987fe832fd",
-        "9da151ca76",
-        "9f4e159196",
-        "a06ead6872",
-        "a1c081ffbb",
-        "ab20847986",
-        "abbb5ee189",
-        "b1f6a66ac1",
-        "b3a4ee6614",
-        "b68d14804f",
-        "b77f71d770",
-        "bb72e3ebde",
-        "bf430d22b4",
-        "c4f9f8f092",
-        "c80d000dd7",
-        "cc766e0015",
-        "de1c52c395",
-        "e053fbf515",
-        "ea71f5c11b",
-        "efcfe4dd56",
-        "f2b8e6bcc6"
-      ],
-      "alt_values": [
-        47.0
-      ],
-      "consistent": true
-    },
-    "skill:statistics": {
-      "id": "skill:statistics",
-      "label": "Job ads asking for Statistics",
-      "value": 26.1,
-      "display": "26%",
-      "n": 180,
-      "posting_ids": [
-        "033fab8982",
-        "06d710af4b",
-        "0e3e4784af",
-        "1624f35dcf",
-        "198a3aab54",
-        "1f43054d94",
-        "23fb2743c5",
-        "2e608742e2",
-        "33e3d0949f",
-        "372a53f734",
-        "387b67243b",
-        "3f01f354e4",
-        "41bfcba38d",
-        "4ee3253fa7",
-        "55546d7b1f",
-        "55660ccc8c",
-        "59e36d89cc",
-        "5a2c36a6f2",
-        "64d1898f71",
-        "693f7e9e6d",
-        "735028d5e7",
-        "7453e2e304",
-        "7483949df4",
-        "93e66c218b",
-        "9a2e3a2d06",
-        "a0c66dcdc2",
-        "abeaa7a234",
-        "b77f71d770",
-        "b95e9d14c7",
-        "b96c8d059f",
-        "bb72e3ebde",
-        "bbd36cebc3",
-        "bc1e631e3d",
-        "c4f9f8f092",
-        "c80d000dd7",
-        "c916fcab35",
-        "cc766e0015",
-        "da1332ffd9",
-        "db30d2d528",
-        "e053fbf515",
-        "e0651d3391",
-        "e2ca992f08",
-        "e5d44024eb",
-        "e781f6bf85",
-        "e8f6ab3b12",
-        "ef7467022a",
-        "fed8041c29"
       ],
       "alt_values": [
         47.0
@@ -2114,7 +2009,7 @@
     "skill:sql": {
       "id": "skill:sql",
       "label": "Job ads asking for SQL",
-      "value": 25.6,
+      "value": 26.1,
       "display": "26%",
       "n": 180,
       "posting_ids": [
@@ -2154,6 +2049,7 @@
         "bc1e631e3d",
         "c42b5c24d1",
         "c80d8f9fc4",
+        "cbd88e081a",
         "cc3b336726",
         "da1332ffd9",
         "e0651d3391",
@@ -2166,6 +2062,124 @@
         "f63a1c0327"
       ],
       "alt_values": [
+        47.0
+      ],
+      "consistent": true
+    },
+    "skill:stakeholder-management": {
+      "id": "skill:stakeholder-management",
+      "label": "Job ads asking for Stakeholder Management",
+      "value": 25.6,
+      "display": "26%",
+      "n": 180,
+      "posting_ids": [
+        "05077fe8b0",
+        "0948b3d7ac",
+        "0d0174921f",
+        "1b69297e4c",
+        "1bf215581b",
+        "2a6f7ec794",
+        "3232218187",
+        "339eaf5907",
+        "3640ceceba",
+        "372a53f734",
+        "3da227a22f",
+        "45b20bba79",
+        "4630aa7dce",
+        "471394e80f",
+        "541d2802bd",
+        "59599efbb9",
+        "5b242b7b8b",
+        "5da7f60116",
+        "5f8d73ff13",
+        "634cbc937a",
+        "6c645e8210",
+        "6c7f469e1f",
+        "7483949df4",
+        "875ff5f992",
+        "8fe2fcc445",
+        "9437a2779e",
+        "987fe832fd",
+        "9da151ca76",
+        "9f4e159196",
+        "a06ead6872",
+        "a1c081ffbb",
+        "ab20847986",
+        "abbb5ee189",
+        "b1f6a66ac1",
+        "b3a4ee6614",
+        "b68d14804f",
+        "b77f71d770",
+        "bb72e3ebde",
+        "c4f9f8f092",
+        "cbd88e081a",
+        "cc766e0015",
+        "de1c52c395",
+        "e053fbf515",
+        "ea71f5c11b",
+        "efcfe4dd56",
+        "f2b8e6bcc6"
+      ],
+      "alt_values": [
+        46.0
+      ],
+      "consistent": true
+    },
+    "skill:statistics": {
+      "id": "skill:statistics",
+      "label": "Job ads asking for Statistics",
+      "value": 25.6,
+      "display": "26%",
+      "n": 180,
+      "posting_ids": [
+        "033fab8982",
+        "06d710af4b",
+        "0e3e4784af",
+        "1624f35dcf",
+        "198a3aab54",
+        "1f43054d94",
+        "23fb2743c5",
+        "2e608742e2",
+        "33e3d0949f",
+        "372a53f734",
+        "387b67243b",
+        "3f01f354e4",
+        "41bfcba38d",
+        "4ee3253fa7",
+        "55546d7b1f",
+        "55660ccc8c",
+        "59e36d89cc",
+        "5a2c36a6f2",
+        "64d1898f71",
+        "693f7e9e6d",
+        "735028d5e7",
+        "7453e2e304",
+        "7483949df4",
+        "93e66c218b",
+        "9a2e3a2d06",
+        "a0c66dcdc2",
+        "abeaa7a234",
+        "b77f71d770",
+        "b95e9d14c7",
+        "b96c8d059f",
+        "bb72e3ebde",
+        "bbd36cebc3",
+        "bc1e631e3d",
+        "c4f9f8f092",
+        "c916fcab35",
+        "cc766e0015",
+        "da1332ffd9",
+        "db30d2d528",
+        "e053fbf515",
+        "e0651d3391",
+        "e2ca992f08",
+        "e5d44024eb",
+        "e781f6bf85",
+        "e8f6ab3b12",
+        "ef7467022a",
+        "fed8041c29"
+      ],
+      "alt_values": [
         46.0
       ],
       "consistent": true
@@ -2173,8 +2187,8 @@
     "skill:data-visualization": {
       "id": "skill:data-visualization",
       "label": "Job ads asking for Data Visualization",
-      "value": 24.4,
-      "display": "24%",
+      "value": 25.0,
+      "display": "25%",
       "n": 180,
       "posting_ids": [
         "05077fe8b0",
@@ -2189,6 +2203,7 @@
         "3ee971536c",
         "3f01f354e4",
         "4ee3253fa7",
+        "541d2802bd",
         "55546d7b1f",
         "55993ce02c",
         "59599efbb9",
@@ -2223,15 +2238,15 @@
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        44.0
+        45.0
       ],
-      "consistent": false
+      "consistent": true
     },
     "skill:excel": {
       "id": "skill:excel",
       "label": "Job ads asking for Excel",
-      "value": 22.8,
-      "display": "23%",
+      "value": 23.9,
+      "display": "24%",
       "n": 180,
       "posting_ids": [
         "033fab8982",
@@ -2245,6 +2260,7 @@
         "3640ceceba",
         "43f6910abf",
         "4ee3253fa7",
+        "541d2802bd",
         "59599efbb9",
         "5ac040a6f1",
         "5b972cc0c7",
@@ -2263,6 +2279,7 @@
         "b0005d4e17",
         "c42b5c24d1",
         "c66734c4b0",
+        "cbd88e081a",
         "cc3b336726",
         "cd68ff748c",
         "d31031cade",
@@ -2277,19 +2294,18 @@
         "fb7d4992ae"
       ],
       "alt_values": [
-        41.0
+        43.0
       ],
       "consistent": false
     },
     "skill:python": {
       "id": "skill:python",
       "label": "Job ads asking for Python",
-      "value": 21.1,
-      "display": "21%",
+      "value": 21.7,
+      "display": "22%",
       "n": 180,
       "posting_ids": [
         "05077fe8b0",
-        "091a1b5e0b",
         "0948b3d7ac",
         "0ae542112e",
         "1f43054d94",
@@ -2303,6 +2319,7 @@
         "41bfcba38d",
         "45b20bba79",
         "471394e80f",
+        "541d2802bd",
         "59e36d89cc",
         "634cbc937a",
         "64b0036eee",
@@ -2320,6 +2337,7 @@
         "b3a4ee6614",
         "bc1e631e3d",
         "c80d8f9fc4",
+        "cbd88e081a",
         "d31031cade",
         "e5d44024eb",
         "e9593b1a00",
@@ -2328,15 +2346,15 @@
         "f63a1c0327"
       ],
       "alt_values": [
-        38.0
+        39.0
       ],
       "consistent": false
     },
     "skill:r": {
       "id": "skill:r",
       "label": "Job ads asking for R",
-      "value": 21.1,
-      "display": "21%",
+      "value": 21.7,
+      "display": "22%",
       "n": 180,
       "posting_ids": [
         "033fab8982",
@@ -2355,6 +2373,7 @@
         "3f01f354e4",
         "455d25a078",
         "48d433e150",
+        "541d2802bd",
         "59e36d89cc",
         "5b972cc0c7",
         "5f8d73ff13",
@@ -2379,15 +2398,15 @@
         "f63a1c0327"
       ],
       "alt_values": [
-        38.0
+        39.0
       ],
       "consistent": false
     },
     "seniority:mid": {
       "id": "seniority:mid",
       "label": "Job ads at mid level",
-      "value": 33.9,
-      "display": "34%",
+      "value": 33.3,
+      "display": "33%",
       "n": 180,
       "posting_ids": [
         "e9db6d8fb9",
@@ -2410,7 +2429,6 @@
         "73c258287b",
         "3232218187",
         "3640ceceba",
-        "091a1b5e0b",
         "4ee3253fa7",
         "a209600f16",
         "dc91d13095",
@@ -2422,12 +2440,12 @@
         "0e3e4784af",
         "11df698122",
         "33e3d0949f",
-        "c80d000dd7",
         "9bd8bb2e42",
         "12ae703dd5",
         "f054bbf1af",
         "fb7d4992ae",
         "c80d8f9fc4",
+        "5287e51655",
         "372a53f734",
         "2a6f7ec794",
         "ef7467022a",
@@ -2453,7 +2471,7 @@
         "9f4e159196"
       ],
       "alt_values": [
-        61.0
+        60.0
       ],
       "consistent": true
     },
@@ -2466,7 +2484,6 @@
       "posting_ids": [
         "339eaf5907",
         "6d692cc61c",
-        "bf430d22b4",
         "64b0036eee",
         "75d2bea13d",
         "59e36d89cc",
@@ -2483,6 +2500,7 @@
         "c66734c4b0",
         "05077fe8b0",
         "974c3b687c",
+        "541d2802bd",
         "0ae542112e",
         "8fe2fcc445",
         "2e608742e2",
@@ -2544,7 +2562,7 @@
     "seniority:senior": {
       "id": "seniority:senior",
       "label": "Job ads at senior level",
-      "value": 33.9,
+      "value": 34.4,
       "display": "34%",
       "n": 180,
       "posting_ids": [
@@ -2604,6 +2622,7 @@
         "3151b71008",
         "b3a4ee6614",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "55546d7b1f",
         "b68d14804f",
@@ -2611,7 +2630,7 @@
         "3b488b472e"
       ],
       "alt_values": [
-        61.0
+        62.0
       ],
       "consistent": true
     },
@@ -2651,7 +2670,6 @@
         "0e3e4784af",
         "e5d44024eb",
         "471394e80f",
-        "c80d000dd7",
         "9bd8bb2e42",
         "b4d9a113e5",
         "8c1be10178",
@@ -2679,6 +2697,7 @@
         "3151b71008",
         "b3a4ee6614",
         "974c3b687c",
+        "cbd88e081a",
         "1624f35dcf",
         "ae2b354e08",
         "b68d14804f",
@@ -2697,13 +2716,12 @@
     "work_mode:remote": {
       "id": "work_mode:remote",
       "label": "Job ads that are remote",
-      "value": 18.9,
-      "display": "19%",
+      "value": 18.3,
+      "display": "18%",
       "n": 180,
       "posting_ids": [
         "3ee971536c",
         "55993ce02c",
-        "bf430d22b4",
         "66e5e64761",
         "5da7f60116",
         "5ac040a6f1",
@@ -2713,7 +2731,6 @@
         "a5f262c761",
         "ab20847986",
         "ed86900efa",
-        "091a1b5e0b",
         "a209600f16",
         "b95e9d14c7",
         "25f712fb28",
@@ -2733,11 +2750,12 @@
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
+        "541d2802bd",
         "6c7f469e1f",
         "2e608742e2"
       ],
       "alt_values": [
-        34.0
+        33.0
       ],
       "consistent": true
     },
@@ -2797,8 +2815,8 @@
     "work_mode:hybrid": {
       "id": "work_mode:hybrid",
       "label": "Job ads that are hybrid",
-      "value": 22.2,
-      "display": "22%",
+      "value": 22.8,
+      "display": "23%",
       "n": 180,
       "posting_ids": [
         "634cbc937a",
@@ -2827,6 +2845,7 @@
         "67666baa70",
         "f6322f5c3f",
         "f054bbf1af",
+        "5287e51655",
         "372a53f734",
         "2a6f7ec794",
         "f2b8e6bcc6",
@@ -2843,16 +2862,16 @@
         "78c3449259"
       ],
       "alt_values": [
-        40.0
+        41.0
       ],
       "consistent": true
     },
     "pay_median:junior": {
       "id": "pay_median:junior",
       "label": "Typical yearly pay at junior level (INR)",
-      "value": 864750.0,
-      "display": "₹8.6L",
-      "n": 8,
+      "value": 886500.0,
+      "display": "₹8.9L",
+      "n": 9,
       "posting_ids": [
         "75d2bea13d",
         "616c9ecfd4",
@@ -2861,7 +2880,8 @@
         "3f01f354e4",
         "f63a1c0327",
         "735028d5e7",
-        "974c3b687c"
+        "974c3b687c",
+        "541d2802bd"
       ],
       "alt_values": [],
       "consistent": false
@@ -2869,9 +2889,9 @@
     "pay_median:mid": {
       "id": "pay_median:mid",
       "label": "Typical yearly pay at mid level (INR)",
-      "value": 1347750.0,
-      "display": "₹13.5L",
-      "n": 30,
+      "value": 1355500.0,
+      "display": "₹13.6L",
+      "n": 31,
       "posting_ids": [
         "e9db6d8fb9",
         "a35d030da3",
@@ -2892,6 +2912,7 @@
         "33e3d0949f",
         "9bd8bb2e42",
         "c80d8f9fc4",
+        "5287e51655",
         "372a53f734",
         "2a6f7ec794",
         "ef7467022a",
@@ -2910,9 +2931,9 @@
     "pay_median:senior": {
       "id": "pay_median:senior",
       "label": "Typical yearly pay at senior level (INR)",
-      "value": 1625000.0,
-      "display": "₹16.2L",
-      "n": 27,
+      "value": 1679750.0,
+      "display": "₹16.8L",
+      "n": 28,
       "posting_ids": [
         "387b67243b",
         "7a11f23e2e",
@@ -2938,6 +2959,7 @@
         "3151b71008",
         "b3a4ee6614",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "b68d14804f",
         "3b488b472e"
@@ -2984,7 +3006,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -3055,7 +3076,6 @@
         "2fe407c18a",
         "33e3d0949f",
         "471394e80f",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "12ae703dd5",
@@ -3071,6 +3091,7 @@
         "4bfcbb0599",
         "c80d8f9fc4",
         "abeaa7a234",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -3109,6 +3130,7 @@
         "e0651d3391",
         "de1c52c395",
         "a2e1aa25c8",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -3147,7 +3169,6 @@
         "693f7e9e6d",
         "ab20847986",
         "73c258287b",
-        "091a1b5e0b",
         "4ee3253fa7",
         "0e3e4784af",
         "20a67e1233",
@@ -3166,6 +3187,7 @@
         "af436e5d09",
         "c4f9f8f092",
         "3151b71008",
+        "cbd88e081a",
         "16d1ca3a4e",
         "55546d7b1f",
         "3eb355e415"
@@ -3187,7 +3209,6 @@
         "55993ce02c",
         "6d692cc61c",
         "1bf215581b",
-        "bf430d22b4",
         "387b67243b",
         "45b20bba79",
         "5da7f60116",
@@ -3243,6 +3264,7 @@
         "05077fe8b0",
         "974c3b687c",
         "a2e1aa25c8",
+        "541d2802bd",
         "e8f6ab3b12",
         "0ae542112e"
       ],
@@ -3276,10 +3298,10 @@
         "93e66c218b",
         "e5d44024eb",
         "471394e80f",
-        "c80d000dd7",
         "12ae703dd5",
         "8c1be10178",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "2a6f7ec794",
         "e9593b1a00",
@@ -3313,7 +3335,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "d7156f7c1c",
         "bb1e7ff9cc",
         "a9610a5b79",
@@ -3331,6 +3352,7 @@
         "5a2c36a6f2",
         "cc3b336726",
         "b3a4ee6614",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "bb72e3ebde",
@@ -3488,7 +3510,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -3519,7 +3540,6 @@
         "2fe407c18a",
         "33e3d0949f",
         "20a67e1233",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "b4d9a113e5",
@@ -3534,6 +3554,7 @@
         "fb7d4992ae",
         "c80d8f9fc4",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -3577,6 +3598,7 @@
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -3602,11 +3624,10 @@
     "job_type:contract": {
       "id": "job_type:contract",
       "label": "Job ads that are contract",
-      "value": 12.8,
-      "display": "13%",
+      "value": 12.2,
+      "display": "12%",
       "n": 180,
       "posting_ids": [
-        "bf430d22b4",
         "5ac040a6f1",
         "7a11f23e2e",
         "bc1e631e3d",
@@ -3631,32 +3652,33 @@
         "3b488b472e"
       ],
       "alt_values": [
-        23.0
+        22.0
       ],
       "consistent": true
     },
     "job_type:part-time": {
       "id": "job_type:part-time",
       "label": "Job ads that are part-time",
-      "value": 2.2,
-      "display": "2%",
+      "value": 2.8,
+      "display": "3%",
       "n": 180,
       "posting_ids": [
         "b95e9d14c7",
         "8c1be10178",
         "a1c081ffbb",
+        "cbd88e081a",
         "e781f6bf85"
       ],
       "alt_values": [
-        4.0
+        5.0
       ],
       "consistent": true
     },
     "median_age_days": {
       "id": "median_age_days",
       "label": "Typical age of a job ad (days)",
-      "value": 8.0,
-      "display": "8 days",
+      "value": 9.0,
+      "display": "9 days",
       "n": 180,
       "posting_ids": [
         "e9db6d8fb9",
@@ -3668,7 +3690,6 @@
         "6d692cc61c",
         "d31031cade",
         "1bf215581b",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -3714,7 +3735,6 @@
         "ad3a887d3d",
         "3640ceceba",
         "a62e66f899",
-        "091a1b5e0b",
         "86ac595191",
         "4ee3253fa7",
         "a209600f16",
@@ -3749,7 +3769,6 @@
         "33e3d0949f",
         "471394e80f",
         "20a67e1233",
-        "c80d000dd7",
         "9bd8bb2e42",
         "1e48b53d1b",
         "12ae703dd5",
@@ -3769,6 +3788,7 @@
         "c80d8f9fc4",
         "abeaa7a234",
         "b1f6a66ac1",
+        "5287e51655",
         "43f6910abf",
         "372a53f734",
         "896f759ebf",
@@ -3816,10 +3836,12 @@
         "b3a4ee6614",
         "974c3b687c",
         "e0651d3391",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "1624f35dcf",
         "ae2b354e08",
         "e8f6ab3b12",
@@ -3854,7 +3876,6 @@
         "634cbc937a",
         "55993ce02c",
         "d31031cade",
-        "bf430d22b4",
         "a35d030da3",
         "387b67243b",
         "66e5e64761",
@@ -3880,7 +3901,6 @@
         "73c258287b",
         "3232218187",
         "a62e66f899",
-        "091a1b5e0b",
         "a209600f16",
         "616c9ecfd4",
         "9437a2779e",
@@ -3897,6 +3917,7 @@
         "f6322f5c3f",
         "a1c081ffbb",
         "f054bbf1af",
+        "5287e51655",
         "372a53f734",
         "2a6f7ec794",
         "cfbc2206ea",
@@ -3919,6 +3940,7 @@
         "de1c52c395",
         "a2e1aa25c8",
         "55546d7b1f",
+        "541d2802bd",
         "bb72e3ebde",
         "6c7f469e1f",
         "d6c9f78e8f",
@@ -3933,9 +3955,9 @@
     "skill_pay:postgresql": {
       "id": "skill_pay:postgresql",
       "label": "Pay difference for ads asking for PostgreSQL vs ads that do not",
-      "value": 4.0,
-      "display": "+4%",
-      "n": 78,
+      "value": 5.0,
+      "display": "+5%",
+      "n": 81,
       "posting_ids": [
         "071fe6ef8e",
         "0d0174921f",
@@ -3952,6 +3974,8 @@
         "471394e80f",
         "48d433e150",
         "4ee3253fa7",
+        "5287e51655",
+        "541d2802bd",
         "59599efbb9",
         "5da7f60116",
         "616c9ecfd4",
@@ -3972,6 +3996,7 @@
         "bbd36cebc3",
         "c42b5c24d1",
         "c80d8f9fc4",
+        "cbd88e081a",
         "cc766e0015",
         "cd68ff748c",
         "d7156f7c1c",
@@ -3982,16 +4007,16 @@
         "f63a1c0327"
       ],
       "alt_values": [
-        43.0
+        46.0
       ],
       "consistent": true
     },
     "skill_pay:tableau": {
       "id": "skill_pay:tableau",
       "label": "Pay difference for ads asking for Tableau vs ads that do not",
-      "value": -2.0,
-      "display": "−2%",
-      "n": 78,
+      "value": 1.0,
+      "display": "+1%",
+      "n": 81,
       "posting_ids": [
         "071fe6ef8e",
         "1624f35dcf",
@@ -4016,21 +4041,22 @@
         "bb1e7ff9cc",
         "bb72e3ebde",
         "c80d8f9fc4",
+        "cbd88e081a",
         "dc91d13095",
         "e9db6d8fb9",
         "ebebba3dc5"
       ],
       "alt_values": [
-        26.0
+        27.0
       ],
       "consistent": true
     },
     "skill_pay:looker": {
       "id": "skill_pay:looker",
       "label": "Pay difference for ads asking for Looker vs ads that do not",
-      "value": -36.0,
-      "display": "−36%",
-      "n": 78,
+      "value": -35.0,
+      "display": "−35%",
+      "n": 81,
       "posting_ids": [
         "0d0174921f",
         "16d1ca3a4e",
@@ -4038,6 +4064,7 @@
         "455d25a078",
         "45b20bba79",
         "4ee3253fa7",
+        "5287e51655",
         "73c258287b",
         "896f759ebf",
         "974c3b687c",
@@ -4053,16 +4080,16 @@
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        19.0
+        20.0
       ],
       "consistent": true
     },
     "skill_pay:etl": {
       "id": "skill_pay:etl",
       "label": "Pay difference for ads asking for ETL vs ads that do not",
-      "value": -5.0,
-      "display": "−5%",
-      "n": 78,
+      "value": -6.0,
+      "display": "−6%",
+      "n": 81,
       "posting_ids": [
         "071fe6ef8e",
         "11df698122",
@@ -4093,9 +4120,9 @@
     "skill_pay:snowflake": {
       "id": "skill_pay:snowflake",
       "label": "Pay difference for ads asking for Snowflake vs ads that do not",
-      "value": 36.0,
-      "display": "+36%",
-      "n": 78,
+      "value": 31.0,
+      "display": "+31%",
+      "n": 81,
       "posting_ids": [
         "071fe6ef8e",
         "2a6f7ec794",
@@ -4134,9 +4161,9 @@
     "skill_pay:power-bi": {
       "id": "skill_pay:power-bi",
       "label": "Pay difference for ads asking for Power BI vs ads that do not",
-      "value": -4.0,
-      "display": "−4%",
-      "n": 78,
+      "value": -5.0,
+      "display": "−5%",
+      "n": 81,
       "posting_ids": [
         "16d1ca3a4e",
         "25f712fb28",
@@ -4164,12 +4191,46 @@
       ],
       "consistent": true
     },
+    "skill_pay:sql": {
+      "id": "skill_pay:sql",
+      "label": "Pay difference for ads asking for SQL vs ads that do not",
+      "value": -6.0,
+      "display": "−6%",
+      "n": 81,
+      "posting_ids": [
+        "0d0174921f",
+        "23fb2743c5",
+        "3151b71008",
+        "3b488b472e",
+        "45b20bba79",
+        "471394e80f",
+        "48d433e150",
+        "616c9ecfd4",
+        "6479bbeea7",
+        "9f4e159196",
+        "a127835d4a",
+        "a35d030da3",
+        "a9610a5b79",
+        "c42b5c24d1",
+        "c80d8f9fc4",
+        "cbd88e081a",
+        "e0651d3391",
+        "ebebba3dc5",
+        "ed86900efa",
+        "ef7467022a",
+        "f63a1c0327"
+      ],
+      "alt_values": [
+        21.0
+      ],
+      "consistent": true
+    },
     "skill_pay:stakeholder-management": {
       "id": "skill_pay:stakeholder-management",
       "label": "Pay difference for ads asking for Stakeholder Management vs ads that do not",
-      "value": 8.0,
-      "display": "+8%",
-      "n": 78,
+      "value": 6.0,
+      "display": "+6%",
+      "n": 81,
       "posting_ids": [
         "0d0174921f",
         "2a6f7ec794",
@@ -4178,6 +4239,7 @@
         "3da227a22f",
         "45b20bba79",
         "471394e80f",
+        "541d2802bd",
         "59599efbb9",
         "5da7f60116",
         "6c645e8210",
@@ -4188,12 +4250,13 @@
         "b68d14804f",
         "b77f71d770",
         "bb72e3ebde",
+        "cbd88e081a",
         "cc766e0015",
         "e053fbf515",
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        20.0
+        22.0
       ],
       "consistent": true
     },
@@ -4202,7 +4265,7 @@
       "label": "Pay difference for ads asking for Statistics vs ads that do not",
       "value": 33.0,
       "display": "+33%",
-      "n": 78,
+      "n": 81,
       "posting_ids": [
         "1624f35dcf",
         "23fb2743c5",
@@ -4231,49 +4294,17 @@
       ],
       "consistent": true
     },
-    "skill_pay:sql": {
-      "id": "skill_pay:sql",
-      "label": "Pay difference for ads asking for SQL vs ads that do not",
-      "value": -9.0,
-      "display": "−9%",
-      "n": 78,
-      "posting_ids": [
-        "0d0174921f",
-        "23fb2743c5",
-        "3151b71008",
-        "3b488b472e",
-        "45b20bba79",
-        "471394e80f",
-        "48d433e150",
-        "616c9ecfd4",
-        "6479bbeea7",
-        "9f4e159196",
-        "a127835d4a",
-        "a35d030da3",
-        "a9610a5b79",
-        "c42b5c24d1",
-        "c80d8f9fc4",
-        "e0651d3391",
-        "ebebba3dc5",
-        "ed86900efa",
-        "ef7467022a",
-        "f63a1c0327"
-      ],
-      "alt_values": [
-        20.0
-      ],
-      "consistent": true
-    },
     "skill_pay:data-visualization": {
       "id": "skill_pay:data-visualization",
       "label": "Pay difference for ads asking for Data Visualization vs ads that do not",
-      "value": -11.0,
-      "display": "−11%",
-      "n": 78,
+      "value": -13.0,
+      "display": "−13%",
+      "n": 81,
       "posting_ids": [
         "3151b71008",
         "3f01f354e4",
         "4ee3253fa7",
+        "541d2802bd",
         "59599efbb9",
         "5c93c0dc2d",
         "5da7f60116",
@@ -4293,16 +4324,16 @@
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        20.0
+        21.0
       ],
       "consistent": true
     },
     "skill_pay:excel": {
       "id": "skill_pay:excel",
       "label": "Pay difference for ads asking for Excel vs ads that do not",
-      "value": -24.0,
-      "display": "−24%",
-      "n": 78,
+      "value": -25.0,
+      "display": "−25%",
+      "n": 81,
       "posting_ids": [
         "0c844b0da6",
         "11df698122",
@@ -4311,12 +4342,14 @@
         "3640ceceba",
         "43f6910abf",
         "4ee3253fa7",
+        "541d2802bd",
         "59599efbb9",
         "6479bbeea7",
         "6c645e8210",
         "75d2bea13d",
         "7a11f23e2e",
         "c42b5c24d1",
+        "cbd88e081a",
         "cd68ff748c",
         "e0651d3391",
         "e2ca992f08",
@@ -4324,42 +4357,44 @@
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        18.0
+        20.0
       ],
       "consistent": true
     },
     "skill_pay:python": {
       "id": "skill_pay:python",
       "label": "Pay difference for ads asking for Python vs ads that do not",
-      "value": 9.0,
-      "display": "+9%",
-      "n": 78,
+      "value": 8.0,
+      "display": "+8%",
+      "n": 81,
       "posting_ids": [
         "33e3d0949f",
         "3640ceceba",
         "41bfcba38d",
         "45b20bba79",
         "471394e80f",
+        "541d2802bd",
         "896f759ebf",
         "9bd8bb2e42",
         "ae2b354e08",
         "b3a4ee6614",
         "c80d8f9fc4",
+        "cbd88e081a",
         "e5d44024eb",
         "ebebba3dc5",
         "f63a1c0327"
       ],
       "alt_values": [
-        13.0
+        15.0
       ],
       "consistent": true
     },
     "skill_pay:r": {
       "id": "skill_pay:r",
       "label": "Pay difference for ads asking for R vs ads that do not",
-      "value": -9.0,
-      "display": "−9%",
-      "n": 78,
+      "value": -13.0,
+      "display": "−13%",
+      "n": 81,
       "posting_ids": [
         "0c844b0da6",
         "23fb2743c5",
@@ -4370,6 +4405,7 @@
         "3f01f354e4",
         "455d25a078",
         "48d433e150",
+        "541d2802bd",
         "6479bbeea7",
         "974c3b687c",
         "9d7e649cc2",
@@ -4383,7 +4419,7 @@
         "f63a1c0327"
       ],
       "alt_values": [
-        20.0
+        21.0
       ],
       "consistent": true
     },
@@ -4472,6 +4508,25 @@
       "alt_values": [],
       "consistent": false
     },
+    "payer:contoso-synthetic": {
+      "id": "payer:contoso-synthetic",
+      "label": "Typical yearly pay at Contoso (synthetic) (INR)",
+      "value": 1607500.0,
+      "display": "₹16.1L",
+      "n": 8,
+      "posting_ids": [
+        "41bfcba38d",
+        "c42b5c24d1",
+        "0c844b0da6",
+        "5287e51655",
+        "43f6910abf",
+        "372a53f734",
+        "3151b71008",
+        "cbd88e081a"
+      ],
+      "alt_values": [],
+      "consistent": true
+    },
     "payer:graphic-design-institute-systems-synthetic": {
       "id": "payer:graphic-design-institute-systems-synthetic",
       "label": "Typical yearly pay at Graphic Design Institute Systems (synthetic) (INR)",
@@ -4485,23 +4540,10 @@
       "alt_values": [],
       "consistent": false
     },
-    "payer:blue-yonder-retail-synthetic": {
-      "id": "payer:blue-yonder-retail-synthetic",
-      "label": "Typical yearly pay at Blue Yonder Retail (synthetic) (INR)",
-      "value": 1575500.0,
-      "display": "₹15.8L",
-      "n": 2,
-      "posting_ids": [
-        "a5f262c761",
-        "b3a4ee6614"
-      ],
-      "alt_values": [],
-      "consistent": false
-    },
     "perk:wellness": {
       "id": "perk:wellness",
       "label": "Job ads offering wellness",
-      "value": 18.9,
+      "value": 19.4,
       "display": "19%",
       "n": 180,
       "posting_ids": [
@@ -4536,12 +4578,13 @@
         "bf412a2f8a",
         "c80d8f9fc4",
         "c916fcab35",
+        "cbd88e081a",
         "cc3b336726",
         "d31031cade",
         "f63a1c0327"
       ],
       "alt_values": [
-        34.0
+        35.0
       ],
       "consistent": true
     },
@@ -4577,8 +4620,8 @@
         "b31bd657f3",
         "b4d9a113e5",
         "b77f71d770",
-        "c80d000dd7",
         "c80d8f9fc4",
+        "cbd88e081a",
         "e053fbf515",
         "e9593b1a00",
         "ef7467022a",
@@ -4589,14 +4632,55 @@
       ],
       "consistent": true
     },
+    "perk:health-insurance": {
+      "id": "perk:health-insurance",
+      "label": "Job ads offering health insurance",
+      "value": 16.1,
+      "display": "16%",
+      "n": 180,
+      "posting_ids": [
+        "0ae542112e",
+        "11df698122",
+        "1bf215581b",
+        "33e3d0949f",
+        "4bfcbb0599",
+        "5287e51655",
+        "529384b73a",
+        "55660ccc8c",
+        "64b0036eee",
+        "67666baa70",
+        "6c7f469e1f",
+        "735028d5e7",
+        "7483949df4",
+        "75d2bea13d",
+        "7a11f23e2e",
+        "9437a2779e",
+        "9d7e649cc2",
+        "a1ecc2294b",
+        "a209600f16",
+        "ab20847986",
+        "b3a4ee6614",
+        "b68d14804f",
+        "b96c8d059f",
+        "bbd36cebc3",
+        "bbe628aa51",
+        "cfbc2206ea",
+        "d31031cade",
+        "d7156f7c1c",
+        "da1332ffd9"
+      ],
+      "alt_values": [
+        29.0
+      ],
+      "consistent": true
+    },
     "perk:learning-budget": {
       "id": "perk:learning-budget",
       "label": "Job ads offering learning budget",
-      "value": 16.7,
-      "display": "17%",
+      "value": 16.1,
+      "display": "16%",
       "n": 180,
       "posting_ids": [
-        "091a1b5e0b",
         "0948b3d7ac",
         "20a67e1233",
         "23fb2743c5",
@@ -4628,89 +4712,7 @@
         "f2b8e6bcc6"
       ],
       "alt_values": [
-        30.0
-      ],
-      "consistent": true
-    },
-    "perk:health-insurance": {
-      "id": "perk:health-insurance",
-      "label": "Job ads offering health insurance",
-      "value": 15.6,
-      "display": "16%",
-      "n": 180,
-      "posting_ids": [
-        "0ae542112e",
-        "11df698122",
-        "1bf215581b",
-        "33e3d0949f",
-        "4bfcbb0599",
-        "529384b73a",
-        "55660ccc8c",
-        "64b0036eee",
-        "67666baa70",
-        "6c7f469e1f",
-        "735028d5e7",
-        "7483949df4",
-        "75d2bea13d",
-        "7a11f23e2e",
-        "9437a2779e",
-        "9d7e649cc2",
-        "a1ecc2294b",
-        "a209600f16",
-        "ab20847986",
-        "b3a4ee6614",
-        "b68d14804f",
-        "b96c8d059f",
-        "bbd36cebc3",
-        "bbe628aa51",
-        "cfbc2206ea",
-        "d31031cade",
-        "d7156f7c1c",
-        "da1332ffd9"
-      ],
-      "alt_values": [
-        28.0
-      ],
-      "consistent": true
-    },
-    "perk:relocation-support": {
-      "id": "perk:relocation-support",
-      "label": "Job ads offering relocation support",
-      "value": 15.6,
-      "display": "16%",
-      "n": 180,
-      "posting_ids": [
-        "033fab8982",
-        "091a1b5e0b",
-        "1e48b53d1b",
-        "25f712fb28",
-        "33e3d0949f",
-        "372a53f734",
-        "387b67243b",
-        "43f6910abf",
-        "455d25a078",
-        "471394e80f",
-        "5c93c0dc2d",
-        "616c9ecfd4",
-        "64b0036eee",
-        "75d2bea13d",
-        "7a11f23e2e",
-        "974c3b687c",
-        "a0c66dcdc2",
-        "a127835d4a",
-        "a1c081ffbb",
-        "a267141b08",
-        "a62e66f899",
-        "af60b393c9",
-        "b3a4ee6614",
-        "b77f71d770",
-        "cc3b336726",
-        "e8f6ab3b12",
-        "f054bbf1af",
-        "f2b8e6bcc6"
-      ],
-      "alt_values": [
-        28.0
+        29.0
       ],
       "consistent": true
     },
@@ -4754,40 +4756,43 @@
       ],
       "consistent": true
     },
-    "perk:extra-leave": {
-      "id": "perk:extra-leave",
-      "label": "Job ads offering extra leave",
-      "value": 13.3,
-      "display": "13%",
+    "perk:relocation-support": {
+      "id": "perk:relocation-support",
+      "label": "Job ads offering relocation support",
+      "value": 15.0,
+      "display": "15%",
       "n": 180,
       "posting_ids": [
-        "198a3aab54",
-        "1bf215581b",
-        "23fb2743c5",
-        "2e608742e2",
-        "3151b71008",
+        "033fab8982",
+        "1e48b53d1b",
+        "25f712fb28",
+        "33e3d0949f",
         "372a53f734",
-        "3f01f354e4",
-        "41bfcba38d",
-        "4bfcbb0599",
-        "735028d5e7",
-        "73c258287b",
-        "86ac595191",
-        "92c848c4ba",
-        "9437a2779e",
-        "9bd8bb2e42",
-        "9fc8147c70",
+        "387b67243b",
+        "43f6910abf",
+        "455d25a078",
+        "471394e80f",
+        "5c93c0dc2d",
+        "616c9ecfd4",
+        "64b0036eee",
+        "75d2bea13d",
+        "7a11f23e2e",
+        "974c3b687c",
+        "a0c66dcdc2",
+        "a127835d4a",
+        "a1c081ffbb",
+        "a267141b08",
         "a62e66f899",
-        "ad3a887d3d",
-        "b0005d4e17",
-        "c4f9f8f092",
-        "c80d000dd7",
-        "e9593b1a00",
-        "efcfe4dd56",
-        "f6322f5c3f"
+        "af60b393c9",
+        "b3a4ee6614",
+        "b77f71d770",
+        "cc3b336726",
+        "e8f6ab3b12",
+        "f054bbf1af",
+        "f2b8e6bcc6"
       ],
       "alt_values": [
-        24.0
+        27.0
       ],
       "consistent": true
     },
@@ -4828,6 +4833,42 @@
       ],
       "consistent": true
     },
+    "perk:extra-leave": {
+      "id": "perk:extra-leave",
+      "label": "Job ads offering extra leave",
+      "value": 12.8,
+      "display": "13%",
+      "n": 180,
+      "posting_ids": [
+        "198a3aab54",
+        "1bf215581b",
+        "23fb2743c5",
+        "2e608742e2",
+        "3151b71008",
+        "372a53f734",
+        "3f01f354e4",
+        "41bfcba38d",
+        "4bfcbb0599",
+        "735028d5e7",
+        "73c258287b",
+        "86ac595191",
+        "92c848c4ba",
+        "9437a2779e",
+        "9bd8bb2e42",
+        "9fc8147c70",
+        "a62e66f899",
+        "ad3a887d3d",
+        "b0005d4e17",
+        "c4f9f8f092",
+        "e9593b1a00",
+        "efcfe4dd56",
+        "f6322f5c3f"
+      ],
+      "alt_values": [
+        23.0
+      ],
+      "consistent": true
+    },
     "perk:flexible-hours": {
       "id": "perk:flexible-hours",
       "label": "Job ads offering flexible hours",
@@ -4838,12 +4879,12 @@
         "033fab8982",
         "45b20bba79",
         "48d433e150",
+        "5287e51655",
         "6479bbeea7",
         "844024803a",
         "ad3a887d3d",
         "ae2b354e08",
         "af60b393c9",
-        "bf430d22b4",
         "c4f9f8f092",
         "c66734c4b0",
         "c916fcab35",
@@ -4871,6 +4912,7 @@
         "2f841ad902",
         "387b67243b",
         "43f6910abf",
+        "5287e51655",
         "5a2c36a6f2",
         "634cbc937a",
         "78c3449259",
@@ -4880,7 +4922,6 @@
         "a1ecc2294b",
         "a35d030da3",
         "c66734c4b0",
-        "c80d000dd7",
         "cc766e0015",
         "cfbc2206ea",
         "da1332ffd9"
@@ -4893,7 +4934,7 @@
     "no_perks_share": {
       "id": "no_perks_share",
       "label": "Job ads that name no benefits",
-      "value": 15.6,
+      "value": 16.1,
       "display": "16%",
       "n": 180,
       "posting_ids": [
@@ -4924,23 +4965,23 @@
         "9a2e3a2d06",
         "302660a428",
         "de1c52c395",
+        "541d2802bd",
         "3b488b472e"
       ],
       "alt_values": [
-        28.0
+        29.0
       ],
       "consistent": true
     },
     "years:0": {
       "id": "years:0",
       "label": "Job ads asking for 0–1 years of experience",
-      "value": 16.1,
+      "value": 16.0,
       "display": "16%",
-      "n": 143,
+      "n": 144,
       "posting_ids": [
         "339eaf5907",
         "6d692cc61c",
-        "bf430d22b4",
         "64b0036eee",
         "75d2bea13d",
         "59e36d89cc",
@@ -4957,6 +4998,7 @@
         "c66734c4b0",
         "05077fe8b0",
         "974c3b687c",
+        "541d2802bd",
         "0ae542112e",
         "8fe2fcc445",
         "2e608742e2",
@@ -4970,9 +5012,9 @@
     "years:2": {
       "id": "years:2",
       "label": "Job ads asking for 2–3 years of experience",
-      "value": 39.2,
-      "display": "39%",
-      "n": 143,
+      "value": 39.6,
+      "display": "40%",
+      "n": 144,
       "posting_ids": [
         "d31031cade",
         "987fe832fd",
@@ -4985,7 +5027,6 @@
         "5f8d73ff13",
         "693f7e9e6d",
         "3640ceceba",
-        "091a1b5e0b",
         "86ac595191",
         "a209600f16",
         "9437a2779e",
@@ -5005,6 +5046,7 @@
         "e2ca992f08",
         "fb7d4992ae",
         "b1f6a66ac1",
+        "5287e51655",
         "896f759ebf",
         "455d25a078",
         "2a6f7ec794",
@@ -5025,6 +5067,7 @@
         "302660a428",
         "3151b71008",
         "b3a4ee6614",
+        "cbd88e081a",
         "16d1ca3a4e",
         "de1c52c395",
         "55546d7b1f",
@@ -5032,16 +5075,16 @@
         "3b488b472e"
       ],
       "alt_values": [
-        56.0
+        57.0
       ],
       "consistent": true
     },
     "years:4": {
       "id": "years:4",
       "label": "Job ads asking for 4–5 years of experience",
-      "value": 23.1,
+      "value": 22.9,
       "display": "23%",
-      "n": 143,
+      "n": 144,
       "posting_ids": [
         "387b67243b",
         "7453e2e304",
@@ -5085,9 +5128,9 @@
     "years:6": {
       "id": "years:6",
       "label": "Job ads asking for 6–8 years of experience",
-      "value": 21.7,
+      "value": 21.5,
       "display": "22%",
-      "n": 143,
+      "n": 144,
       "posting_ids": [
         "55993ce02c",
         "4630aa7dce",
@@ -5131,7 +5174,7 @@
       "label": "Job ads asking for 9+ years of experience",
       "value": 0.0,
       "display": "0%",
-      "n": 143,
+      "n": 144,
       "posting_ids": [],
       "alt_values": [
         0.0
@@ -5143,12 +5186,11 @@
       "label": "Typical years of experience asked for",
       "value": 3.0,
       "display": "3 years",
-      "n": 143,
+      "n": 144,
       "posting_ids": [
         "05077fe8b0",
         "06d710af4b",
         "071fe6ef8e",
-        "091a1b5e0b",
         "0948b3d7ac",
         "0ae542112e",
         "0c844b0da6",
@@ -5182,7 +5224,9 @@
         "471394e80f",
         "48d433e150",
         "4bfcbb0599",
+        "5287e51655",
         "529384b73a",
+        "541d2802bd",
         "55546d7b1f",
         "55660ccc8c",
         "55993ce02c",
@@ -5255,12 +5299,12 @@
         "bc1e631e3d",
         "bdf2d82f33",
         "bf412a2f8a",
-        "bf430d22b4",
         "c11e67f7d8",
         "c42b5c24d1",
         "c4f9f8f092",
         "c66734c4b0",
         "c916fcab35",
+        "cbd88e081a",
         "cc3b336726",
         "cc766e0015",
         "cd68ff748c",
@@ -5359,7 +5403,6 @@
         "af60b393c9",
         "a5f262c761",
         "0f5f160f19",
-        "091a1b5e0b",
         "9437a2779e",
         "55660ccc8c",
         "cc766e0015",
@@ -5383,6 +5426,7 @@
         "16d1ca3a4e",
         "de1c52c395",
         "a2e1aa25c8",
+        "541d2802bd",
         "bb72e3ebde",
         "3eb355e415",
         "e781f6bf85",
@@ -5401,11 +5445,12 @@
       "n": 180,
       "posting_ids": [
         "033fab8982",
-        "091a1b5e0b",
         "0f5f160f19",
         "23fb2743c5",
         "25f712fb28",
         "387b67243b",
+        "5287e51655",
+        "541d2802bd",
         "59599efbb9",
         "5f8d73ff13",
         "75d2bea13d",
@@ -5418,9 +5463,8 @@
         "ae2b354e08",
         "b31bd657f3",
         "bb72e3ebde",
-        "bf430d22b4",
         "c11e67f7d8",
-        "c80d000dd7",
+        "cbd88e081a",
         "d31031cade",
         "d6c9f78e8f",
         "d7156f7c1c",
@@ -5435,5 +5479,103 @@
       ],
       "consistent": true
     }
+  },
+  "market": {
+    "trends": [],
+    "official_pay": [],
+    "tech_skills": null,
+    "talent_pool": null,
+    "sources": [
+      {
+        "name": "adzuna",
+        "label": "Adzuna (sample data)",
+        "kind": "job ads",
+        "status": "used",
+        "count": 180,
+        "url": "https://developer.adzuna.com",
+        "what": "made-up job ads for testing"
+      },
+      {
+        "name": "jooble",
+        "label": "Jooble",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://jooble.org/api/about",
+        "what": "ads from many job sites, most countries"
+      },
+      {
+        "name": "reed",
+        "label": "Reed",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.reed.co.uk/developers/jobseeker",
+        "what": "UK jobs, with how many people applied"
+      },
+      {
+        "name": "usajobs",
+        "label": "USAJOBS",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://developer.usajobs.gov",
+        "what": "US government jobs"
+      },
+      {
+        "name": "arbeitnow",
+        "label": "Arbeitnow",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.arbeitnow.com/blog/job-board-api",
+        "what": "Germany and nearby, some UK"
+      },
+      {
+        "name": "remotive",
+        "label": "Remotive",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://remotive.com/remote-jobs",
+        "what": "remote jobs only (a small free feed)"
+      },
+      {
+        "name": "hiringlab",
+        "label": "Indeed Hiring Lab",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://github.com/hiring-lab/job_postings_tracker",
+        "what": "Trend of job ads since 2020"
+      },
+      {
+        "name": "bls",
+        "label": "US Bureau of Labor Statistics",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.bls.gov/oes/",
+        "what": "Official yearly pay for the occupation"
+      },
+      {
+        "name": "onet",
+        "label": "O*NET",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://services.onetcenter.org/",
+        "what": "Software and tools ads for this job ask for"
+      },
+      {
+        "name": "github",
+        "label": "GitHub",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://docs.github.com/en/rest/search/search#search-users",
+        "what": "Developers who list this city on GitHub"
+      }
+    ]
   }
 }

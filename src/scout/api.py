@@ -41,6 +41,7 @@ NODE_LABELS = {
     "screen": "Removed duplicates and unrelated titles",
     "broaden": "Too few postings: widened the search",
     "extract_batch": "Read a batch of postings",
+    "gather_market": "Checked public market data (trend, official pay, skills)",
     "compute_stats": "Counted pay, skills and employers",
     "write_brief": "Wrote the brief",
     "verify_brief": "Checked every number against the postings",

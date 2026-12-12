@@ -9,7 +9,8 @@ asked and the answers given.
 | `02_ambiguous_engineer-texas` | Engineer, Texas | The clarifying pause: which kind of engineer, whole state or a city |
 | `03_niche_underwater-welder-aberdeen` | Underwater Welder, Aberdeen | Too few postings: two broadened searches, thin-evidence banner |
 
-Regenerate the live runs with `uv run python scripts/make_samples.py` (needs keys in `.env`).
+All three live in `offline/`. Regenerate with `uv run python scripts/make_samples.py --offline`, or without
+`--offline` for live runs (needs keys in `.env`).
 
-`offline/` holds the same three requests run with **synthetic data and no LLM** (`--offline`). They show the shape
+`offline/` holds the three requests run with **synthetic data and no LLM** (`--offline`). They show the shape
 of the output and the control flow only; the numbers are not real.

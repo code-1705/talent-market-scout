@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 
 from scout.analysis import countries, demand, outlook, salary, skills
-from scout.schemas import Bucket, EmployerCount, EmployerPay, LevelPay, MarketStats, Posting, PostingFacts, SkillCount, SkillPay, Stat, TitleCount
+from scout.schemas import Bucket, EmployerCount, EmployerPay, LevelPay, MarketContext, MarketStats, Posting, PostingFacts, SkillCount, SkillPay, Stat, TitleCount
 
 SENIOR = {"senior", "lead"}
 LEVELS = ["intern", "junior", "mid", "senior", "lead"]
@@ -33,6 +33,46 @@ def _pct(x: float) -> float:
     return round(x * 100, 1)
 
 
+def _signed(v: float) -> str:
+    return f"+{v:g}%" if v >= 0 else f"−{abs(v):g}%"
+
+
+def _market_stats(market: MarketContext | None, pay, country: str | None, add) -> float | None:
+    """Adds ext:* stats for public data and returns the 12-month job-ad trend used by the difficulty score."""
+    if not market:
+        return None
+    trend12 = None
+    for i, t in enumerate(market.trends):
+        key = "ext:trend" if i == 0 else f"ext:trend_{t.scope.replace(' ', '_')}"
+        add(Stat(id=f"{key}_index", label=f"{t.name}: level vs February 2020 (100 = Feb 2020)", value=t.latest, display=f"{t.latest:g}", n=len(t.points)))
+        for span, v in (("12m", t.change_12m), ("3m", t.change_3m)):
+            if v is not None:
+                add(Stat(id=f"{key}_{span}", label=f"{t.name}: change over {'12' if span == '12m' else '3'} months", value=v, display=_signed(v), n=len(t.points), alt_values=[abs(v)]))
+        if i == 0:
+            trend12 = t.change_12m
+    if market.official_pay:
+        o = market.official_pay[0]  # most local area first
+        for k in ("p25", "median", "p75"):
+            v = getattr(o, k)
+            if v is not None:
+                add(Stat(id=f"ext:official_{k}", label=f"Official {k.replace('p', '')}{'th percentile' if k != 'median' else ''} yearly pay, {o.occupation}, {o.area} ({o.year}, BLS)", value=round(v), display=countries.format_money(v, "us"), n=o.employment or 0))
+        if o.employment:
+            add(Stat(id="ext:official_employment", label=f"People employed as {o.occupation} in {o.area} ({o.year}, BLS)", value=o.employment, display=f"{o.employment:,}", n=o.employment))
+        if o.median and pay.median and (country or "").lower() == "us":
+            gap = round((pay.median / o.median - 1) * 100)
+            add(Stat(id="ext:ads_vs_official", label="Typical pay in the job ads compared with the official median", value=gap, display=_signed(gap), n=pay.n_disclosed, alt_values=[abs(gap)], consistent=pay.n_disclosed >= 10))
+    if market.talent_pool:
+        tp = market.talent_pool
+        add(Stat(id="ext:gh_total", label=f"GitHub users who list {tp.location} as their location", value=tp.total, display=f"{tp.total:,}", n=tp.total))
+        for x in tp.by_language:
+            add(Stat(id=x.stat_id, label=f"GitHub users in {tp.location} who code in {x.title}", value=x.count, display=f"{x.count:,}", n=x.count))
+    if market.tech_skills:
+        for sk in market.tech_skills.skills:
+            if sk.share is not None:
+                add(Stat(id=f"ext:onet_{re.sub(r'[^a-z0-9]+', '_', sk.name.lower()).strip('_')}", label=f"Share of US job ads for {market.tech_skills.occupation} that mention {sk.name} (O*NET)", value=sk.share, display=f"{sk.share}%", n=100))
+    return trend12
+
+
 def compute_stats(
     relevant: list[Posting],
     fetched: int,
@@ -41,6 +81,7 @@ def compute_stats(
     window_days: int,
     today: date | None = None,
     reposts: dict[str, int] | None = None,
+    market: MarketContext | None = None,
 ) -> MarketStats:
     today = today or date.today()
     c = countries.get(country)
@@ -275,7 +316,16 @@ def compute_stats(
     if repost_share is not None:
         add(Stat(id="reposted_share", label="Job ads posted more than once", value=_pct(repost_share), display=f"{repost_share:.0%}", n=n, posting_ids=sorted(rep), alt_values=[len(rep)]))
 
-    signals, total, rating = outlook.score(n, fresh7, len(emp), top5_share, senior_share, junior_share, spread, repost_share)
+    # ---- how many people applied (only boards that say, e.g. Reed): the one direct sign of candidate supply
+    appl = {p.id: p.applicants for p in relevant if p.applicants is not None}
+    appl_med = statistics.median(appl.values()) if len(appl) >= 5 else None
+    if appl_med is not None:
+        add(Stat(id="applicants_median", label="Typical number of people who applied per job ad", value=appl_med, display=f"{appl_med:g} people", n=len(appl), posting_ids=sorted(appl), consistent=len(appl) >= 10))
+
+    # ---- public market data (not job ads): numbers the writer may quote, checked like every other number
+    trend12 = _market_stats(market, pay, country, add)
+
+    signals, total, rating = outlook.score(n, fresh7, len(emp), top5_share, senior_share, junior_share, spread, repost_share, appl_med, trend12)
 
     return MarketStats(
         relevant=n,
@@ -300,6 +350,10 @@ def compute_stats(
         n_years_stated=len(yrs),
         degree_mix=dict(deg),
         reposted=len(rep),
+        applicants_median=appl_med,
+        n_applicants=len(appl),
+        by_source=dict(Counter(p.source for p in relevant)),
+        market=market,
         n_not_stated=len(pay_res.undisclosed),
         outlook_signals=signals,
         outlook_score=total,

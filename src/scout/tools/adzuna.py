@@ -44,10 +44,10 @@ class _Cache:
         self.conn = sqlite3.connect(s.data_dir / "adzuna_cache.sqlite", check_same_thread=False)
         self.conn.execute("CREATE TABLE IF NOT EXISTS cache (k TEXT PRIMARY KEY, t REAL, v TEXT)")
 
-    def get(self, k: str) -> dict | None:
+    def get(self, k: str, ttl: float | None = None) -> dict | None:
         with self._lock:
             row = self.conn.execute("SELECT t, v FROM cache WHERE k=?", (k,)).fetchone()
-        if row and time.time() - row[0] < self.ttl:
+        if row and time.time() - row[0] < (self.ttl if ttl is None else ttl):
             return json.loads(row[1])
         return None
 
@@ -66,6 +66,18 @@ def _get_cache() -> _Cache:
     if _cache is None or _cache.path != settings().data_dir:
         _cache = _Cache()
     return _cache
+
+
+def cached(parts: list, fetch, ttl_hours: float | None = None):
+    """Shared response cache for every data source: same SQLite file, key = hash of the request parts."""
+    key = hashlib.sha1(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()
+    c = _get_cache()
+    hit = c.get(key, None if ttl_hours is None else ttl_hours * 3600)
+    if hit is not None:
+        return hit
+    data = fetch()
+    c.put(key, data)
+    return data
 
 
 def _maybe_chaos() -> None:

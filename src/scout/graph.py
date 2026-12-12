@@ -6,6 +6,8 @@
                                                             |
                                     broaden <--(too few)-- screen --(enough)--> extract_batch x N (parallel, Send)
                                                                                       |
+                                                                                gather_market (public data: trend, official pay, skills, developer pool)
+                                                                                      |
                      finalize <--(ok)-- verify_brief <-- write_brief <-- compute_stats
                         |                    |(numbers wrong, retry once)
                     save_prefs -> END        +--> write_brief
@@ -29,7 +31,7 @@ from pydantic import BaseModel
 
 from scout import schemas
 from scout.config import settings
-from scout.nodes.analyse import compute_stats, extract_batch
+from scout.nodes.analyse import compute_stats, extract_batch, gather_market
 from scout.nodes.intake import assess_clarity, clarify, load_prefs, route_after_assess
 from scout.nodes.search import broaden, plan_search, review_plan, route_after_screen, route_after_scout, route_after_tools, scout, screen
 from scout.nodes.write import finalize, route_after_verify, save_prefs, verify_brief, write_brief
@@ -49,6 +51,7 @@ def build_graph() -> StateGraph:
     g.add_node("screen", screen)
     g.add_node("broaden", broaden)
     g.add_node("extract_batch", extract_batch)
+    g.add_node("gather_market", gather_market)
     g.add_node("compute_stats", compute_stats)
     g.add_node("write_brief", write_brief)
     g.add_node("verify_brief", verify_brief)
@@ -65,9 +68,10 @@ def build_graph() -> StateGraph:
     g.add_conditional_edges("scout", route_after_scout, ["tools", "screen"])
     g.add_conditional_edges("tools", route_after_tools, ["scout", "screen"])
     # Decision 2: enough relevant postings? If not, broaden (max 2). If yes, fan out extraction in parallel.
-    g.add_conditional_edges("screen", route_after_screen, ["broaden", "extract_batch", "compute_stats"])
+    g.add_conditional_edges("screen", route_after_screen, ["broaden", "extract_batch", "gather_market"])
     g.add_edge("broaden", "scout")
-    g.add_edge("extract_batch", "compute_stats")
+    g.add_edge("extract_batch", "gather_market")
+    g.add_edge("gather_market", "compute_stats")
     g.add_edge("compute_stats", "write_brief")
     g.add_edge("write_brief", "verify_brief")
     # Decision 3: does every number in the draft match the stats table?

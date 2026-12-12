@@ -38,6 +38,16 @@ class Settings:
     adzuna_app_id: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_ID", ""))
     adzuna_app_key: str = field(default_factory=lambda: os.getenv("ADZUNA_APP_KEY", ""))
     jobs_mode: str = field(default_factory=lambda: os.getenv("SCOUT_JOBS", "auto"))  # auto | live | offline
+    # More free sources. Each one switches on when its key is set; the ones with no key are always on in live mode.
+    jooble_key: str = field(default_factory=lambda: os.getenv("JOOBLE_KEY", ""))
+    jooble_host: str = field(default_factory=lambda: os.getenv("JOOBLE_HOST", "jooble.org"))
+    reed_key: str = field(default_factory=lambda: os.getenv("REED_KEY", ""))
+    usajobs_key: str = field(default_factory=lambda: os.getenv("USAJOBS_KEY", ""))
+    usajobs_email: str = field(default_factory=lambda: os.getenv("USAJOBS_EMAIL", ""))
+    bls_key: str = field(default_factory=lambda: os.getenv("BLS_KEY", ""))
+    onet_key: str = field(default_factory=lambda: os.getenv("ONET_KEY", ""))
+    github_token: str = field(default_factory=lambda: os.getenv("GITHUB_TOKEN", ""))
+    sources_off: str = field(default_factory=lambda: os.getenv("SCOUT_SOURCES_OFF", ""))  # comma list, e.g. "remotive,github"
     chaos: float = field(default_factory=lambda: _float("SCOUT_CHAOS", 0.0))  # 0..1 chance of an injected API failure
     cache_ttl_hours: int = field(default_factory=lambda: _int("SCOUT_CACHE_TTL_HOURS", 24))
 
@@ -66,12 +76,20 @@ class Settings:
         return not self.anthropic_ready
 
     @property
+    def adzuna_ready(self) -> bool:
+        return bool(self.adzuna_app_id and self.adzuna_app_key)
+
+    def source_off(self, name: str) -> bool:
+        return name in {x.strip().lower() for x in self.sources_off.split(",") if x.strip()}
+
+    @property
     def use_offline_jobs(self) -> bool:
         if self.jobs_mode == "offline":
             return True
         if self.jobs_mode == "live":
             return False
-        return not (self.adzuna_app_id and self.adzuna_app_key)
+        # auto: live as soon as any job-board key is set; otherwise the synthetic demo data
+        return not (self.adzuna_ready or self.jooble_key or self.reed_key or self.usajobs_key)
 
 
 def settings() -> Settings:

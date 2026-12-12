@@ -85,6 +85,8 @@ class Posting(BaseModel):
     description: str = ""
     url: str | None = None
     found_by: str = ""  # which search query found it
+    source: str = "adzuna"  # which job board it came from
+    applicants: int | None = None  # how many people applied, if the board says (Reed does)
 
 
 class BroadenStep(BaseModel):
@@ -100,6 +102,7 @@ class SearchLog(BaseModel):
     new: int
     total_available: int | None = None
     error: str | None = None
+    source: str = "adzuna"
 
 
 class TitleVerdict(BaseModel):
@@ -225,6 +228,78 @@ class OutlookSignal(BaseModel):
     why: str
 
 
+# ---------------------------------------------------------------- wider market (public data, not job ads)
+
+
+class TrendPoint(BaseModel):
+    date: str
+    value: float
+
+
+class JobTrend(BaseModel):
+    """Indeed Hiring Lab job postings index: 100 = the level on 1 Feb 2020."""
+
+    name: str  # e.g. "Software Development job ads in the United States"
+    scope: Literal["job family", "country", "state", "city"]
+    latest_date: str
+    latest: float
+    change_3m: float | None = None  # % change in the index over about 3 months
+    change_12m: float | None = None
+    points: list[TrendPoint] = Field(default_factory=list)  # weekly, last 12 months
+
+
+class OfficialPay(BaseModel):
+    """US Bureau of Labor Statistics (OEWS) yearly pay for an occupation in an area."""
+
+    occupation: str
+    soc: str
+    area: str
+    area_kind: Literal["national", "state", "metro"]
+    year: str
+    p25: float | None = None
+    median: float | None = None
+    p75: float | None = None
+    employment: int | None = None
+
+
+class TechSkill(BaseModel):
+    name: str
+    share: int | None = None  # % of job ads that mention it, as O*NET reports
+    hot: bool = False
+
+
+class OnetSkills(BaseModel):
+    occupation: str
+    code: str
+    skills: list[TechSkill] = Field(default_factory=list)
+
+
+class TalentPool(BaseModel):
+    """GitHub users who give this place as their location: a rough count of developers, not job seekers."""
+
+    location: str
+    total: int
+    by_language: list[TitleCount] = Field(default_factory=list)
+
+
+class SourceUse(BaseModel):
+    name: str
+    label: str
+    kind: Literal["job ads", "market data"]
+    status: str  # "used", "no results", "needs KEY", "not for this country", "failed: ...", "off", "only for software jobs"
+    count: int | None = None  # job ads used, or data points
+    url: str = ""
+    what: str = ""
+
+
+class MarketContext(BaseModel):
+    trends: list[JobTrend] = Field(default_factory=list)
+    official_pay: list[OfficialPay] = Field(default_factory=list)
+    tech_skills: OnetSkills | None = None
+    talent_pool: TalentPool | None = None
+    sources: list[SourceUse] = Field(default_factory=list)
+
+
 class MarketStats(BaseModel):
     relevant: int
     fetched: int
@@ -249,6 +324,10 @@ class MarketStats(BaseModel):
     n_years_stated: int = 0
     degree_mix: dict[str, int] = Field(default_factory=dict)
     reposted: int = 0
+    applicants_median: float | None = None
+    n_applicants: int = 0
+    by_source: dict[str, int] = Field(default_factory=dict, description="Job ads used, per job board.")
+    market: MarketContext | None = None
     outlook_signals: list[OutlookSignal]
     outlook_score: int
     outlook: OutlookRating
@@ -332,3 +411,4 @@ class MarketBrief(BaseModel):
     hiring_outlook: HiringOutlook
     run_notes: RunNotes
     stats: dict[str, Stat]
+    market: MarketContext | None = None

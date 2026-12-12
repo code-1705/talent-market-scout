@@ -136,7 +136,7 @@ def test_route_after_scout():
     assert route_after_scout({"messages": [AIMessage("done")]}) == "screen"
 
 
-@pytest.mark.parametrize("relevant,steps,want", [(5, 0, "broaden"), (5, 2, "compute_stats_or_send"), (0, 2, "compute_stats")])
+@pytest.mark.parametrize("relevant,steps,want", [(5, 0, "broaden"), (5, 2, "compute_stats_or_send"), (0, 2, "gather_market")])
 def test_route_after_screen(relevant, steps, want):
     from scout.schemas import Posting
 

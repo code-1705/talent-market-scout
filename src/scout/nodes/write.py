@@ -55,6 +55,14 @@ def route_after_verify(state: ScoutState) -> str:
     return "finalize"
 
 
+_LABELS = {"adzuna": "Adzuna", "jooble": "Jooble", "reed": "Reed", "usajobs": "USAJOBS", "arbeitnow": "Arbeitnow", "remotive": "Remotive"}
+
+
+def _sources_line(stats) -> str:
+    used = sorted(stats.by_source.items(), key=lambda kv: -kv[1])
+    return "live job ads from " + (", ".join(f"{_LABELS.get(k, k)} ({v})" for k, v in used) if used else "no job board (none returned matching ads)")
+
+
 def finalize(state: ScoutState) -> dict:
     req, stats = state["request"], state["stats"]
     issues = state.get("verify_issues") or []
@@ -75,7 +83,7 @@ def finalize(state: ScoutState) -> dict:
         postings_fetched=state.get("fetched_count", 0),
         postings_relevant=len(state.get("relevant_ids", [])),
         postings_analysed=len({f.posting_id for f in state.get("facts", [])}),
-        data_source="SAMPLE data made up for testing, not real job ads" if settings().use_offline_jobs else "live job ads from Adzuna",
+        data_source="SAMPLE data made up for testing, not real job ads" if settings().use_offline_jobs else _sources_line(stats),
         llm=llm.describe(),
         errors=state.get("errors", []) + ([f"jobs API stats: {adzuna.stats}"] if adzuna.stats.get("retries") else []),
         brief_attempts=state.get("brief_attempts", 0),

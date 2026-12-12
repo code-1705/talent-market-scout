@@ -20,6 +20,8 @@ def score(
     junior_share: float,
     pay_spread: float | None,
     repost_share: float | None = None,
+    applicants_median: float | None = None,
+    trend_12m: float | None = None,
 ) -> tuple[list[OutlookSignal], int, OutlookRating]:
     s: list[OutlookSignal] = []
 
@@ -60,6 +62,22 @@ def score(
             s.append(OutlookSignal(name="Ads posted again", value=f"{repost_share:.0%} posted more than once", points=1, why="Companies keep re-posting, so these jobs stay open"))
         else:
             s.append(OutlookSignal(name="Ads posted again", value=f"{repost_share:.0%} posted more than once", points=0, why="Few jobs are re-posted"))
+
+    if applicants_median is not None:  # the only direct look at candidate supply (boards that report applications)
+        if applicants_median < 10:
+            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=1, why="Few people apply, so each candidate is in demand"))
+        elif applicants_median >= 50:
+            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=-1, why="Many people apply, so there is a big pool to choose from"))
+        else:
+            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=0, why="A normal number of people apply"))
+
+    if trend_12m is not None:  # Indeed Hiring Lab: job ads for this kind of job across the country, vs a year ago
+        if trend_12m >= 10:
+            s.append(OutlookSignal(name="Market trend", value=f"job ads up {trend_12m:g}% in a year", points=1, why="More companies advertise this kind of job than a year ago"))
+        elif trend_12m <= -10:
+            s.append(OutlookSignal(name="Market trend", value=f"job ads down {abs(trend_12m):g}% in a year", points=-1, why="Fewer companies advertise this kind of job than a year ago"))
+        else:
+            s.append(OutlookSignal(name="Market trend", value=f"job ads {'up' if trend_12m >= 0 else 'down'} {abs(trend_12m):g}% in a year", points=0, why="Demand is about the same as a year ago"))
 
     total = sum(x.points for x in s)
     rating: OutlookRating = "Hard to fill" if total >= 2 else ("Competitive" if total >= 0 else "Favourable")

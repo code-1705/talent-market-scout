@@ -96,13 +96,16 @@ def screen(state: ScoutState) -> dict:
     plan = state["plan"]
     role = state["request"].role or plan.title_variants[0]
 
-    # near-duplicates: same title + employer + place -> keep the newest
+    # near-duplicates: same title + employer + place -> keep one (the one showing a salary, else the newest).
+    # The same ad on two different boards is one job; the same ad twice on ONE board is a re-post.
     best: dict[str, str] = {}
-    copies: dict[str, int] = {}
+    copies: dict[str, dict[str, int]] = {}
+    rank = lambda p: (bool(p.salary_min or p.salary_max) and not p.salary_is_predicted, p.created or "")  # noqa: E731
     for pid, p in postings.items():
         k = dedupe_key(p)
-        copies[k] = copies.get(k, 0) + 1
-        if k not in best or (p.created or "") > (postings[best[k]].created or ""):
+        per = copies.setdefault(k, {})
+        per[p.source] = per.get(p.source, 0) + 1
+        if k not in best or rank(p) > rank(postings[best[k]]):
             best[k] = pid
     unique = [postings[i] for i in best.values()]
 
@@ -127,7 +130,7 @@ def screen(state: ScoutState) -> dict:
     relevant = [p for p in unique if verdicts.get(p.title)]
     relevant.sort(key=lambda p: p.created or "", reverse=True)
     relevant = relevant[: settings().max_postings]
-    out = {"relevant_ids": [p.id for p in relevant], "fetched_count": len(unique), "repost_counts": {pid: copies[k] for k, pid in best.items() if copies[k] > 1}}
+    out = {"relevant_ids": [p.id for p in relevant], "fetched_count": len(unique), "repost_counts": {pid: max(copies[k].values()) for k, pid in best.items() if max(copies[k].values()) > 1}}
     if errors:
         out["errors"] = errors
     return out
@@ -142,7 +145,7 @@ def route_after_screen(state: ScoutState):
         return "broaden"
     ids = state.get("relevant_ids", [])
     if not ids:
-        return "compute_stats"
+        return "gather_market"
     postings = state["postings"]
     req = state["request"]
     size = settings().batch_size

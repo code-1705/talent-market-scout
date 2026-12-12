@@ -38,6 +38,9 @@ written in plain English for a recruiting head or a board, not for analysts.
   jobs posted more than once (a hard-to-fill sign), skills (must-have / often asked / nice to have), a competitor table, where
   the jobs are, type of job / work mode / experience mix, job titles in use, what to do, key findings with
   confidence, and a job ad kit (title, salary range, skills, ready opening text).
+- **Wider market** (public data, not job ads): the trend of job ads for this kind of job over the last year, official
+  pay next to the pay in the ads (US), the tools US ads for the occupation ask for, and how many developers list the
+  city on GitHub. **Where the data came from** lists every source: used, needs a key, or does not cover this place.
 - **Click any number, bar or table row** to see the job ads behind it. Hover for exact values.
 - Every brief has its own link (`/brief/<id>`): share it, bookmark it, or use the browser's back button.
   The side menu jumps between panels; the list of recent briefs only shows on the start page.
@@ -55,13 +58,14 @@ uv run scout "Data Analyst, Bangalore" --offline      # no keys needed: syntheti
 ```
 
 For real runs, copy `.env.example` to `.env` and add `ANTHROPIC_API_KEY` and a free Adzuna key
-(`ADZUNA_APP_ID`, `ADZUNA_APP_KEY` from https://developer.adzuna.com). Then:
+(`ADZUNA_APP_ID`, `ADZUNA_APP_KEY` from https://developer.adzuna.com). Every other source below is optional: each
+one switches on when its key is set, and the ones with no key work in any live run. Then:
 
 ```bash
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 42 tests, all offline
+uv run pytest                                         # 58 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
@@ -148,6 +152,29 @@ batches merge without coordination); the stats table; the draft and the final br
   recorded and the run continues with what it has; every LLM step has a deterministic fallback.
 - **Checkpointer is SQLite**, so a paused run survives a server restart or a browser refresh.
 
+## Data sources
+
+All free. Job ads from every board go into one evidence set; the same ad on two boards counts once, and a salary is
+kept only if it is in the country's own currency.
+
+| Source | Key (`.env`) | Gives | Covers |
+|---|---|---|---|
+| [Adzuna](https://developer.adzuna.com) | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | job ads (main source) | 19 countries |
+| [Jooble](https://jooble.org/api/about) | `JOOBLE_KEY` (`JOOBLE_HOST` for a country site) | job ads from many sites | most countries |
+| [Reed](https://www.reed.co.uk/developers/jobseeker) | `REED_KEY` | job ads with salaries and **how many people applied** | UK |
+| [USAJOBS](https://developer.usajobs.gov) | `USAJOBS_KEY`, `USAJOBS_EMAIL` | government job ads | US |
+| [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | none | job ads (a feed we filter by title and place) | Germany and nearby, some UK |
+| [Remotive](https://remotive.com/remote-jobs) | none | remote job ads (small free feed, about a dozen jobs) | remote |
+| [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) | none | trend of job ads since 2020, by job family, state or city | US, UK, CA, AU, DE, FR, IE, ES, IT, NL |
+| [US BLS (OEWS)](https://www.bls.gov/oes/) | `BLS_KEY` optional (higher daily limit) | official yearly pay and number employed, metro / state / US | US |
+| [O*NET](https://services.onetcenter.org/) | `ONET_KEY` | software and tools ads for the occupation ask for; better job-title matching for BLS | US |
+| [GitHub user search](https://docs.github.com/en/rest/search/search#search-users) | `GITHUB_TOKEN` optional | developers who list the city, by language: a rough supply signal | software jobs, any city |
+
+The public numbers become stats with ids starting `ext:`, so the number checker treats them like every other
+number. Two of them feed the difficulty score: the 12-month trend of job ads, and how many people applied (Reed).
+`SCOUT_SOURCES_OFF=remotive,github` turns sources off. `SCOUT_JOBS=live` runs on real data even without an Adzuna
+key (the other boards only). A source that fails is listed as failed; the brief is still written.
+
 ## Repository layout
 
 ```
@@ -157,6 +184,7 @@ src/scout/
   schemas.py       all Pydantic models (LLM outputs and the brief)
   nodes/           intake.py · search.py · analyse.py · write.py
   tools/           jobs.py (LangChain @tool) · adzuna.py (client, retries, cache, chaos) · synthetic.py
+                   boards.py (Jooble, Reed, USAJOBS, Arbeitnow, Remotive) · market.py (Hiring Lab, BLS, O*NET, GitHub)
   analysis/        salary.py · skills.py · demand.py · confidence.py · outlook.py · stats.py  (pure Python)
   verify.py        the number checker
   brief.py         final assembly, Markdown, template fallback
@@ -171,20 +199,26 @@ docs/WRITEUP.md    one-page write-up
 
 ## Samples
 
-`samples/01_clear_data-analyst-bangalore`, `samples/02_ambiguous_engineer-texas` (shows the clarifying questions),
-`samples/03_niche_underwater-welder-aberdeen` (shows broadening and the thin-evidence path). Regenerate with
-`uv run python scripts/make_samples.py`. `samples/offline/` holds the same three runs on synthetic data for reference.
+`samples/offline/` holds three runs on synthetic data: `01_clear_data-analyst-bangalore`,
+`02_ambiguous_engineer-texas` (shows the clarifying questions) and `03_niche_underwater-welder-aberdeen` (shows
+broadening and the thin-evidence path). Regenerate with `uv run python scripts/make_samples.py --offline`, or
+without `--offline` for live runs (needs keys).
 
 ## Known limitations
 
 - **Adzuna descriptions are cut to ~500 characters**, so skill counts are a lower bound; skills further down a
   posting are missed. Skill insights rarely reach High confidence for this reason.
-- **Postings measure demand, not supply.** The hiring outlook uses demand-side proxies; it has not been validated
-  against real time-to-hire data.
+- **Postings measure demand, not supply.** The hiring outlook is mostly demand-side. The only supply signals are how
+  many people applied (Reed, UK only) and GitHub users per city (software only, and most are not job seekers). The
+  score has not been validated against real time-to-hire data.
+- **Public data is coarser than the ads**: Hiring Lab trends are by job family and country (some states and cities),
+  not by exact title; BLS pay is a year or more old and its occupations are broader than job titles (data analysts
+  sit under "Data Scientists"). Without an O*NET key, the title is matched to an occupation by a small built-in list.
 - **Near-duplicate rule** (same title + employer + place = one job) can merge two genuine openings at one employer.
 - **Pay period inference** by magnitude can misread unusual figures; the plausibility band only catches the worst.
 - **Relevance screening** is an LLM judgement at the edges ("Analytics Engineer" for "Data Analyst").
-- **Coverage** follows Adzuna's 19 countries; elsewhere the agent asks for a supported location.
+- **Coverage** follows Adzuna's 19 countries; elsewhere the agent asks for a supported location. Market data covers
+  fewer places (see Data sources); India, for example, gets job ads only.
 - **Voice** needs a Chromium browser and mic permission; typing is the fallback.
 - Offline mode uses **synthetic data and rules**, only for trying the app and for tests. Run notes always state the
   data source and whether an LLM was used.

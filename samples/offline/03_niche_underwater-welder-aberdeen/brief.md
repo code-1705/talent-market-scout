@@ -1,6 +1,6 @@
 # Talent market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-12T05:03:38+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T05:24:32+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
@@ -70,6 +70,21 @@ Degree required in 29% of ads, preferred in 14%.
 | Contract | 21% | 3 |
 | Part-time | 14% | 2 |
 
+## Where the data came from
+
+| Source | Gives | Status | Used |
+|---|---|---|---|
+| [Adzuna (sample data)](https://developer.adzuna.com) | made-up job ads for testing | used | 14 |
+| [Jooble](https://jooble.org/api/about) | ads from many job sites, most countries | off with sample data |  |
+| [Reed](https://www.reed.co.uk/developers/jobseeker) | UK jobs, with how many people applied | off with sample data |  |
+| [USAJOBS](https://developer.usajobs.gov) | US government jobs | off with sample data |  |
+| [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | Germany and nearby, some UK | off with sample data |  |
+| [Remotive](https://remotive.com/remote-jobs) | remote jobs only (a small free feed) | off with sample data |  |
+| [Indeed Hiring Lab](https://github.com/hiring-lab/job_postings_tracker) | Trend of job ads since 2020 | off with sample data |  |
+| [US Bureau of Labor Statistics](https://www.bls.gov/oes/) | Official yearly pay for the occupation | off with sample data |  |
+| [O*NET](https://services.onetcenter.org/) | Software and tools ads for this job ask for | off with sample data |  |
+| [GitHub](https://docs.github.com/en/rest/search/search#search-users) | Developers who list this city on GitHub | off with sample data |  |
+
 ## Key insights
 
 **Very few open jobs** · _Medium confidence, based on 14 job ads_  
@@ -112,7 +127,7 @@ _Salary band: Half of the 7 job ads that show a salary fall in this range. Salar
 | Number of open jobs | 14 job ads | +0 | Very few ads, so this is a rare role; treat the numbers with care |
 | Ads posted again | 29% posted more than once | +1 | Companies keep re-posting, so these jobs stay open |
 
-_This score uses job ads only, so it measures how many companies want these people. It cannot see how many candidates are looking._
+_This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking._
 
 ## Run notes
 

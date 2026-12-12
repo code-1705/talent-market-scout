@@ -302,14 +302,86 @@ const NAV = [
   ["difficulty", "Hiring difficulty", "M2 12a6 6 0 0 1 12 0M8 12l3-4"],
   ["pay", "Pay", "M8 2v12M11 4.5H6.5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4H5"],
   ["paymore", "Who pays more", "M2 12l4-4 3 3 5-6M10 5h4v4"],
+  ["market", "Wider market", "M2 13l3-4 3 2 3-5 3 3M2 2v12h12"],
   ["skills", "Skills", "M3 13V8M8 13V3M13 13V6"],
   ["competitors", "Competitors", "M2 14V6h4v8M6 14V2h4v12M10 14V8h4v6"],
   ["perks", "Benefits & experience", "M3 7h10v7H3zM2 4h12v3H2zM8 4v10"],
   ["locations", "Locations", "M8 14s5-4.5 5-8A5 5 0 0 0 3 6c0 3.5 5 8 5 8zM8 7.5a1.5 1.5 0 1 0 0-.01"],
   ["actions", "What to do", "M3 8l3 3 7-7"],
   ["jobad", "Job ad kit", "M4 2h6l3 3v9H4zM6 8h5M6 11h5"],
+  ["sources", "Data sources", "M3 4c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2zM3 4v8c0 1 2.2 2 5 2s5-1 5-2V4M3 8c0 1 2.2 2 5 2s5-1 5-2"],
   ["method", "How it was made", "M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zM8 7v4M8 5v.01"],
 ];
+
+// The wider market: trend of job ads (Indeed Hiring Lab), official pay (BLS), tools in demand (O*NET), developers (GitHub)
+const SERIES_COLOR = ["var(--d4)", "var(--rest)", "var(--d2)"];
+function trendChart(trends) {
+  const W = 560, H = 190, L = 34, R = 10, T = 10, B = 24;
+  const pts = trends.map((t) => t.points);
+  const all = pts.flat().map((p) => p.value).concat([100]);
+  const lo = Math.floor(Math.min(...all) / 10) * 10, hi = Math.ceil(Math.max(...all) / 10) * 10;
+  const n = Math.max(...pts.map((p) => p.length));
+  const x = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / Math.max(1, hi - lo)) * (H - T - B);
+  const grid = [lo, Math.round((lo + hi) / 2), hi].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line-2)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join("");
+  const base = 100 >= lo && 100 <= hi ? `<line x1="${L}" x2="${W - R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${W - R}" y="${y(100) - 5}" text-anchor="end" class="ax">Feb 2020 = 100</text>` : "";
+  const lines = pts.map((p, k) => `<polyline points="${p.map((q, i) => `${x(i + n - p.length)},${y(q.value)}`).join(" ")}" fill="none" stroke="${SERIES_COLOR[k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).reverse().join("");
+  const ref = pts[0];
+  const months = ref.map((q, i) => [q.date, i]).filter(([d], i) => i === 0 || d.slice(5, 7) !== ref[i - 1].date.slice(5, 7)).filter((_, k, a) => k % 3 === 0 || k === a.length - 1);
+  const xl = months.map(([d, i]) => `<text x="${x(i + n - ref.length)}" y="${H - 6}" text-anchor="middle" class="ax">${new Date(d).toLocaleString("en", { month: "short" })}</text>`).join("");
+  const hit = ref.map((q, i) => `<rect x="${x(i + n - ref.length) - (W - L - R) / n / 2}" y="${T}" width="${(W - L - R) / n}" height="${H - T - B}" fill="transparent" data-tip="Week of ${esc(q.date)}: ${trends.map((t) => { const v = t.points.find((z) => z.date === q.date); return v ? `${t.name.replace(/ job ads in /, " in ")} ${v.value}` : ""; }).filter(Boolean).join(" · ")}"/>`).join("");
+  const last = pts.map((p, k) => p.length ? `<circle cx="${x(n - 1)}" cy="${y(p[p.length - 1].value)}" r="4" fill="${SERIES_COLOR[k]}" stroke="#fff" stroke-width="2"/>` : "").join("");
+  const legend = trends.map((t, k) => `<span><i style="background:${SERIES_COLOR[k]}"></i>${esc(t.name)}</span>`).join("");
+  return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Job ads over the last 12 months">${grid}${base}${lines}${last}${xl}${hit}</svg><div class="legend">${legend}</div>`;
+}
+function rangeRows(rows) {
+  const lo = Math.min(...rows.map((r) => r.p25 ?? r.median)) * 0.9, hi = Math.max(...rows.map((r) => r.p75 ?? r.median)) * 1.05;
+  const pos = (v) => ((v - lo) / (hi - lo)) * 100;
+  return `<div class="ranges">${rows.map((r) => `<button class="range-row" ${r.stat ? `data-stat="${esc(r.stat)}"` : ""} data-tip="${esc(r.tip)}">
+      <span class="range-name">${esc(r.name)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span>
+      <span class="range-track">${r.p25 != null && r.p75 != null ? `<span class="range-bar ${r.mine ? "mine" : ""}" style="left:${pos(r.p25)}%;width:${pos(r.p75) - pos(r.p25)}%"></span>` : ""}<span class="range-mid" style="left:${pos(r.median)}%"></span></span>
+      <span class="range-val">${esc(r.label)}</span></button>`).join("")}</div>
+    <div class="legend"><span><i style="background:var(--d1)"></i>Middle half of salaries (25th to 75th percentile)</span><span><i style="background:var(--d4);width:3px"></i>Median</span></div>`;
+}
+function renderMarket(st, b, s, has, payOk, R) {
+  const mk = (b && b.market) || st.market;
+  if (!mk) return "";
+  const tr = mk.trends || [], op = mk.official_pay || [], gh = mk.talent_pool, on = mk.tech_skills;
+  const panels = [];
+  if (tr.length) {
+    const t = tr[0], ch = t.change_12m;
+    const sub = ch == null ? esc(t.name) : `${esc(t.name)} are <b>${ch >= 0 ? "up" : "down"} ${Math.abs(ch)}%</b> on a year ago.`;
+    const stat = (k, label, v) => v == null ? "" : `<button data-stat="${k}">${label}<b>${v >= 0 ? "+" : "−"}${Math.abs(v)}%</b></button>`;
+    panels.push(panel("market", "Job ads over time", sub, trendChart(tr.filter((x) => x.points.length)) + `<div class="ministats">${stat("ext:trend_3m", "Last 3 months", t.change_3m)}${stat("ext:trend_12m", "Last 12 months", ch)}<button data-stat="ext:trend_index">Level vs Feb 2020<b>${t.latest}</b></button></div>
+      <div class="legend">Indeed Hiring Lab job ads index, week of ${esc(t.latest_date)}. 100 = the level on 1 Feb 2020.</div>`, "Indeed Hiring Lab"));
+  }
+  if (op.length) {
+    const rows = [];
+    if (payOk && st.pay.currency === "USD") rows.push({ name: "Job ads here", note: `${st.pay.n_disclosed} ads with a salary`, p25: st.pay.p25, median: st.pay.median, p75: st.pay.p75, label: s.pay_median.display, mine: true, stat: "pay_median", tip: `Job ads: typical ${s.pay_median.display}, middle half ${s.pay_p25.display} – ${s.pay_p75.display}` });
+    op.forEach((o, i) => rows.push({ name: o.area, note: `${o.year} · ${o.employment ? o.employment.toLocaleString() + " employed" : "official"}`, p25: o.p25, median: o.median, p75: o.p75, label: money(o.median), stat: i === 0 ? "ext:official_median" : "", tip: `${o.occupation}, ${o.area} (${o.year}): median ${money(o.median)}${o.p25 ? `, middle half ${money(o.p25)} – ${money(o.p75)}` : ""}` }));
+    const gap = s["ext:ads_vs_official"];
+    const sub = gap ? `Job ads here pay <b>${esc(gap.display)}</b> compared with the official median for ${esc(op[0].area)}.` : `Official pay for ${esc(op[0].occupation)}.`;
+    panels.push(panel(tr.length ? "" : "market", "Official pay vs the job ads", sub, rangeRows(rows) + `<div class="legend">US Bureau of Labor Statistics (OEWS ${esc(op[0].year)}), occupation ${esc(op[0].occupation)} (SOC ${esc(op[0].soc)}). Official pay is a year or more behind the job ads.</div>`, "BLS"));
+  }
+  if (on && on.skills && on.skills.length) {
+    const rowsO = on.skills.filter((x) => x.share != null).slice(0, 8);
+    R.onet = rowsO.map((x) => ({ name: x.name, value: (x.share || 0) / 100, label: `${x.share}%`, tip: `${x.name}: in ${x.share}% of US job ads for ${on.occupation}${x.hot ? " (a fast-growing tool)" : ""}`, stat: `ext:onet_${x.name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}`, cls: x.hot ? "f-d3" : "f-d1", tag: x.hot ? "Hot" : "", tagCls: "blue" }));
+    panels.push(panel(panels.length ? "" : "market", "Tools asked for across the US", `What US job ads for ${esc(on.occupation)} ask for, from O*NET.`, hbars(R.onet, "onet"), "Share of ads"));
+  }
+  if (gh) {
+    const maxL = Math.max(...gh.by_language.map((x) => x.count), 1);
+    R.gh = gh.by_language.map((x) => ({ name: x.title, value: x.count / maxL, label: x.count.toLocaleString(), tip: `${x.count.toLocaleString()} GitHub users in ${gh.location} mostly code in ${x.title}`, stat: x.stat_id, cls: "f-d2" }));
+    panels.push(panel(panels.length ? "" : "market", "Developers in the area", `A rough sign of the local pool, from GitHub. Not everyone is looking for a job.`,
+      `<button class="bignum" data-stat="ext:gh_total"><b>${gh.total.toLocaleString()}</b><span>GitHub users list ${esc(gh.location)} as their location</span></button>` + (R.gh.length ? hbars(R.gh, "gh") : ""), "GitHub"));
+  }
+  if (!panels.length) {
+    const why = (mk.sources || []).filter((x) => x.kind === "market data").map((x) => `<li><b>${esc(x.label)}</b>: ${esc(x.what.toLowerCase())} · <span class="muted">${esc(x.status)}</span></li>`).join("");
+    return `<div class="row">${panel("market", "Wider market", "No public market data covers this job and place yet, so the brief uses the job ads alone.", `<ul class="plain">${why}</ul>`)}</div>`;
+  }
+  let out = "";
+  for (let i = 0; i < panels.length; i += 2) out += `<div class="row ${panels[i + 1] ? "r-2" : ""}">${panels[i]}${panels[i + 1] || ""}</div>`;
+  return out;
+}
 
 function money(v) {
   const c = (S.data && S.data.stats.pay.currency) || "";
@@ -418,7 +490,9 @@ function renderBrief() {
       <div class="scale-labels">${ORDER.map((o, i) => `<span class="${i === oi ? "on" : ""}">${esc(VERDICT[o].word)}</span>`).join("")}</div>
       <p class="summary">${b ? esc(b.summary) : "Writing the summary…"}</p>
       <div class="drivers">${drivers}</div>
-      <div class="supply-note">This score uses job ads only: it shows how many companies want these people. It cannot see how many candidates are looking.</div>`;
+      <div class="supply-note">${has("applicants_median")
+        ? `This score is mostly about demand: how many companies want these people. It also uses how many people applied (typically ${esc(s.applicants_median.display)} per ad), where the job board reports it.`
+        : "This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking."}</div>`;
   let weekBody = `<div class="placeholder">The job ads have no dates.</div>`;
   if (wk.length) {
     const max = Math.max(...wk.map((w) => w.count), 1);
@@ -431,6 +505,7 @@ function renderBrief() {
     perm ? `<button data-stat="job_type:permanent">Permanent jobs<b>${esc(perm.display)}</b></button>` : "",
     flex ? `<button data-stat="flexible_share">Remote or hybrid<b>${esc(flex.display)}</b></button>` : "",
     has("fresh_7d_share") ? `<button data-stat="fresh_7d_share">Posted this week<b>${esc(s.fresh_7d_share.display)}</b></button>` : "",
+    has("applicants_median") ? `<button data-stat="applicants_median" data-tip="How many people applied, from job boards that report it">People applying<b>${esc(s.applicants_median.display)}</b></button>` : "",
     has("reposted_share") ? `<button data-stat="reposted_share" data-tip="The same job posted again usually means it has not been filled yet">Posted more than once<b>${esc(s.reposted_share.display)}</b></button>` : "",
   ].join("");
   const trend = wkDelta == null ? "How many new job ads go up each week." : wkDelta > 0.2 ? `New ads are rising: the latest week is ${Math.round(wkDelta * 100)}% above the usual week.` : wkDelta < -0.2 ? `New ads are slowing: the latest week is ${Math.round(-wkDelta * 100)}% below the usual week.` : "New ads are steady from week to week.";
@@ -477,6 +552,9 @@ function renderBrief() {
     : `<div class="placeholder">Not enough salaries per company to compare.</div>`;
   html += `<div class="row r-2">${panel("paymore", "Skills that pay more", boosts.length ? `Ads asking for ${esc(boosts[0].skill)} pay ${esc(s[boosts[0].stat_id].display)} more than ads that do not.` : "Which skills raise the pay.", boostBody, "Pay difference")}
     ${panel("", "Companies that pay the most", tp.length ? `${esc(tp[0].company)} pays the most: typically ${esc(s[tp[0].stat_id].display)} a year.` : "Typical pay by company.", payersBody)}</div>`;
+
+  // ---------- wider market: public data around the job ads
+  html += renderMarket(st, b, s, has, payOk, R);
 
   // ---------- skills + competitors
   const sk = st.skills.slice(0, 10);
@@ -541,6 +619,17 @@ function renderBrief() {
         <div><dt>Salary range to post</dt><dd>${esc(r.salary_band || "Not enough data")}<small>${esc(r.salary_band_note)}</small></dd></div>
         <div><dt>Lead with these skills</dt><dd><div class="chipset">${r.top_skills.map((x) => `<span>${esc(x)}</span>`).join("")}</div></dd></div></dl>
       <div class="ad"><p id="jd">${esc(r.jd_opener)}</p><div class="actions-row"><button class="btn small" id="copyJd">Copy text</button></div></div>`);
+
+    // ---------- where the data came from
+    const srcs = (b.market && b.market.sources) || [];
+    if (srcs.length) {
+      const tagCls = (x) => (x.status === "used" ? "blue" : x.status.startsWith("failed") ? "harder" : "");
+      const rows = (kind) => srcs.filter((x) => x.kind === kind).map((x) => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></td><td class="muted-cell">${esc(x.what)}</td><td><span class="tag ${tagCls(x)}" ${x.status.startsWith("failed") ? `data-tip="${esc(x.status)}"` : ""}>${esc(x.status.startsWith("failed") ? "failed" : x.status)}</span></td><td class="n">${x.count != null && x.kind === "job ads" ? x.count : ""}</td></tr>`).join("");
+      const used = srcs.filter((x) => x.status === "used").length;
+      html += panel("sources", "Where the data came from", `${used} of ${srcs.length} free sources were used for this brief. The others need a key, do not cover this place, or found nothing.`,
+        `<div class="r-2 src-grid"><div><div class="src-head">Job ads</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th class="n">Ads used</th></tr></thead><tbody>${rows("job ads")}</tbody></table></div>
+         <div><div class="src-head">Market data</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th></th></tr></thead><tbody>${rows("market data")}</tbody></table></div></div>`);
+    }
 
     // ---------- method
     const n = b.run_notes;
@@ -641,6 +730,16 @@ function bindTips(root) {
 function openEvidence(statId) {
   const st = S.data.stats.stats[statId];
   if (!st) return;
+  if (statId.startsWith("ext:")) {  // public data: no job ads behind it, point to the source instead
+    const mk = (S.data.brief && S.data.brief.market) || S.data.stats.market || {};
+    const name = statId.startsWith("ext:trend") ? "hiringlab" : statId.startsWith("ext:gh") ? "github" : statId.startsWith("ext:onet") ? "onet" : "bls";
+    const src = (mk.sources || []).find((x) => x.name === name) || {};
+    $("drawerTitle").textContent = `${st.label}: ${st.display}`;
+    $("drawerSub").textContent = "Public data, not job ads";
+    $("drawerList").innerHTML = `<li><div class="e-title"><a href="${esc(src.url || "#")}" target="_blank" rel="noopener noreferrer">${esc(src.label || "Source")}</a></div><div class="e-meta">${esc(src.what || "")}</div></li>`;
+    $("drawer").classList.remove("hidden");
+    return;
+  }
   const ids = st.posting_ids || [];
   openIds(`${st.label}: ${st.display}`, ids.length ? `${ids.length} job ads behind this number` : `Worked out from ${st.n} job ads`, ids);
 }
@@ -655,7 +754,7 @@ function openIds(title, sub, ids) {
       const p = P[id]; if (!p) return "";
       const pay = p.salary_min || p.salary_max ? `${p.salary_is_predicted ? "Adzuna estimate, excluded · " : "pay as posted "}${Math.round(p.salary_min || p.salary_max).toLocaleString()}${p.salary_max && p.salary_max !== p.salary_min ? "–" + Math.round(p.salary_max).toLocaleString() : ""}` : "pay not stated";
       return `<li><div class="e-title">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}</div>
-        <div class="e-meta">${esc(p.company || "Employer not stated")} · ${esc(p.location || "")} · ${esc((p.created || "").slice(0, 10))} · ${esc(pay)}</div></li>`;
+        <div class="e-meta">${esc(p.company || "Employer not stated")} · ${esc(p.location || "")} · ${esc((p.created || "").slice(0, 10))} · ${esc(pay)}${p.applicants != null ? ` · ${p.applicants} applied` : ""}${p.source && p.source !== "adzuna" ? ` · via ${esc(p.source)}` : ""}</div></li>`;
     }).join("") || `<li class="muted">No individual postings for this number.</li>`;
   }
   $("drawer").classList.remove("hidden");

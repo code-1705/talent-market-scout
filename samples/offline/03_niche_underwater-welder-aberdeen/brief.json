@@ -1,7 +1,7 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-12T05:03:38+00:00",
+  "generated_at": "2026-12-12T05:24:32+00:00",
   "summary": "There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hiring for this role is competitive: companies keep re-posting, so these jobs stay open.",
   "insights": [
     {
@@ -191,7 +191,8 @@
         "returned": 0,
         "new": 0,
         "total_available": 0,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       },
       {
         "query": "Underwater Welder",
@@ -199,7 +200,8 @@
         "returned": 0,
         "new": 0,
         "total_available": 0,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       },
       {
         "query": "Underwater Welder",
@@ -207,7 +209,8 @@
         "returned": 9,
         "new": 9,
         "total_available": 9,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       },
       {
         "query": "Welder",
@@ -215,7 +218,8 @@
         "returned": 9,
         "new": 9,
         "total_available": 9,
-        "error": null
+        "error": null,
+        "source": "adzuna"
       }
     ],
     "broaden_steps": [
@@ -1203,5 +1207,103 @@
       ],
       "consistent": true
     }
+  },
+  "market": {
+    "trends": [],
+    "official_pay": [],
+    "tech_skills": null,
+    "talent_pool": null,
+    "sources": [
+      {
+        "name": "adzuna",
+        "label": "Adzuna (sample data)",
+        "kind": "job ads",
+        "status": "used",
+        "count": 14,
+        "url": "https://developer.adzuna.com",
+        "what": "made-up job ads for testing"
+      },
+      {
+        "name": "jooble",
+        "label": "Jooble",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://jooble.org/api/about",
+        "what": "ads from many job sites, most countries"
+      },
+      {
+        "name": "reed",
+        "label": "Reed",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.reed.co.uk/developers/jobseeker",
+        "what": "UK jobs, with how many people applied"
+      },
+      {
+        "name": "usajobs",
+        "label": "USAJOBS",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://developer.usajobs.gov",
+        "what": "US government jobs"
+      },
+      {
+        "name": "arbeitnow",
+        "label": "Arbeitnow",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.arbeitnow.com/blog/job-board-api",
+        "what": "Germany and nearby, some UK"
+      },
+      {
+        "name": "remotive",
+        "label": "Remotive",
+        "kind": "job ads",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://remotive.com/remote-jobs",
+        "what": "remote jobs only (a small free feed)"
+      },
+      {
+        "name": "hiringlab",
+        "label": "Indeed Hiring Lab",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://github.com/hiring-lab/job_postings_tracker",
+        "what": "Trend of job ads since 2020"
+      },
+      {
+        "name": "bls",
+        "label": "US Bureau of Labor Statistics",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://www.bls.gov/oes/",
+        "what": "Official yearly pay for the occupation"
+      },
+      {
+        "name": "onet",
+        "label": "O*NET",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://services.onetcenter.org/",
+        "what": "Software and tools ads for this job ask for"
+      },
+      {
+        "name": "github",
+        "label": "GitHub",
+        "kind": "market data",
+        "status": "off with sample data",
+        "count": null,
+        "url": "https://docs.github.com/en/rest/search/search#search-users",
+        "what": "Developers who list this city on GitHub"
+      }
+    ]
   }
 }

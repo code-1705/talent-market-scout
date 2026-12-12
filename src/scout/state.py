@@ -15,6 +15,7 @@ from scout.schemas import (
     BroadenStep,
     HiringRequest,
     MarketBrief,
+    MarketContext,
     MarketStats,
     Posting,
     PostingFacts,
@@ -55,6 +56,7 @@ class ScoutState(TypedDict, total=False):
 
     # ---- analysis
     facts: Annotated[list[PostingFacts], add]  # per-posting facts from the parallel extraction batches
+    market: MarketContext  # public data around the job ads: trend, official pay, tools in demand, developer pool, sources used
     stats: MarketStats  # every number the brief may use, computed in Python
 
     # ---- brief
