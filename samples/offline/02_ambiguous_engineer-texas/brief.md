@@ -1,6 +1,6 @@
 # Talent market brief: Software Engineer, Austin
 
-_Generated 2026-12-12T05:24:32+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T05:34:27+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 

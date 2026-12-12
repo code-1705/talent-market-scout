@@ -160,7 +160,7 @@ kept only if it is in the country's own currency.
 | Source | Key (`.env`) | Gives | Covers |
 |---|---|---|---|
 | [Adzuna](https://developer.adzuna.com) | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | job ads (main source) | 19 countries |
-| [Jooble](https://jooble.org/api/about) | `JOOBLE_KEY` (`JOOBLE_HOST` for a country site) | job ads from many sites | most countries |
+| [Jooble](https://jooble.org/api/about) | `JOOBLE_KEY` (`JOOBLE_HOST` for a country site) | job ads from many sites | strongest in the US: a jooble.org key searches the US site, so elsewhere only ads that name the city are kept |
 | [Reed](https://www.reed.co.uk/developers/jobseeker) | `REED_KEY` | job ads with salaries and **how many people applied** | UK |
 | [USAJOBS](https://developer.usajobs.gov) | `USAJOBS_KEY`, `USAJOBS_EMAIL` | government job ads | US |
 | [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | none | job ads (a feed we filter by title and place) | Germany and nearby, some UK |
@@ -171,7 +171,8 @@ kept only if it is in the country's own currency.
 | [GitHub user search](https://docs.github.com/en/rest/search/search#search-users) | `GITHUB_TOKEN` optional | developers who list the city, by language: a rough supply signal | software jobs, any city |
 
 The public numbers become stats with ids starting `ext:`, so the number checker treats them like every other
-number. Two of them feed the difficulty score: the 12-month trend of job ads, and how many people applied (Reed).
+number. The 12-month trend of job ads feeds the difficulty score. How many people applied (Reed) is shown but not
+scored, because Reed counts only applications made through Reed.
 `SCOUT_SOURCES_OFF=remotive,github` turns sources off. `SCOUT_JOBS=live` runs on real data even without an Adzuna
 key (the other boards only). A source that fails is listed as failed; the brief is still written.
 

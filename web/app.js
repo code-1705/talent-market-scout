@@ -491,7 +491,7 @@ function renderBrief() {
       <p class="summary">${b ? esc(b.summary) : "Writing the summary…"}</p>
       <div class="drivers">${drivers}</div>
       <div class="supply-note">${has("applicants_median")
-        ? `This score is mostly about demand: how many companies want these people. It also uses how many people applied (typically ${esc(s.applicants_median.display)} per ad), where the job board reports it.`
+        ? `This score is mostly about demand: how many companies want these people. It also shows how many people applied on Reed (typically ${esc(s.applicants_median.display)} per ad), but does not score it: Reed sees only its own applications.`
         : "This score is mostly about demand: how many companies want these people. It cannot see how many candidates are looking."}</div>`;
   let weekBody = `<div class="placeholder">The job ads have no dates.</div>`;
   if (wk.length) {

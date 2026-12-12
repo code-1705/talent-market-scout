@@ -128,9 +128,15 @@ def _currency(country: str) -> str:
 
 # ------------------------------------------------------------------ Jooble
 
+_CITY_ALIASES = {"bangalore": ["bengaluru"], "bengaluru": ["bangalore"], "mumbai": ["bombay"], "gurgaon": ["gurugram"], "gurugram": ["gurgaon"],
+                 "chennai": ["madras"], "kolkata": ["calcutta"], "munich": ["münchen"], "cologne": ["köln"]}
+_POSTCODE = re.compile(r"^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$", re.I)
+
 def _jooble(country: str, title: str, where: str, days: int) -> tuple[int | None, list[Posting]]:
     s = settings()
-    place = where or (countries.get(country).name if countries.get(country) else "")
+    # A jooble.org key searches the US site: "Manchester" alone means Manchester, New Hampshire. Name the country.
+    cname = countries.get(country).name if countries.get(country) else ""
+    place = where if (country == "us" or cname.lower() in where.lower()) else ", ".join(x for x in (where, cname) if x)
     body = {"keywords": title, "location": place, "radius": "26", "page": 1, "ResultOnPage": 50}
     data = cached(["jooble", s.jooble_host, body], lambda: _get(f"https://{s.jooble_host}/api/{s.jooble_key}", method="POST", json=body).json(), 12)
     cur = _currency(country)
@@ -145,6 +151,10 @@ def _jooble(country: str, title: str, where: str, days: int) -> tuple[int | None
             contract_type="contract" if ("contract" in typ or "temporary" in typ) else ("permanent" if "permanent" in typ else None),
             description=clean(j.get("snippet")), url=j.get("link"), found_by=title, source="jooble",
         ))
+    city = where.split(",")[0].strip().lower()
+    if city and country != "us":  # outside the US many results name only the country: not evidence for this city
+        names = {city, *_CITY_ALIASES.get(city, [])}
+        out = [p for p in out if any(n in (p.location or "").lower() for n in names)]
     return data.get("totalCount"), [p for p in out if _fresh(p.created, days)]
 
 
@@ -172,7 +182,8 @@ def _reed(country: str, title: str, where: str, days: int) -> tuple[int | None, 
         cur = (j.get("currency") or "GBP").upper()
         ok = cur == "GBP"
         out.append(Posting(
-            id=f"reed:{j.get('jobId')}", title=clean(j.get("jobTitle")), company=j.get("employerName"), location=j.get("locationName"),
+            id=f"reed:{j.get('jobId')}", title=clean(j.get("jobTitle")), company=j.get("employerName"),
+            location=(where.split(",")[0].strip() or None) if _POSTCODE.match((j.get("locationName") or "").strip()) else j.get("locationName"),  # "M25DB" -> the city searched
             created=_reed_date(j.get("date")), salary_min=j.get("minimumSalary") if ok else None, salary_max=j.get("maximumSalary") if ok else None,
             description=clean(j.get("jobDescription")), url=j.get("jobUrl"), found_by=title, source="reed",
             applicants=j.get("applications") if isinstance(j.get("applications"), int) else None,

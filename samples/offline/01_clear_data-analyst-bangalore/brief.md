@@ -1,6 +1,6 @@
 # Talent market brief: Data Analyst, Bangalore
 
-_Generated 2026-12-12T05:24:32+00:00 · 180 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T05:34:27+00:00 · 180 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 

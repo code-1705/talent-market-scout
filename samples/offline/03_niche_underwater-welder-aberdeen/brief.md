@@ -1,6 +1,6 @@
 # Talent market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-12T05:24:32+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T05:34:27+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 

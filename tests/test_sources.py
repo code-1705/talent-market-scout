@@ -78,7 +78,7 @@ def test_each_board_maps_to_postings(live, monkeypatch):
     monkeypatch.setenv("USAJOBS_EMAIL", "me@example.com")
     live({
         "jooble.org": {"totalCount": 7, "jobs": [{"id": 11, "title": "<b>Data Analyst</b>", "location": "London", "snippet": "SQL and Python", "salary": "£40,000 - £50,000", "type": "Full-time", "link": "https://j/11", "company": "Acme", "updated": ISO}]},
-        "reed.co.uk": {"totalResults": 3, "results": [{"jobId": 5, "jobTitle": "Data Analyst", "employerName": "Beta", "locationName": "London", "minimumSalary": 45000, "maximumSalary": 55000, "currency": "GBP", "date": NOW.strftime("%d/%m/%Y"), "jobDescription": "Excel", "applications": 23, "jobUrl": "https://r/5"}]},
+        "reed.co.uk": {"totalResults": 3, "results": [{"jobId": 5, "jobTitle": "Data Analyst", "employerName": "Beta", "locationName": "EC1A1BB", "minimumSalary": 45000, "maximumSalary": 55000, "currency": "GBP", "date": NOW.strftime("%d/%m/%Y"), "jobDescription": "Excel", "applications": 23, "jobUrl": "https://r/5"}]},
         "usajobs.gov": {"SearchResult": {"SearchResultCountAll": 2, "SearchResultItems": [{"MatchedObjectId": "9", "MatchedObjectDescriptor": {"PositionID": "P9", "PositionTitle": "Data Analyst", "OrganizationName": "Census Bureau", "PositionLocationDisplay": "Washington, DC", "PositionRemuneration": [{"MinimumRange": "86962", "MaximumRange": "113047", "RateIntervalCode": "PA"}], "PositionSchedule": [{"Name": "Full-time"}], "PositionOfferingType": [{"Name": "Permanent"}], "PublicationStartDate": ISO, "PositionURI": "https://u/9", "UserArea": {"Details": {"JobSummary": "Analyse data."}}}}]}},
         "arbeitnow.com": lambda kw: {"data": [
             {"slug": "a1", "title": "Data Analyst (m/w/d)", "company_name": "Gamma", "location": "Berlin", "remote": False, "job_types": ["Full Time"], "created_at": int(NOW.timestamp()), "description": "<p>SQL</p>", "url": "https://a/1"},
@@ -97,7 +97,7 @@ def test_each_board_maps_to_postings(live, monkeypatch):
     assert n == 7 and ps[0].id == "jooble:11" and ps[0].title == "Data Analyst" and ps[0].salary_min == 40000 and ps[0].source == "jooble"
 
     n, ps = boards.search(by["reed"], "gb", "Data Analyst", "London", 30)
-    assert ps[0].applicants == 23 and ps[0].salary_max == 55000 and ps[0].created.startswith(NOW.strftime("%Y-%m-%d"))
+    assert ps[0].location == "London" and ps[0].applicants == 23 and ps[0].salary_max == 55000 and ps[0].created.startswith(NOW.strftime("%Y-%m-%d"))
 
     n, ps = boards.search(by["usajobs"], "us", "Data Analyst", "Washington, DC", 30)
     assert n == 2 and ps[0].company == "Census Bureau" and ps[0].salary_min == 86962 and ps[0].contract_type == "permanent"
@@ -213,8 +213,10 @@ def test_market_numbers_become_checked_stats_and_a_signal():
     posts = []
     for pg in (1, 2):
         posts += adzuna.search("us", "Data Analyst", "Austin", page=pg)[1]
+    old = (date.today() - timedelta(days=10)).isoformat()
     for i, p in enumerate(posts[:8]):
-        p.applicants = 5 + i
+        p.applicants, p.created = 5 + i, old
+    posts[8].applicants, posts[8].created = 0, date.today().isoformat()  # too new to count
     ctx = MarketContext(
         trends=[JobTrend(name="Data & Analytics job ads in United States", scope="job family", latest_date="2026-12-04", latest=85.0, change_3m=-2.5, change_12m=-14.2)],
         official_pay=[OfficialPay(occupation="Data Scientists", soc="15-2051", area="Austin metro area", area_kind="metro", year="2025", p25=90000, median=120000, p75=150000, employment=5000)],
@@ -226,7 +228,7 @@ def test_market_numbers_become_checked_stats_and_a_signal():
     assert S["applicants_median"].value == 8.5 and st.applicants_median == 8.5
     assert S["ext:ads_vs_official"].value == round((st.pay.median / 120000 - 1) * 100)
     sig = {s.name: s.points for s in st.outlook_signals}
-    assert sig["Market trend"] == -1 and sig["People applying"] == 1
+    assert sig["Market trend"] == -1 and sig["People applying"] == 0  # shown, not scored
     assert st.by_source == {"adzuna": len(posts)} and st.market is ctx
     allowed = allowed_numbers(st)
     assert check_text("Data job ads are down 14.2% in a year; official median $120k; 4,500 Python developers.", allowed, "x") == []

@@ -317,10 +317,12 @@ def compute_stats(
         add(Stat(id="reposted_share", label="Job ads posted more than once", value=_pct(repost_share), display=f"{repost_share:.0%}", n=n, posting_ids=sorted(rep), alt_values=[len(rep)]))
 
     # ---- how many people applied (only boards that say, e.g. Reed): the one direct sign of candidate supply
-    appl = {p.id: p.applicants for p in relevant if p.applicants is not None}
+    # Only ads up for a week or more: a brand-new ad has not had time to collect applications yet.
+    week_ago = (today - timedelta(days=7)).isoformat()
+    appl = {p.id: p.applicants for p in relevant if p.applicants is not None and (p.created or "9")[:10] <= week_ago}
     appl_med = statistics.median(appl.values()) if len(appl) >= 5 else None
     if appl_med is not None:
-        add(Stat(id="applicants_median", label="Typical number of people who applied per job ad", value=appl_med, display=f"{appl_med:g} people", n=len(appl), posting_ids=sorted(appl), consistent=len(appl) >= 10))
+        add(Stat(id="applicants_median", label="Typical number of people who applied per job ad (ads up a week or more)", value=appl_med, display=f"{appl_med:g} people", n=len(appl), posting_ids=sorted(appl), consistent=len(appl) >= 10))
 
     # ---- public market data (not job ads): numbers the writer may quote, checked like every other number
     trend12 = _market_stats(market, pay, country, add)

@@ -83,7 +83,7 @@ def actions(stats: MarketStats) -> list[Action]:
             out.append(Action(text=f"Use the slower market: {name} are down {tr.display.lstrip('−')} in a year, so candidates have fewer other offers.", stat_ids=["ext:trend_12m"]))
     am = S.get("applicants_median")
     if am:
-        out.append(Action(text=f"Plan screening for about {am.display} per job ad: that is how many usually apply to similar jobs.", stat_ids=["applicants_median"]))
+        out.append(Action(text=f"Expect at least {am.display} per job ad: that is how many apply to similar UK jobs through Reed alone, before other job sites.", stat_ids=["applicants_median"]))
     flex = S.get("flexible_share")
     if flex and flex.value is not None and flex.value >= 30:
         out.append(Action(text=f"Offer hybrid or remote work if possible: {flex.display} of competing ads already do.", stat_ids=["flexible_share"]))
@@ -337,7 +337,7 @@ def to_markdown(b: MarketBrief) -> str:
     L += ["## Why this outlook", "", "| Signal | Value | Points | Why |", "|---|---|---|---|"]
     L += [f"| {s.name} | {s.value} | {s.points:+d} | {s.why} |" for s in b.hiring_outlook.signals]
     supply = [x for x in ("applicants_median",) if x in b.stats]
-    L += ["", "_This score is mostly about demand: how many companies want these people." + (" It also uses how many people applied, where the job board reports it._" if supply else " It cannot see how many candidates are looking._")]
+    L += ["", "_This score is mostly about demand: how many companies want these people." + (" How many people applied (Reed) is shown but not scored: it counts only applications made through Reed._" if supply else " It cannot see how many candidates are looking._")]
     L += ["", "## Run notes", ""]
     if rn.questions_asked:
         L += ["**Questions asked**", ""] + [f"- Q: {q.question}  \n  A: {q.answer}" for q in rn.questions_asked] + [""]

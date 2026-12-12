@@ -63,13 +63,9 @@ def score(
         else:
             s.append(OutlookSignal(name="Ads posted again", value=f"{repost_share:.0%} posted more than once", points=0, why="Few jobs are re-posted"))
 
-    if applicants_median is not None:  # the only direct look at candidate supply (boards that report applications)
-        if applicants_median < 10:
-            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=1, why="Few people apply, so each candidate is in demand"))
-        elif applicants_median >= 50:
-            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=-1, why="Many people apply, so there is a big pool to choose from"))
-        else:
-            s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad", points=0, why="A normal number of people apply"))
+    if applicants_median is not None:  # shown, not scored: Reed counts only people who applied through Reed
+        s.append(OutlookSignal(name="People applying", value=f"typically {applicants_median:g} per ad on Reed", points=0,
+                               why="Shown for reference, not scored: it counts only applications made through Reed, so the real number is higher"))
 
     if trend_12m is not None:  # Indeed Hiring Lab: job ads for this kind of job across the country, vs a year ago
         if trend_12m >= 10:
