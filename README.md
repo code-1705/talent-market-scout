@@ -89,7 +89,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 85 tests, all offline
+uv run pytest                                         # 86 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;

@@ -1,61 +1,36 @@
 {
   "role": "Underwater Welder",
   "location": "Aberdeen",
-  "generated_at": "2026-12-12T08:16:32+00:00",
-  "summary": "We found no matching ads for underwater welder roles in Aberdeen over the last 60 days, so this search gives no direct read on demand or pay. Wider job ads in Aberdeen are down 4.1% over 12 months, and across the whole United Kingdom they are down 7.1%. Treat this as a thin-evidence brief and use the wider market trends to set expectations.",
+  "generated_at": "2026-12-12T20:05:57+00:00",
+  "summary": "No matching job ads were found for Underwater Welder in Aberdeen in the last 60 days, so there is no local evidence on pay, skills or demand. The wider market figures below are the best available guide.",
   "insights": [
     {
-      "headline": "No matching ads in the last 60 days",
-      "claim": "We found no matching ads for these titles in the 60 days searched, and no job ads at all before filtering.",
-      "so_what": "The client cannot rely on current ads to gauge competition, so a small direct search or a talent mapping exercise is needed.",
+      "headline": "No matching job ads found",
+      "claim": "No matching job ads were found in the last 60 days; 1 job ad was found before filtering, and none matched the role.",
+      "so_what": "There is no local evidence on pay, skills or demand: agree the offer with the client using their own data.",
       "stat_ids": [
-        "relevant_postings",
         "window_days",
         "fetched_postings"
       ],
       "confidence": "Low",
-      "n": 0
+      "n": 1
     },
     {
-      "headline": "No pay data to benchmark against",
-      "claim": "No ads show a salary, so there is no typical pay or pay range to quote for this role.",
-      "so_what": "The client should get pay benchmarks from recruiters or salary surveys before setting an offer range.",
+      "headline": "No pay range for this role",
+      "claim": "With no matching job ads, there are no salaries to build a pay range from.",
+      "so_what": "Use the client's past offers or a salary survey to set the budget.",
       "stat_ids": [
-        "pay_disclosed_share",
-        "pay_median"
+        "relevant_postings"
       ],
       "confidence": "Low",
       "n": 0
     },
     {
-      "headline": "Aberdeen job ads down over the year",
-      "claim": "All job ads in Aberdeen are down 4.1% over 12 months, though they are up 6% over the last 3 months.",
-      "so_what": "The local market has been softening over the year, with a recent short rebound that the client may want to watch.",
+      "headline": "Nationally, demand is steady",
+      "claim": "Production & Manufacturing job ads in United Kingdom are up 0.2% compared with a year ago (Indeed Hiring Lab).",
+      "so_what": "No big change in competition from last year.",
       "stat_ids": [
-        "ext:trend_city_12m",
-        "ext:trend_city_3m"
-      ],
-      "confidence": "High",
-      "n": 0
-    },
-    {
-      "headline": "Whole UK job market is shrinking",
-      "claim": "All job ads in the United Kingdom are down 7.1% over 12 months, and their level now stands at 71.9 on the index.",
-      "so_what": "Broader hiring is weak, so the client should expect a slower market for most roles, not just this one.",
-      "stat_ids": [
-        "ext:trend_country_12m",
-        "ext:trend_country_index"
-      ],
-      "confidence": "High",
-      "n": 0
-    },
-    {
-      "headline": "Closest sector is holding steady",
-      "claim": "Production and manufacturing job ads in the United Kingdom are up 0.2% over 12 months and up 2% over 3 months.",
-      "so_what": "Production and manufacturing is the nearest sector for this skill set, so the client could look there for candidates and advertising reach.",
-      "stat_ids": [
-        "ext:trend_12m",
-        "ext:trend_3m"
+        "ext:trend_12m"
       ],
       "confidence": "High",
       "n": 0
@@ -65,16 +40,15 @@
     "job_title": "Underwater Welder",
     "salary_band": null,
     "salary_band_note": "No job ads show a salary, so there is no pay range.",
+    "pay_level": null,
     "top_skills": [
       "Agree with the hiring manager (few ads name skills)"
     ],
-    "jd_opener": "Underwater Welder, Aberdeen\nWe are recruiting an experienced underwater welder to join our team in Aberdeen.\nPlease apply with your certifications and details of your subsea work.",
+    "jd_opener": "Underwater Welder, Aberdeen.",
     "actions": [
       {
-        "text": "Agree the salary with the client using other sources: only 0% of competing ads show a salary.",
-        "stat_ids": [
-          "pay_disclosed_share"
-        ]
+        "text": "Agree the salary with the client using other sources: no matching job ads to compare with.",
+        "stat_ids": []
       }
     ],
     "job_ad": {
@@ -131,7 +105,7 @@
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Rated Competitive: no matching ads were found in 60 days, Aberdeen job ads are down 4.1% over 12 months, and United Kingdom job ads are down 7.1%.",
+    "reason": "Very little local evidence, so treat this rating as a rough guess; too few ads to judge how fast companies are hiring.",
     "signals": [
       {
         "name": "New job ads",
@@ -168,17 +142,17 @@
   "run_notes": {
     "questions_asked": [],
     "assumptions": [
-      "Pay in GBP (saved preference and local currency)",
-      "Seniority unspecified, all levels included",
-      "Work mode unspecified, on-site and offshore roles included"
+      "Pay in GBP, from saved preferences",
+      "Location is Aberdeen city, United Kingdom",
+      "Seniority and work mode not specified, so all levels and arrangements are included"
     ],
     "search_plan": {
       "title_variants": [
         "Underwater Welder",
         "Commercial Diver Welder",
         "Subsea Welder",
-        "Hyperbaric Welder",
-        "Commercial Diver"
+        "Commercial Diver",
+        "Offshore Welder"
       ],
       "where": "Aberdeenshire",
       "country": "gb",
@@ -189,7 +163,7 @@
       "broader_titles": [
         "Commercial Diver",
         "Offshore Welder",
-        "Subsea Engineer"
+        "Subsea Technician"
       ]
     },
     "searches": [
@@ -200,25 +174,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
-        "total_available": 174,
+        "total_available": 175,
         "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Underwater Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -227,7 +194,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -236,7 +204,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "arbeitnow",
+        "covered_since": null
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -245,7 +224,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -254,7 +234,8 @@
         "new": 0,
         "total_available": 1,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -263,7 +244,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -272,7 +254,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -281,7 +264,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
@@ -290,88 +274,48 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 20,
-        "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "arbeitnow"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "remotive"
-      },
-      {
-        "query": "Hyperbaric Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "adzuna"
-      },
-      {
-        "query": "Hyperbaric Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 19,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -380,25 +324,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
-        "total_available": 174,
+        "total_available": 175,
         "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Underwater Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -407,7 +344,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -416,7 +354,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "arbeitnow",
+        "covered_since": null
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeen",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -425,7 +374,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -434,7 +384,8 @@
         "new": 0,
         "total_available": 1,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -443,7 +394,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -452,7 +404,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -461,7 +414,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
@@ -470,88 +424,48 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 20,
-        "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "arbeitnow"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "remotive"
-      },
-      {
-        "query": "Hyperbaric Welder",
-        "where": "Aberdeen",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "adzuna"
-      },
-      {
-        "query": "Hyperbaric Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 19,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeen",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -560,25 +474,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
-        "total_available": 174,
+        "total_available": 175,
         "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Underwater Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -587,7 +494,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Underwater Welder",
@@ -596,7 +504,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "arbeitnow",
+        "covered_since": null
+      },
+      {
+        "query": "Underwater Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -605,7 +524,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -614,7 +534,8 @@
         "new": 0,
         "total_available": 1,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -623,7 +544,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -632,7 +554,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver Welder",
@@ -641,7 +564,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
@@ -650,88 +574,48 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Subsea Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 20,
-        "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "arbeitnow"
-      },
-      {
-        "query": "Subsea Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "remotive"
-      },
-      {
-        "query": "Hyperbaric Welder",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "adzuna"
-      },
-      {
-        "query": "Hyperbaric Welder",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
         "total_available": 19,
         "error": null,
-        "source": "jooble"
+        "source": "jooble",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "reed"
+        "source": "reed",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "arbeitnow",
+        "covered_since": null
       },
       {
-        "query": "Hyperbaric Welder",
+        "query": "Subsea Welder",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "remotive",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver",
@@ -740,25 +624,18 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "adzuna"
+        "source": "adzuna",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver",
         "where": "Aberdeenshire",
         "returned": 0,
         "new": 0,
-        "total_available": 174,
+        "total_available": 175,
         "error": null,
-        "source": "jooble"
-      },
-      {
-        "query": "Commercial Diver",
-        "where": "Aberdeenshire",
-        "returned": 0,
-        "new": 0,
-        "total_available": 0,
-        "error": null,
-        "source": "reed"
+        "source": "jooble",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver",
@@ -767,7 +644,8 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "arbeitnow"
+        "source": "reed",
+        "covered_since": null
       },
       {
         "query": "Commercial Diver",
@@ -776,7 +654,68 @@
         "new": 0,
         "total_available": 0,
         "error": null,
-        "source": "remotive"
+        "source": "arbeitnow",
+        "covered_since": null
+      },
+      {
+        "query": "Commercial Diver",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive",
+        "covered_since": null
+      },
+      {
+        "query": "Offshore Welder",
+        "where": "Aberdeenshire",
+        "returned": 1,
+        "new": 1,
+        "total_available": 1,
+        "error": null,
+        "source": "adzuna",
+        "covered_since": null
+      },
+      {
+        "query": "Offshore Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 14,
+        "error": null,
+        "source": "jooble",
+        "covered_since": null
+      },
+      {
+        "query": "Offshore Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "reed",
+        "covered_since": null
+      },
+      {
+        "query": "Offshore Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "arbeitnow",
+        "covered_since": null
+      },
+      {
+        "query": "Offshore Welder",
+        "where": "Aberdeenshire",
+        "returned": 0,
+        "new": 0,
+        "total_available": 0,
+        "error": null,
+        "source": "remotive",
+        "covered_since": null
       }
     ],
     "broaden_steps": [
@@ -787,18 +726,18 @@
       },
       {
         "rung": 2,
-        "action": "added titles ['Commercial Diver', 'Offshore Welder', 'Subsea Engineer'] and widened area from 'Aberdeen' to 'Aberdeenshire'",
+        "action": "added titles ['Commercial Diver', 'Offshore Welder', 'Subsea Technician'] and widened area from 'Aberdeen' to 'Aberdeenshire'",
         "relevant_before": 0
       }
     ],
-    "postings_fetched": 0,
+    "postings_fetched": 1,
     "postings_relevant": 0,
     "postings_analysed": 0,
     "data_source": "live job ads from no job board (none returned matching ads)",
     "llm": "claude-haiku-5-5",
     "errors": [],
-    "brief_attempts": 2,
-    "verifier": "passed: every number matches the stats table"
+    "brief_attempts": 1,
+    "verifier": "passed: no matching ads, so the brief was written by rules (nothing for the model to read)"
   },
   "stats": {
     "relevant_postings": {
@@ -814,9 +753,9 @@
     "fetched_postings": {
       "id": "fetched_postings",
       "label": "Job ads found before filtering",
-      "value": 0.0,
-      "display": "0",
-      "n": 0,
+      "value": 1.0,
+      "display": "1",
+      "n": 1,
       "posting_ids": [],
       "alt_values": [],
       "consistent": true

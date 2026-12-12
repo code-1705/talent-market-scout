@@ -4,42 +4,34 @@
 
 > **No matching job ads.** None were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
-We found no matching ads for underwater welder roles in Aberdeen over the last 60 days, so this search gives no direct read on demand or pay. Wider job ads in Aberdeen are down 4.1% over 12 months, and across the whole United Kingdom they are down 7.1%. Treat this as a thin-evidence brief and use the wider market trends to set expectations.
+No matching job ads were found for Underwater Welder in Aberdeen in the last 60 days, so there is no local evidence on pay, skills or demand. The wider market figures below are the best available guide.
 
 ## In one minute
 
-- **How hard to hire:** Competitive. Rated Competitive: no matching ads were found in 60 days, Aberdeen job ads are down 4.1% over 12 months, and United Kingdom job ads are down 7.1%.
+- **How hard to hire:** Competitive. Very little local evidence, so treat this rating as a rough guess; too few ads to judge how fast companies are hiring.
 - **What to pay:** too few job ads show a salary to set a range; agree it with the client.
-- **Competition:** 0 open job ads from 0 companies.
+- **Competition:** no matching job ads, so no competing employers to list.
 - **Skills:** few ads name specific skills, so agree the must-haves with the hiring manager.
-- **First step:** Agree the salary with the client using other sources: only 0% of competing ads show a salary.
+- **First step:** Agree the salary with the client using other sources: no matching job ads to compare with.
 - **Suggested title:** Underwater Welder.
 
 ## What to do
 
-1. Agree the salary with the client using other sources: only 0% of competing ads show a salary.
+1. Agree the salary with the client using other sources: no matching job ads to compare with.
 
 ## Key findings
 
-**No matching ads in the last 60 days** · _Low confidence, based on public data_  
-We found no matching ads for these titles in the 60 days searched, and no job ads at all before filtering.  
-→ The client cannot rely on current ads to gauge competition, so a small direct search or a talent mapping exercise is needed.
+**No matching job ads found** · _Low confidence, based on 1 job ad_  
+No matching job ads were found in the last 60 days; 1 job ad was found before filtering, and none matched the role.  
+→ There is no local evidence on pay, skills or demand: agree the offer with the client using their own data.
 
-**No pay data to benchmark against** · _Low confidence, based on public data_  
-No ads show a salary, so there is no typical pay or pay range to quote for this role.  
-→ The client should get pay benchmarks from recruiters or salary surveys before setting an offer range.
+**No pay range for this role** · _Low confidence, based on public data_  
+With no matching job ads, there are no salaries to build a pay range from.  
+→ Use the client's past offers or a salary survey to set the budget.
 
-**Aberdeen job ads down over the year** · _High confidence, based on public data_  
-All job ads in Aberdeen are down 4.1% over 12 months, though they are up 6% over the last 3 months.  
-→ The local market has been softening over the year, with a recent short rebound that the client may want to watch.
-
-**Whole UK job market is shrinking** · _High confidence, based on public data_  
-All job ads in the United Kingdom are down 7.1% over 12 months, and their level now stands at 71.9 on the index.  
-→ Broader hiring is weak, so the client should expect a slower market for most roles, not just this one.
-
-**Closest sector is holding steady** · _High confidence, based on public data_  
-Production and manufacturing job ads in the United Kingdom are up 0.2% over 12 months and up 2% over 3 months.  
-→ Production and manufacturing is the nearest sector for this skill set, so the client could look there for candidates and advertising reach.
+**Nationally, demand is steady** · _High confidence, based on public data_  
+Production & Manufacturing job ads in United Kingdom are up 0.2% compared with a year ago (Indeed Hiring Lab).  
+→ No big change in competition from last year.
 
 ## Experience asked for
 
@@ -133,20 +125,20 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 
 **Assumptions**
 
-- Pay in GBP (saved preference and local currency)
-- Seniority unspecified, all levels included
-- Work mode unspecified, on-site and offshore roles included
+- Pay in GBP, from saved preferences
+- Location is Aberdeen city, United Kingdom
+- Seniority and work mode not specified, so all levels and arrangements are included
 
-**Search plan:** titles Underwater Welder, Commercial Diver Welder, Subsea Welder, Hyperbaric Welder, Commercial Diver · where 'Aberdeenshire' (gb) · 50 km · last 60 days
+**Search plan:** titles Underwater Welder, Commercial Diver Welder, Subsea Welder, Commercial Diver, Offshore Welder · where 'Aberdeenshire' (gb) · 50 km · last 60 days
 
 **Broadened searches**
 
 - Step 1: widened date window to 60 days and radius to 50 km (had 0 relevant)
-- Step 2: added titles ['Commercial Diver', 'Offshore Welder', 'Subsea Engineer'] and widened area from 'Aberdeen' to 'Aberdeenshire' (had 0 relevant)
+- Step 2: added titles ['Commercial Diver', 'Offshore Welder', 'Subsea Technician'] and widened area from 'Aberdeen' to 'Aberdeenshire' (had 0 relevant)
 
 - Data: live job ads from no job board (none returned matching ads)
-- Job ads found: 0 · matching the role: 0 · read in detail: 0
-- Brief attempts: 2 · verifier: passed: every number matches the stats table
+- Job ads found: 1 · matching the role: 0 · read in detail: 0
+- Brief attempts: 1 · verifier: passed: no matching ads, so the brief was written by rules (nothing for the model to read)
 - Writing: claude-haiku-5-5
 
 ## Evidence
@@ -154,7 +146,7 @@ _The rating is mostly about demand: how many companies want these people. Job ad
 | Number | Value | Based on (job ads) | Job ads behind it |
 |---|---|---|---|
 | Matching job ads | 0 | 0 | 0 |
-| Job ads found before filtering | 0 | 0 | 0 |
+| Job ads found before filtering | 1 | 1 | 0 |
 | Time period searched | 60 days | 0 | 0 |
 | Job ads posted in the last 7 days | 0% | 0 | 0 |
 | Job ads posted in the last 30 days | 0% | 0 | 0 |
