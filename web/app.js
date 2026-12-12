@@ -328,25 +328,33 @@ const NAV = [
 ];
 
 // The wider market: trend of job ads (Indeed Hiring Lab), official pay (BLS), tools in demand (O*NET), developers (GitHub)
-const SERIES_COLOR = ["var(--d4)", "var(--rest)", "var(--d2)"];
+const SERIES_COLOR = ["#d6342b", "#2f78a8", "#a8861a"]; // Harbour series, colour-blind checked: hull red = this job, harbour blue, brass
 function trendChart(trends) {
-  const W = 560, H = 190, L = 34, R = 10, T = 10, B = 24;
+  // Lines live in a stretchable SVG (non-scaling strokes); every label and dot is HTML at a fixed size,
+  // so the chart reads the same at 400px and at 1500px wide.
   const pts = trends.map((t) => t.points);
-  const all = pts.flat().map((p) => p.value).concat([100]);
-  const lo = Math.floor(Math.min(...all) / 10) * 10, hi = Math.ceil(Math.max(...all) / 10) * 10;
+  const vals = pts.flat().map((p) => p.value);
+  const showBase = Math.max(...vals) >= 85; // Feb 2020 = 100 only when the lines come near it
+  const all = showBase ? vals.concat([100]) : vals;
+  const step = 10, lo = Math.floor(Math.min(...all) / step) * step, hi = Math.ceil(Math.max(...all) / step) * step;
   const n = Math.max(...pts.map((p) => p.length));
-  const x = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
-  const y = (v) => T + (1 - (v - lo) / Math.max(1, hi - lo)) * (H - T - B);
-  const grid = [lo, Math.round((lo + hi) / 2), hi].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line-2)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join("");
-  const base = 100 >= lo && 100 <= hi ? `<line x1="${L}" x2="${W - R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${W - R}" y="${y(100) - 5}" text-anchor="end" class="ax">Feb 2020 = 100</text>` : "";
-  const lines = pts.map((p, k) => `<polyline points="${p.map((q, i) => `${x(i + n - p.length)},${y(q.value)}`).join(" ")}" fill="none" stroke="${SERIES_COLOR[k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).reverse().join("");
+  const xp = (i) => (i / Math.max(1, n - 1)) * 100; // % across the plot
+  const yp = (v) => (1 - (v - lo) / Math.max(1, hi - lo)) * 100; // % down the plot
+  const ticks = []; for (let v = lo; v <= hi; v += (hi - lo) > 40 ? 20 : 10) ticks.push(v);
+  const grid = ticks.map((v) => `<line x1="0" x2="1000" y1="${yp(v) * 10}" y2="${yp(v) * 10}" class="g"/>`).join("");
+  const ylab = ticks.map((v) => `<span class="ty" style="top:${yp(v)}%">${v}</span>`).join("");
+  const base = showBase ? `<line x1="0" x2="1000" y1="${yp(100) * 10}" y2="${yp(100) * 10}" class="b"/>` : "";
+  const baseLab = `<span class="tb" style="top:${showBase ? yp(100) : 0}%">${showBase ? "Feb 2020 = 100" : "Index: Feb 2020 = 100"}</span>`;
+  const lines = pts.map((p, k) => `<polyline points="${p.map((q, i) => `${xp(i + n - p.length) * 10},${yp(q.value) * 10}`).join(" ")}" fill="none" stroke="${SERIES_COLOR[k]}" stroke-width="${k === 0 ? 2.5 : 1.75}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).reverse().join("");
   const ref = pts[0];
   const months = ref.map((q, i) => [q.date, i]).filter(([d], i) => i === 0 || d.slice(5, 7) !== ref[i - 1].date.slice(5, 7)).filter((_, k, a) => k % 3 === 0 || k === a.length - 1);
-  const xl = months.map(([d, i]) => `<text x="${x(i + n - ref.length)}" y="${H - 6}" text-anchor="middle" class="ax">${new Date(d).toLocaleString("en", { month: "short" })}</text>`).join("");
-  const hit = ref.map((q, i) => `<rect x="${x(i + n - ref.length) - (W - L - R) / n / 2}" y="${T}" width="${(W - L - R) / n}" height="${H - T - B}" fill="transparent" data-tip="Week of ${esc(q.date)}: ${trends.map((t) => { const v = t.points.find((z) => z.date === q.date); return v ? `${t.name.replace(/ job ads in /, " in ")} ${v.value}` : ""; }).filter(Boolean).join(" · ")}"/>`).join("");
-  const last = pts.map((p, k) => p.length ? `<circle cx="${x(n - 1)}" cy="${y(p[p.length - 1].value)}" r="4" fill="${SERIES_COLOR[k]}" stroke="#fff" stroke-width="2"/>` : "").join("");
+  const xl = months.map(([d, i], k, a) => `<span class="tx${k === 0 ? " first" : k === a.length - 1 ? " last" : ""}" style="left:${xp(i + n - ref.length)}%">${new Date(d).toLocaleString("en", { month: "short" })}</span>`).join("");
+  const hit = ref.map((q, i) => `<rect x="${(xp(i + n - ref.length) - 50 / n) * 10}" y="0" width="${1000 / n}" height="1000" fill="transparent" data-tip="Week of ${esc(q.date)}: ${trends.map((t) => { const v = t.points.find((z) => z.date === q.date); return v ? `${t.name.replace(/ job ads in /, " in ")} ${v.value}` : ""; }).filter(Boolean).join(" · ")}"/>`).join("");
+  const dots = pts.map((p, k) => p.length ? `<i class="td" style="left:100%;top:${yp(p[p.length - 1].value)}%;background:${SERIES_COLOR[k]}"></i>` : "").join("");
   const legend = trends.map((t, k) => `<span><i style="background:${SERIES_COLOR[k]}"></i>${esc(t.name)}</span>`).join("");
-  return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Job ads over the last 12 months">${grid}${base}${lines}${last}${xl}${hit}</svg><div class="legend">${legend}</div>`;
+  return `<div class="tchart" role="img" aria-label="Job ads over the last 12 months, index where February 2020 = 100">
+      <div class="tplot"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none">${grid}${base}${lines}${hit}</svg>${dots}${baseLab}</div>
+      <div class="tylab">${ylab}</div><div class="txlab">${xl}</div></div><div class="legend">${legend}</div>`;
 }
 function rangeRows(rows) {
   const lo = Math.min(...rows.map((r) => r.p25 ?? r.median)) * 0.9, hi = Math.max(...rows.map((r) => r.p75 ?? r.median)) * 1.05;

@@ -154,8 +154,20 @@ button.kpi:hover { border-color: var(--d1); }
 .supply-note { margin-top: 10px; padding: 9px 12px; background: #f6f8f8; border: 1px solid var(--line); border-radius: 0; font-size: 12px; color: var(--muted); }
 
 /* wider market */
-.trend { width: 100%; height: auto; display: block; }
-.trend .ax { font-size: 10.5px; fill: var(--muted); }
+/* trend chart: stretchable lines, fixed-size labels */
+.tchart { position: relative; height: 230px; margin: 4px 0 6px; }
+.tplot { position: absolute; left: 34px; right: 12px; top: 18px; bottom: 24px; }
+.tplot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tplot .g { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tplot .b { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.tplot .td { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid #fff; box-sizing: content-box; }
+.tplot .tb { position: absolute; right: 0; transform: translateY(-120%); font-size: 11.5px; color: var(--ink-2); background: var(--panel); padding: 0 2px; }
+.tylab { position: absolute; left: 0; width: 28px; top: 18px; bottom: 24px; }
+.tylab .ty { position: absolute; right: 0; transform: translateY(-50%); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.txlab { position: absolute; left: 34px; right: 12px; bottom: 0; height: 18px; }
+.txlab .tx { position: absolute; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); }
+.txlab .tx.first { transform: none; }
+.txlab .tx.last { transform: translateX(-100%); }
 .ranges { display: grid; gap: 4px; }
 .range-row, .bignum { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .range-row { width: 100%; display: grid; grid-template-columns: minmax(120px, 30%) 1fr 64px; align-items: center; gap: 12px; padding: 7px 4px; border-radius: 0; text-align: left; }
@@ -359,7 +371,7 @@ body.present { overflow: hidden; }
 .s-range-axis { display: flex; justify-content: space-between; font-size: 1.5cqw; color: #96a5b0; margin-top: 2.6cqw; }
 .s-callout { margin-top: 5cqw; background: #e8eef2; border-left: 0.5cqw solid #1f3a4d; padding: 1.8cqw 2.2cqw; font-size: 1.9cqw; line-height: 1.45; color: #161a1d; border-radius: 0; }
 .s-callout span { display: block; font-size: 1.2cqw; font-weight: 700; color: #1f3a4d; margin-bottom: 0.6cqw; }
-.s-chart .legend, .s-chart text { font-size: 12px; }
+.s-chart .legend { font-size: 12px; }
 /* bars */
 .s-bars { display: grid; gap: 1.8cqw; }
 .s-bar { display: grid; grid-template-columns: 24% 1fr 11%; gap: 1.6cqw; align-items: center; font-size: 2cqw; }
@@ -370,7 +382,8 @@ body.present { overflow: hidden; }
 .s-bar b { text-align: right; font-variant-numeric: tabular-nums; }
 /* chart, steps, ad */
 .s-chart { min-height: 0; }
-.s-chart svg { width: 100%; height: 26cqw; }
+.s-chart .tchart { height: 26cqw; }
+.s-chart .ty, .s-chart .tx, .s-chart .tb { font-size: 1.2cqw; }
 .s-chart .legend { font-size: 1.1cqw; }
 .s-steps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 1.5cqw; }
 .s-steps li { counter-increment: st; display: grid; grid-template-columns: 3.4cqw 1fr; gap: 1.2cqw; font-size: 1.95cqw; line-height: 1.4; color: #39444c; }
