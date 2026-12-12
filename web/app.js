@@ -700,11 +700,13 @@ function renderBrief() {
     const srcs = (b.market && b.market.sources) || [];
     if (srcs.length) {
       const tagCls = (x) => (x.status === "used" ? "blue" : x.status.startsWith("failed") ? "harder" : "");
-      const rows = (kind) => srcs.filter((x) => x.kind === kind).map((x) => `<tr class="${x.status === "used" ? "" : "internal"}"><td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></td><td class="muted-cell">${esc(x.what)}</td><td><span class="tag ${tagCls(x)}" ${x.status.startsWith("failed") ? `data-tip="${esc(x.status)}"` : ""}>${esc(x.status.startsWith("failed") ? "failed" : x.status)}</span></td><td class="n">${x.count != null && x.kind === "job ads" ? x.count : ""}</td></tr>`).join("");
+      const rows = (kind) => srcs.filter((x) => x.kind === kind).map((x) => `<tr class="${x.status === "used" ? "" : "internal"}"><td class="src-name"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></td><td class="muted-cell">${esc(x.what)}</td><td><span class="tag ${tagCls(x)}" ${x.status.startsWith("failed") ? `data-tip="${esc(x.status)}"` : ""}>${esc(x.status.startsWith("failed") ? "failed" : x.status)}</span></td><td class="n">${x.count != null && x.kind === "job ads" ? x.count : ""}</td></tr>`).join("");
+      const group = (kind, label) => { const r = rows(kind); return r ? `<tbody><tr class="src-group"><th colspan="4">${label}</th></tr>${r}</tbody>` : ""; };
       const used = srcs.filter((x) => x.status === "used").length;
       html += panel("sources", "Where the data came from", `<span class="internal">${used} of ${srcs.length} free sources were used for this brief. The others need a key, do not cover this place, or found nothing.</span><span class="client-only">The job sites and public data behind this brief.</span>`,
-        `<div class="r-2 src-grid"><div><div class="src-head">Job ads</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th class="n">Ads used</th></tr></thead><tbody>${rows("job ads")}</tbody></table></div>
-         <div><div class="src-head">Market data</div><table class="table"><thead><tr><th>Source</th><th>Gives</th><th>Status</th><th></th></tr></thead><tbody>${rows("market data")}</tbody></table></div></div>`);
+        `<table class="table src-table"><colgroup><col class="c-src"><col><col class="c-status"><col class="c-n"></colgroup>
+          <thead><tr><th>Source</th><th>What it gives</th><th>Status</th><th class="n">Job ads used</th></tr></thead>
+          ${group("job ads", "Job ads")}${group("market data", "Market data")}</table>`);
     }
 
     // ---------- method
@@ -717,7 +719,7 @@ function renderBrief() {
       <p>${n.postings_fetched} job ads found · ${n.postings_relevant} matched the role · ${n.postings_analysed} read in detail.<br>Every number was checked against the job ads before this brief was shown (${esc(n.verifier)}).<br>Writing: ${esc(n.llm)}</p>
       ${n.errors.length ? `<p><b>Problems handled along the way</b></p><ul>${n.errors.slice(0, 10).map((e) => `<li class="muted">${esc(e)}</li>`).join("")}</ul>` : ""}
     </details>
-    <div class="source">Source: ${esc(n.data_source)}. Click any number, bar or row to see the job ads behind it.</div>`;
+    <div class="source">Source: ${esc(n.data_source)}.<span class="screen-only"> Click any number, bar or row to see the job ads behind it.</span></div>`;
   }
 
   const root = $("brief");
