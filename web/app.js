@@ -13,7 +13,7 @@ async function boot() {
     S.offline = c.offline_jobs;
     const parts = [];
     parts.push(c.stub_llm ? "<b>Demo mode</b>: no AI key set, simple rules write the text" : `Written by ${esc(c.llm)}`);
-    parts.push(c.offline_jobs ? "<b>sample job ads</b>, not real ones (no job-site key set)" : "live job ads from Adzuna");
+    parts.push(c.offline_jobs ? "<b>sample job ads</b>, not real ones (no job-site key set)" : "live job ads");
     if (c.chaos) parts.push(`chaos ${Math.round(c.chaos * 100)}%`);
     $("mode").innerHTML = parts.join(" · ");
   } catch (e) { $("mode").textContent = "Server not reachable"; }
@@ -25,6 +25,17 @@ async function boot() {
   $("send").onclick = sendInput;
   $("say").addEventListener("keydown", (e) => { if (e.key === "Enter") sendInput(); });
   setupVoice();
+  // From the front page: /dashboard?q=Data%20Analyst%2C%20Manchester starts that brief straight away
+  const q = new URLSearchParams(location.search).get("q");
+  if (q && !briefIdFromUrl()) {
+    history.replaceState({}, "", "/dashboard");
+    openIntake();
+    $("say").value = q.slice(0, 200);
+    sendInput();
+  } else if (new URLSearchParams(location.search).has("new")) {
+    history.replaceState({}, "", "/dashboard");
+    openIntake();
+  }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); } });
 }
 
@@ -46,7 +57,7 @@ function route() {
   else { S.runId = null; S.data = null; show("empty"); loadHistory(); }
 }
 function goHome() {
-  if (location.pathname !== "/") history.pushState({}, "", "/");
+  if (location.pathname !== "/dashboard") history.pushState({}, "", "/dashboard");
   route();
 }
 

@@ -55,3 +55,15 @@ def test_each_brief_has_its_own_link():
 
     r = TestClient(api.app).get("/brief/abc123")
     assert r.status_code == 200 and "Talent Market Scout" in r.text
+
+
+def test_front_page_and_dashboard_routes():
+    """/ is the public front page; the app lives at /dashboard; brief links still work."""
+    from scout import api
+
+    c = TestClient(api.app)
+    front = c.get("/")
+    assert front.status_code == 200 and "Get the market brief" in front.text and "/dashboard" in front.text
+    dash = c.get("/dashboard")
+    assert dash.status_code == 200 and 'id="brief"' in dash.text
+    assert c.get("/brief/abc123").text == dash.text

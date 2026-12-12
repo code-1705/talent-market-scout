@@ -155,7 +155,7 @@ app = FastAPI(title="Talent Market Scout")
 async def no_stale_ui(request, call_next):
     # The UI has no build step; make browsers re-check it so a new version shows up on reload.
     resp = await call_next(request)
-    if request.url.path == "/" or request.url.path.startswith("/static"):
+    if request.url.path in ("/", "/dashboard") or request.url.path.startswith("/static"):
         resp.headers["Cache-Control"] = "no-cache"
     return resp
 
@@ -270,7 +270,13 @@ def download_json(run_id: str):
 
 
 @app.get("/")
-def index():
+def landing():
+    """The public front page: what the product does, with real example results."""
+    return FileResponse(WEB / "landing.html")
+
+
+@app.get("/dashboard")
+def dashboard():
     return FileResponse(WEB / "index.html")
 
 

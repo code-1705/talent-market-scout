@@ -42,6 +42,7 @@ written in plain English for a recruiting head or a board, not for analysts.
   pay next to the pay in the ads (US), the tools US ads for the occupation ask for, and how many developers list the
   city on GitHub. **Where the data came from** lists every source: used, needs a key, or does not cover this place.
 - **Click any number, bar or table row** to see the job ads behind it. Hover for exact values.
+- `/` is the public front page (what the product does, with real example results); the app itself is at `/dashboard`. Typing a role on the front page starts that brief in the dashboard.
 - Every brief has its own link (`/brief/<id>`): share it, bookmark it, or use the browser's back button.
   The side menu jumps between panels; the list of recent briefs only shows on the start page.
 - Side menu jumps between panels. **Present** shows one row per screen (arrow keys, Esc to leave). **Print / PDF**
