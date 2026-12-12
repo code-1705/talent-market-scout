@@ -1,6 +1,6 @@
 # Talent market brief: Underwater Welder, Aberdeen
 
-_Generated 2026-12-12T04:15:55+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T04:24:59+00:00 · 14 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 > **Limited data.** Only 14 matching job ads were found, even after widening the search 2 times. Treat the numbers as a rough guide.
 
@@ -24,6 +24,14 @@ There are 14 job ads for Underwater Welder in Aberdeen, from 11 companies. Hirin
 3. Use the job title "Underwater Welder". It is the one candidates search for: 8 competing ads use it.
 4. Offer hybrid or remote work if possible: 50% of competing ads already do.
 5. Move fast on good candidates: 11 companies are hiring for this role.
+
+## Type of job
+
+| Type | Share of ads | Job ads |
+|---|---|---|
+| Permanent | 64% | 9 |
+| Part-time | 21% | 3 |
+| Contract | 14% | 2 |
 
 ## Key insights
 

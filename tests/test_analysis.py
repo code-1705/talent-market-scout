@@ -130,3 +130,18 @@ def test_dashboard_stats_and_actions():
     assert st.titles and not any(w in st.titles[0].title.lower() for w in ("senior", "junior", "lead"))
     for a in actions(st):
         assert a.stat_ids and all(sid in st.stats for sid in a.stat_ids)
+
+
+def test_markdown_has_areas_and_job_type():
+    """The download lists where the jobs are and the type of job, from the same stats as the dashboard."""
+    from scout.brief import to_markdown
+
+    import json
+    from pathlib import Path
+
+    from scout.schemas import MarketBrief
+
+    b = MarketBrief.model_validate(json.loads(next(Path("samples/offline").glob("01_*/brief.json")).read_text(encoding="utf-8")))
+    md = to_markdown(b)
+    assert "## Where the jobs are" in md and "Whitefield" in md
+    assert "## Type of job" in md and "Permanent" in md

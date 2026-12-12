@@ -1,6 +1,6 @@
 # Talent market brief: Data Analyst, Bangalore
 
-_Generated 2026-12-12T04:15:54+00:00 · 184 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T04:24:59+00:00 · 184 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 
@@ -23,6 +23,25 @@ There are 184 job ads for Data Analyst in Bangalore, from 53 companies. This rol
 4. Use the job title "Data Analyst". It is the one candidates search for: 153 competing ads use it.
 5. Offer hybrid or remote work if possible: 42% of competing ads already do.
 6. Expect a longer search or a higher offer: 53 companies are hiring and 42% of their ads went up this week.
+
+## Where the jobs are
+
+| Area | Job ads | Share of all ads |
+|---|---|---|
+| Whitefield | 62 | 34% |
+| Koramangala | 35 | 19% |
+| Electronic City | 26 | 14% |
+| HSR Layout | 24 | 13% |
+| Outer Ring Road | 19 | 10% |
+| Manyata Tech Park | 18 | 10% |
+
+## Type of job
+
+| Type | Share of ads | Job ads |
+|---|---|---|
+| Permanent | 78% | 143 |
+| Contract | 15% | 28 |
+| Part-time | 7% | 13 |
 
 ## Key insights
 

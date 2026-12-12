@@ -1,6 +1,6 @@
 # Talent market brief: Software Engineer, Austin
 
-_Generated 2026-12-12T04:15:54+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
+_Generated 2026-12-12T04:24:59+00:00 · 132 job ads analysed · data: SAMPLE data made up for testing, not real job ads_
 
 ## At a glance
 
@@ -22,6 +22,14 @@ There are 132 job ads for Software Engineer in Austin, from 53 companies. Hiring
 3. Use the job title "Software Engineer". It is the one candidates search for: 83 competing ads use it.
 4. Offer hybrid or remote work if possible: 41% of competing ads already do.
 5. Move fast on good candidates: 53 companies are hiring for this role.
+
+## Type of job
+
+| Type | Share of ads | Job ads |
+|---|---|---|
+| Permanent | 86% | 114 |
+| Contract | 8% | 10 |
+| Part-time | 6% | 8 |
 
 ## Key insights
 

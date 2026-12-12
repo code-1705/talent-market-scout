@@ -197,6 +197,22 @@ def assemble(draft: BriefDraft, stats: MarketStats, req: HiringRequest, notes: R
     )
 
 
+def _market_shape(b: MarketBrief) -> list[str]:
+    """'Where the jobs are' and 'Type of job' tables, read from the area:* and job_type:* stats."""
+    out: list[str] = []
+    areas = sorted((st for k, st in b.stats.items() if k.startswith("area:")), key=lambda st: -(st.value or 0))
+    if areas:
+        out += ["## Where the jobs are", "", "| Area | Job ads | Share of all ads |", "|---|---|---|"]
+        out += [f"| {st.label.removeprefix('Job ads in ')} | {st.display} | {st.alt_values[0]:.0f}% |" if st.alt_values else f"| {st.label.removeprefix('Job ads in ')} | {st.display} | |" for st in areas]
+        out += [""]
+    kinds = sorted((st for k, st in b.stats.items() if k.startswith("job_type:")), key=lambda st: -(st.value or 0))
+    if kinds and not (len(kinds) == 1 and kinds[0].id == "job_type:not-stated"):
+        out += ["## Type of job", "", "| Type | Share of ads | Job ads |", "|---|---|---|"]
+        out += [f"| {st.label.removeprefix('Job ads that are ').capitalize()} | {st.display} | {st.alt_values[0]:.0f} |" if st.alt_values else f"| {st.label.removeprefix('Job ads that are ').capitalize()} | {st.display} | |" for st in kinds]
+        out += [""]
+    return out
+
+
 def to_markdown(b: MarketBrief) -> str:
     rn = b.run_notes
     r = b.recommendations
@@ -207,6 +223,7 @@ def to_markdown(b: MarketBrief) -> str:
     L += ["## Summary", "", b.summary, ""]
     if r.actions:
         L += ["## What to do", ""] + [f"{i}. {a.text}" for i, a in enumerate(r.actions, 1)] + [""]
+    L += _market_shape(b)
     L += ["## Key insights", ""]
     for i in b.insights:
         L += [f"**{i.headline}** · _{i.confidence} confidence, based on {i.n} job ads_  ", f"{i.claim}  ", f"→ {i.so_what}", ""]
