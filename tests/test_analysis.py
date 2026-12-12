@@ -36,6 +36,15 @@ def test_period_hint_from_text_wins_over_magnitude():
     assert res.points[0].annual == 720_000
 
 
+def test_pay_far_from_the_sample_median_is_dropped():
+    """A senior engineer ad saying '10' (read as $10/hour) must not pull the range down."""
+    ps = [P(i, salary_min=150_000 + i * 1000, salary_max=170_000 + i * 1000) for i in range(10)] + [P(99, salary_min=10, salary_max=10)]
+    res = salary.normalise(ps, "us")
+    assert "99" in res.dropped and all(p.posting_id != "99" for p in res.points)
+    few = salary.normalise([P(1, salary_min=150_000, salary_max=150_000), P(2, salary_min=10, salary_max=10)], "us")
+    assert len(few.points) == 2  # too few salaries to judge what is far off
+
+
 def test_implausible_values_are_dropped_and_counted():
     res = salary.normalise([P(1, salary_min=99_000_000, salary_max=99_000_000)], "us")
     assert res.points == [] and res.dropped == ["1"]

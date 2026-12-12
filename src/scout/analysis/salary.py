@@ -8,6 +8,8 @@ Rules (each one is tested in tests/test_salary.py):
    the number using per-currency thresholds (a USD figure of 45 is hourly, 45,000 is yearly).
 4. Everything is annualised: hour x 2080, day x 260, week x 52, month x 12.
 5. Annual values outside a per-country plausible band are dropped and counted, not silently kept.
+   So are values under a third or over three times the median of the rest of the sample (8+ salaries): a
+   senior engineer ad saying "10" is a typo or a parsing slip, not a $20,800 job.
 6. One company counts for at most `cap` salaries (its newest ads), so one busy employer or agency posting the same
    job 25 times cannot set the market rate on its own.
 """
@@ -74,7 +76,20 @@ def normalise(postings: list[Posting], country: str | None, period_hints: dict[s
             res.dropped.append(p.id)
             continue
         res.points.append(PayPoint(p.id, annual, period))
-    return res
+    return drop_relative_outliers(res)
+
+
+OUTLIER_FACTOR = 3.0
+
+
+def drop_relative_outliers(res: PayResult, factor: float = OUTLIER_FACTOR, min_n: int = 8) -> PayResult:
+    """Drop pay far from the sample's own median (rule 5, second part). Needs min_n salaries to judge."""
+    if len(res.points) < min_n:
+        return res
+    med = statistics.median(p.annual for p in res.points)
+    keep = [p for p in res.points if med / factor <= p.annual <= med * factor]
+    gone = [p.posting_id for p in res.points if not (med / factor <= p.annual <= med * factor)]
+    return PayResult(keep, res.predicted_excluded, res.dropped + gone, res.undisclosed)
 
 
 def percentile(sorted_vals: list[float], q: float) -> float:
