@@ -510,6 +510,10 @@ function renderBrief() {
   const date = new Date(b ? b.generated_at : Date.now()).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   const offline = b ? /SAMPLE/i.test(b.run_notes.data_source) : S.offline;
   const wk = st.weekly || [];
+  // Big market: we read only the newest ads, so weekly bars come from the job board's own counts (or are not shown).
+  const big = st.covered_days != null;
+  const bigNote = big ? `We read the newest ${st.fetched.toLocaleString()}${st.ads_available ? ` of about ${st.ads_available.toLocaleString()}` : ""} job ads (they reach back ${st.covered_days} day${st.covered_days === 1 ? "" : "s"}).` : "";
+  const wkSrc = st.weekly_source === "board" ? ` Counts from Adzuna for “${st.weekly_query}”: all ads with that title, not checked one by one.` : "";
   let wkDelta = null;
   if (wk.length >= 3) {
     const prev = wk.slice(0, -1).reduce((a, w) => a + w.count, 0) / (wk.length - 1), last = wk[wk.length - 1].count;
@@ -540,7 +544,7 @@ function renderBrief() {
     ${tlOk ? kpi(`pay_median:${tl}`, `Typical pay, ${tlName.toLowerCase()}`, esc(s[`pay_median:${tl}`].display), `Usual range ${esc(s[`pay_p25:${tl}`].display)} – ${esc(s[`pay_p75:${tl}`].display)} · all levels ${esc(s.pay_median.display)}`)
       : kpi(payOk ? "pay_median" : "", "Typical yearly pay", payOk ? esc(s.pay_median.display) : "–", payOk ? `Usual range ${esc(s.pay_p25.display)} – ${esc(s.pay_p75.display)}` : "Too few ads show a salary")}
     ${kpi("pay_disclosed_share", "Ads that show salary", has("pay_disclosed_share") ? esc(s.pay_disclosed_share.display) : "–", `${st.pay.n_in_sample ?? st.pay.n_disclosed} of ${st.relevant} job ads`, `<div class="meterbar"><span style="width:${st.pay.share_disclosed * 100}%"></span></div>`)}
-    ${kpi(has("median_age_days") ? "median_age_days" : "", "Typical ad age", has("median_age_days") ? esc(s.median_age_days.display) : "–", "Half the ads are newer than this")}
+    ${kpi(has("median_age_days") ? "median_age_days" : "", "Typical ad age", has("median_age_days") ? esc(s.median_age_days.display) : "–", has("median_age_days") ? "Half the ads are newer than this" : big ? "Not shown: we read only the newest ads" : "The job ads have no dates")}
     <a class="kpi" href="#difficulty" style="text-decoration:none;color:inherit"><span class="kpi-label">Hiring difficulty</span><span class="kpi-value" style="display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.5vw,22px);white-space:nowrap"><i class="dot" style="background:${V.color}"></i>${esc(V.short)}</span><span class="kpi-note">${V.score} of 3 on our scale · see why</span></a>
   </div>`;
 
@@ -556,7 +560,7 @@ function renderBrief() {
       <div class="supply-note">${has("applicants_median")
         ? `The rating is mostly about demand. Applicants per ad (${esc(s.applicants_median.display)}) come from Reed only, so they are shown but not scored.`
         : "The rating is mostly about demand: job ads cannot show how many candidates are looking."}</div>`;
-  let weekBody = `<div class="placeholder">The job ads have no dates.</div>`;
+  let weekBody = `<div class="placeholder">${big ? `${esc(bigNote)} That is too short to show new ads per week.` : "The job ads have no dates."}</div>`;
   if (wk.length) {
     const max = Math.max(...wk.map((w) => w.count), 1);
     weekBody = `<div class="colchart" style="padding-top:4px"><div class="cols wide" style="height:190px;gap:14px">${wk.map((w, i) => `<button class="col ${i === wk.length - 1 ? "hi" : ""}" data-week="${i}" data-tip="Week starting ${esc(w.label)}: ${w.count} new job ads"><em>${w.count}</em><span style="height:${(w.count / max) * 80}%"></span></button>`).join("")}</div>
@@ -572,7 +576,8 @@ function renderBrief() {
     has("applicants_median") ? `<button data-stat="applicants_median" data-tip="How many people applied, from job boards that report it">People applying<b>${esc(s.applicants_median.display)}</b></button>` : "",
     has("reposted_share") ? `<button data-stat="reposted_share" data-tip="The same job posted again usually means it has not been filled yet">Posted more than once<b>${esc(s.reposted_share.display)}</b></button>` : "",
   ].join("");
-  const trend = wkDelta == null ? "How many new job ads go up each week." : wkDelta > 0.2 ? `New ads are rising: the latest week is ${Math.round(wkDelta * 100)}% above the usual week.` : wkDelta < -0.2 ? `New ads are slowing: the latest week is ${Math.round(-wkDelta * 100)}% below the usual week.` : "New ads are steady from week to week.";
+  const trendTxt = wkDelta == null ? "How many new job ads go up each week." : wkDelta > 0.2 ? `New ads are rising: the latest week is ${Math.round(wkDelta * 100)}% above the usual week.` : wkDelta < -0.2 ? `New ads are slowing: the latest week is ${Math.round(-wkDelta * 100)}% below the usual week.` : "New ads are steady from week to week.";
+  const trend = trendTxt + (big && wk.length ? ` ${bigNote}${wkSrc}` : "");
   html += `<div class="row r-57">${panel("difficulty", "How hard is this hire?", "Based on demand, competition, experience asked for and pay spread.", diffBody)}
     ${panel("demand", "New job ads each week", esc(trend), weekBody + (mini ? `<div class="ministats">${mini}</div>` : ""), "Latest week in navy")}</div>`;
 
@@ -743,7 +748,7 @@ function renderBrief() {
   root.querySelectorAll(".hbar[data-g]").forEach((el) => (el.onclick = () => openEvidence(R[el.dataset.g][el.dataset.row].stat)));
   root.querySelectorAll("[data-hist]").forEach((el) => (el.onclick = () => { const h = hist[el.dataset.hist]; openIds(`Salary ${h.label} a year`, `${h.count} job ads in this range`, h.posting_ids); }));
   root.querySelectorAll("[data-exp]").forEach((el) => (el.onclick = () => { const x = (st.experience || [])[el.dataset.exp]; openIds(`Ads asking for ${x.label} of experience`, `${x.count} job ads`, x.posting_ids); }));
-  root.querySelectorAll("[data-week]").forEach((el) => (el.onclick = () => { const w = wk[el.dataset.week]; openIds(`New in the week starting ${w.label}`, `${w.count} job ads`, w.posting_ids); }));
+  root.querySelectorAll("[data-week]").forEach((el) => (el.onclick = () => { const w = wk[el.dataset.week]; openIds(`New in the week starting ${w.label}`, st.weekly_source === "board" ? `${w.count} job ads on Adzuna · ${w.posting_ids.length} of them read and matched` : `${w.count} job ads`, w.posting_ids); }));
   if (b) {
     root.querySelectorAll("[data-action]").forEach((el) => (el.onclick = () => openEvidence(b.recommendations.actions[el.dataset.action].stat_ids[0])));
     root.querySelectorAll("[data-ins]").forEach((el) => (el.onclick = () => openEvidence(b.insights[el.dataset.ins].stat_ids[0])));

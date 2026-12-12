@@ -12,7 +12,7 @@ from scout.analysis.stats import compute_stats as _compute
 from scout.config import settings
 from scout.schemas import BatchFacts, MarketContext, SourceUse
 from scout.state import ScoutState
-from scout.tools import boards, market
+from scout.tools import adzuna, boards, market
 
 
 def extract_batch(payload: dict) -> dict:
@@ -64,12 +64,50 @@ def _board_sources(state: ScoutState) -> list[SourceUse]:
     return rows
 
 
+def _partial_searches(state: ScoutState) -> list:
+    """Main Adzuna searches where the board had more ads than we read (not the extra pay search)."""
+    return [x for x in state.get("searches", []) if x.covered_since and x.source == "adzuna" and "(ads with pay" not in x.query]
+
+
+def covered_since(state: ScoutState) -> str | None:
+    """Big markets: we read only the newest ads, so our ads reach back only to this date. None = we read them all."""
+    cut = [x.covered_since for x in _partial_searches(state)]
+    return max(cut) if cut else None
+
+
+MAX_BOARD_WEEKS = 8
+
+
+def board_counts(state: ScoutState) -> dict:
+    """When we read only the newest ads, our own ads cannot show how many go up each week. Ask the job board how many
+    ads it has for the last 7, 14, 21... days instead (cheap count-only calls), for the biggest search."""
+    logs = _partial_searches(state)
+    plan = state["plan"]
+    window = plan.max_days_old
+    cut = covered_since(state)
+    if not logs or not cut or (date.today() - date.fromisoformat(cut)).days >= window:
+        return {}
+    top = max(logs, key=lambda x: x.total_available or 0)
+    where = "" if top.where == "(whole country)" else top.where
+    country = (state["request"].country or plan.country or "us").lower()
+    days = sorted({7 * k for k in range(1, min(window // 7, MAX_BOARD_WEEKS) + 1)} | {window})
+    counts: dict[int, int] = {}
+    try:
+        for d in days:
+            total, _ = adzuna.search(country, top.query, where, distance_km=plan.distance_km, max_days_old=d, per_page=1)
+            counts[d] = int(total or 0)
+    except adzuna.JobsAPIError as e:
+        return {"errors": [f"jobs API: weekly counts for '{top.query}': {e}"]}
+    return {"board_counts": counts, "board_query": top.query}
+
+
 def gather_market(state: ScoutState) -> dict:
     """Public data around the job ads. Never fails the run: a source that errors is listed as failed."""
     req = state["request"]
     sources = _board_sources(state)
+    counts = board_counts(state)
     if settings().use_offline_jobs:  # sample mode never touches the network
-        return {"market": MarketContext(sources=sources + [SourceUse(name=n, label=l, kind="market data", status="off with sample data", url=u, what=w) for n, l, u, w in [
+        return counts | {"market": MarketContext(sources=sources + [SourceUse(name=n, label=l, kind="market data", status="off with sample data", url=u, what=w) for n, l, u, w in [
             ("hiringlab", "Indeed Hiring Lab", market.HL_HOME, "Trend of job ads since 2020"),
             ("bls", "US Bureau of Labor Statistics", market.BLS_HOME, "Official yearly pay for the occupation"),
             ("onet", "O*NET", market.ONET_HOME, "Software and tools ads for this job ask for"),
@@ -79,9 +117,9 @@ def gather_market(state: ScoutState) -> dict:
     where = req.location or state["plan"].where
     ctx, errors = market.gather((req.country or "us").lower(), req.role or state["plan"].title_variants[0], where or "", top)
     ctx.sources = sources + ctx.sources
-    out: dict = {"market": ctx}
+    out: dict = counts | {"market": ctx}
     if errors:
-        out["errors"] = [f"market data: {e}" for e in errors]
+        out["errors"] = out.get("errors", []) + [f"market data: {e}" for e in errors]
     return out
 
 
@@ -101,5 +139,9 @@ def compute_stats(state: ScoutState) -> dict:
         pay_window_days=state.get("pay_window_days"),
         target_level=state["request"].seniority if state["request"].seniority != "unspecified" else None,
         company_cap=settings().pay_company_cap,
+        covered_since=covered_since(state),
+        ads_available=max((x.total_available or 0 for x in _partial_searches(state)), default=None),
+        board_counts=state.get("board_counts") or None,
+        board_query=state.get("board_query"),
     )
     return {"stats": stats}

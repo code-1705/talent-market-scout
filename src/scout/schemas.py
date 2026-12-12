@@ -103,6 +103,7 @@ class SearchLog(BaseModel):
     total_available: int | None = None
     error: str | None = None
     source: str = "adzuna"
+    covered_since: str | None = None  # the board had more ads than we read: date of the oldest ad read (newest come first)
 
 
 class TitleVerdict(BaseModel):
@@ -353,6 +354,10 @@ class MarketStats(BaseModel):
     market: MarketContext | None = None
     target_level: str | None = Field(None, description="The level the recruiter is hiring for, if they said one.")
     target_level_n: int = Field(0, description="Salaries at the target level.")
+    covered_days: int | None = Field(None, description="Set when the job board had more ads than we read: the days back our ads reach (newest first).")
+    ads_available: int | None = Field(None, description="Ads the job board says it has for the main search, when we read only some of them.")
+    weekly_source: str = Field("ads", description="'ads' = weekly bars count our matching ads; 'board' = the job board's own counts.")
+    weekly_query: str | None = Field(None, description="The search the job board counts are for, when weekly_source is 'board'.")
     outlook_signals: list[OutlookSignal]
     outlook_score: int
     outlook: OutlookRating

@@ -48,6 +48,21 @@ def _lvl_word(level: str) -> str:
     return "mid-level" if level == "mid" else level
 
 
+def sample_note(b: MarketBrief) -> str:
+    """Big markets: we read only the newest ads. Say so, and where the weekly counts come from."""
+    cov = b.stats.get("ads_covered_days")
+    if not cov:
+        return ""
+    avail = max((x.total_available or 0 for x in b.run_notes.searches if x.covered_since), default=0)
+    out = f"Big market: we read the newest {b.run_notes.postings_fetched:,}" + (f" of about {avail:,}" if avail else "") + f" job ads, which reach back {cov.display}."
+    fr = b.stats.get("fresh_7d_share")
+    if fr and "job board count" in fr.label:
+        out += " New ads per week come from the job board's own counts (all ads with that title, not checked one by one)."
+    else:
+        out += " So the weekly trend and the share posted this week are not shown."
+    return out
+
+
 def pay_source(pay) -> str:
     """Where the salaries behind the pay figures came from, in one or two plain sentences."""
     out = []
@@ -160,8 +175,10 @@ def actions(stats: MarketStats) -> list[Action]:
     elif said and (said.value or 0) < 50:
         out.append(Action(text=f"State the work pattern clearly: only {said.display} of competing ads say whether the job is remote, hybrid or in the office.", stat_ids=["work_mode_stated_share"]))
     if stats.relevant:
-        if stats.outlook == "Hard to fill":
+        if stats.outlook == "Hard to fill" and "fresh_7d_share" in S:
             out.append(Action(text=f"Expect a longer search or a higher offer: {S['distinct_employers'].display} companies are hiring and {S['fresh_7d_share'].display} of their ads went up this week.", stat_ids=["distinct_employers", "fresh_7d_share"]))
+        elif stats.outlook == "Hard to fill":
+            out.append(Action(text=f"Expect a longer search or a higher offer: {S['distinct_employers'].display} companies are hiring for this role.", stat_ids=["distinct_employers"]))
         elif stats.outlook == "Competitive":
             out.append(Action(text=f"Move fast on good candidates: {S['distinct_employers'].display} companies are hiring for this role.", stat_ids=["distinct_employers"]))
         else:
@@ -195,9 +212,10 @@ def template_draft(stats: MarketStats, req: HiringRequest) -> BriefDraft:
     else:
         ins.append(DraftInsight(
             headline=head if busy else "Very few open jobs",
-            claim=f"{S['relevant_postings'].display} job ads from {S['distinct_employers'].display} companies in the last {S['window_days'].display}; {S['fresh_7d_share'].display} went up in the last week.",
+            claim=f"{S['relevant_postings'].display} job ads from {S['distinct_employers'].display} companies in the last {S['window_days'].display}"
+            + (f"; {S['fresh_7d_share'].display} went up in the last week." if "fresh_7d_share" in S else "."),
             so_what=("Candidates have choices, so the job ad must stand out on pay and clarity." if stats.outlook != "Favourable" else "A clear, fairly paid job ad should attract enough candidates.") if busy else "With this little data, treat every number as a rough guide and check it with the client.",
-            stat_ids=["relevant_postings", "distinct_employers", "window_days", "fresh_7d_share"],
+            stat_ids=["relevant_postings", "distinct_employers", "window_days"] + (["fresh_7d_share"] if "fresh_7d_share" in S else []),
         ))
     tp = target_pay(stats)
     if tp:
@@ -541,6 +559,9 @@ def _wider_market(b: MarketBrief, internal: bool = True) -> list[str]:
         src = m.sources if internal else [x for x in m.sources if x.status == "used"]
         out += ["## Where the data came from", "", "| Source | Gives | Status | Job ads used |", "|---|---|---|---|"]
         out += [f"| [{s.label}]({s.url}) | {s.what} | {s.status} | {s.count if s.count is not None and s.kind == 'job ads' else ''} |" for s in src] + [""]
+    note = sample_note(b)
+    if note:
+        out += [f"_{note}_", ""]
     return out
 
 

@@ -87,7 +87,7 @@ one switches on when its key is set, and the ones with no key work in any live r
 uv run scout "Data Analyst, Bangalore"                # CLI, asks questions in the terminal
 uv run scout "Engineer, Texas" --review-plan          # also pause to approve/edit the search plan
 uv run uvicorn scout.api:app --port 8000              # dashboard at http://127.0.0.1:8000
-uv run pytest                                         # 75 tests, all offline
+uv run pytest                                         # 82 tests, all offline
 ```
 
 Useful flags: `--chaos 0.3` makes 30% of jobs-API calls fail (429s, timeouts) to show recovery;
@@ -193,6 +193,15 @@ Three rules fix that without skewing anything else ([`pay_search`](src/scout/nod
   all-level figure next to it; with fewer, they say so and show all levels. The search itself stays wide.
 
 Every pay panel says where its salaries came from. Adzuna's own salary guesses are never counted.
+
+### Big markets
+
+Adzuna sorts ads newest first, and we read a few hundred. For Software Engineer, India it has 5,151, so the ads we
+read reach back only a day or two and "new this week" looked like 98% (and the weekly trend said +25300%). When a
+search stops before the end ([`search_jobs`](src/scout/tools/jobs.py) records the oldest date it reached), the
+[`gather_market`](src/scout/nodes/analyse.py) step asks Adzuna for count-only totals for the last 7, 14, 21 and 28
+days. The weekly bars and the share posted this week come from those counts, for all ads with the biggest title
+(not checked one by one); the typical ad age is left out. The dashboard and the brief say so.
 
 ## Data sources
 

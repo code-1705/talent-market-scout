@@ -13,7 +13,7 @@ from scout.schemas import OutlookRating, OutlookSignal
 
 def score(
     relevant: int,
-    fresh_7d_share: float,
+    fresh_7d_share: float | None,
     distinct_employers: int,
     top5_share: float,
     senior_share: float,
@@ -27,6 +27,8 @@ def score(
 
     if relevant < 10:  # a share of a handful of ads says nothing about hiring speed
         s.append(OutlookSignal(name="New job ads", value=f"{relevant} matching ads", points=0, why="Too few ads to judge how fast companies are hiring"))
+    elif fresh_7d_share is None:  # big market, newest ads only, and the job board's own counts were not available
+        s.append(OutlookSignal(name="New job ads", value="not measured", points=0, why="We read only the newest ads, so we cannot tell how many went up this week"))
     elif fresh_7d_share >= 0.40:
         s.append(OutlookSignal(name="New job ads", value=f"{fresh_7d_share:.0%} went up this week", points=1, why="Lots of new ads, so companies are hiring right now"))
     elif fresh_7d_share <= 0.15:

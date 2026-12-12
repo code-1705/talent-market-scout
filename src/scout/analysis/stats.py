@@ -86,10 +86,22 @@ def compute_stats(
     pay_window_days: int | None = None,
     target_level: str | None = None,
     company_cap: int = 5,
+    covered_since: str | None = None,
+    ads_available: int | None = None,
+    board_counts: dict[int, int] | None = None,
+    board_query: str | None = None,
 ) -> MarketStats:
     """`relevant` are the main job ads: every count, share and list comes from them. `pay_extra` are ads from the
-    extra search for ads that show a salary: they only add salaries to the pay figures."""
+    extra search for ads that show a salary: they only add salaries to the pay figures.
+
+    Big markets: the job board may have thousands of ads and we read only the newest few hundred
+    (`covered_since` = date of the oldest ad read). Then our ads cannot show how fresh the market is (almost all look
+    new), so the weekly bars and the share posted this week come from the board's own counts (`board_counts`:
+    days back -> ads), and the typical ad age is left out."""
     today = today or date.today()
+    covered = (today - date.fromisoformat(covered_since[:10])).days if covered_since else None
+    partial = covered is not None and covered < window_days
+    bc = {int(k): v for k, v in (board_counts or {}).items()} if partial else {}
     c = countries.get(country)
     currency = c.currency if c else "USD"
     n = len(relevant)
@@ -107,10 +119,23 @@ def compute_stats(
 
     rec = demand.recency(relevant, today)
     dated = n - len(rec["unknown"])
-    fresh7 = len(rec["7d"]) / dated if dated else 0.0
-    fresh30 = (len(rec["7d"]) + len(rec["30d"])) / dated if dated else 0.0
-    add(Stat(id="fresh_7d_share", label="Job ads posted in the last 7 days", value=_pct(fresh7), display=f"{fresh7:.0%}", n=dated, posting_ids=rec["7d"], alt_values=[len(rec["7d"])]))
-    add(Stat(id="fresh_30d_share", label="Job ads posted in the last 30 days", value=_pct(fresh30), display=f"{fresh30:.0%}", n=dated, posting_ids=rec["7d"] + rec["30d"], alt_values=[len(rec["7d"]) + len(rec["30d"])]))
+    fresh7: float | None
+    if not partial:
+        fresh7 = len(rec["7d"]) / dated if dated else 0.0
+        fresh30 = (len(rec["7d"]) + len(rec["30d"])) / dated if dated else 0.0
+        add(Stat(id="fresh_7d_share", label="Job ads posted in the last 7 days", value=_pct(fresh7), display=f"{fresh7:.0%}", n=dated, posting_ids=rec["7d"], alt_values=[len(rec["7d"])]))
+        add(Stat(id="fresh_30d_share", label="Job ads posted in the last 30 days", value=_pct(fresh30), display=f"{fresh30:.0%}", n=dated, posting_ids=rec["7d"] + rec["30d"], alt_values=[len(rec["7d"]) + len(rec["30d"])]))
+    elif bc.get(7) is not None and bc.get(window_days):
+        # the board's counts, for every ad with this title (not checked one by one), not our newest-first sample
+        fresh7 = bc[7] / bc[window_days]
+        add(Stat(id="fresh_7d_share", label=f"Job ads posted in the last 7 days (job board count for '{board_query}')", value=_pct(fresh7), display=f"{fresh7:.0%}", n=bc[window_days], posting_ids=rec["7d"], alt_values=[bc[7]]))
+        if bc.get(30) is not None and window_days > 30:
+            f30 = bc[30] / bc[window_days]
+            add(Stat(id="fresh_30d_share", label=f"Job ads posted in the last 30 days (job board count for '{board_query}')", value=_pct(f30), display=f"{f30:.0%}", n=bc[window_days], posting_ids=rec["7d"] + rec["30d"], alt_values=[bc[30]]))
+    else:
+        fresh7 = None  # unknown: our newest-first sample would say almost every ad is new
+    if partial:
+        add(Stat(id="ads_covered_days", label="Days back the job ads read reach (the job board had more, newest read first)", value=covered, display=f"{covered} day" + ("" if covered == 1 else "s"), n=n, posting_ids=ids))
 
     emp = demand.employers(relevant)
     ranked = sorted(emp.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -224,10 +249,20 @@ def compute_stats(
     weeks = max(1, window_days // 7)  # full weeks only, so the oldest bar is not a misleading partial week
     ages = {p.id: demand.posting_age_days(p, today) for p in relevant}
     weekly: list[Bucket] = []
-    for w in reversed(range(weeks)):
+    weekly_source = "ads"
+    board_weeks = [w for w in range(weeks) if bc.get(7 * (w + 1)) is not None and (w == 0 or bc.get(7 * w) is not None)]
+    if partial and board_weeks:
+        weekly_source = "board"  # the board's own count of new ads per week; the bar's ads are the ones we read
+        weeks_shown = board_weeks
+    elif partial:
+        weeks_shown = list(range(covered // 7))  # only weeks our ads fully reach
+    else:
+        weeks_shown = list(range(weeks))
+    for w in reversed(weeks_shown):
         pids = [pid for pid, a in ages.items() if a is not None and 7 * w <= a < 7 * (w + 1)]
+        count = bc[7 * (w + 1)] - (bc[7 * w] if w else 0) if weekly_source == "board" else len(pids)
         start_d = today - timedelta(days=7 * w + 6)
-        weekly.append(Bucket(label=start_d.strftime("%d %b").lstrip("0"), count=len(pids), posting_ids=pids))
+        weekly.append(Bucket(label=start_d.strftime("%d %b").lstrip("0"), count=max(0, count), posting_ids=pids))
 
     # ---- most used job titles (evidence for the suggested title)
     # Group by core title: seniority words and bracketed/after-dash extras removed, so "Senior Data Analyst" and
@@ -278,7 +313,7 @@ def compute_stats(
 
     # ---- how long ads have been up
     known_ages = sorted(a for a in ages.values() if a is not None)
-    med_age = statistics.median(known_ages) if known_ages else None
+    med_age = statistics.median(known_ages) if known_ages and not partial else None  # newest-first sample: too young
     if med_age is not None:
         add(Stat(id="median_age_days", label="Typical age of a job ad (days)", value=round(med_age), display=f"{round(med_age)} days", n=len(known_ages), posting_ids=[pid for pid, a in ages.items() if a is not None]))
 
@@ -394,6 +429,10 @@ def compute_stats(
         pay_histogram=hist,
         pay_by_level=by_level,
         weekly=weekly,
+        weekly_source=weekly_source,
+        weekly_query=board_query if weekly_source == "board" else None,
+        covered_days=covered if partial else None,
+        ads_available=ads_available if partial else None,
         titles=titles,
         areas=areas,
         contract_mix={k: len(v) for k, v in kinds.items()},

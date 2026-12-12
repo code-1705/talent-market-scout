@@ -55,6 +55,8 @@ class ScoutState(TypedDict, total=False):
     broaden_steps: Annotated[list[BroadenStep], add]  # how the search was widened, if it was
     pay_extra_ids: list[str]  # ads from the extra search for ads with pay: used for pay figures only
     pay_window_days: int  # date window that extra search used (30, or 90 when 30 gave too few salaries)
+    board_counts: dict[int, int]  # big markets only: job board's own ad counts for the last N days, for the weekly trend
+    board_query: str  # the search those counts are for
     errors: Annotated[list[str], add]  # handled failures (API, LLM), reported in run notes
 
     # ---- analysis

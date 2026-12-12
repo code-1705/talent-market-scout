@@ -71,6 +71,7 @@ def search_jobs(
     total = None
     error = None
     page = 1
+    walked, oldest = 0, None  # every result read (new or not) and the oldest date among them
     use_adzuna = s.use_offline_jobs or s.adzuna_ready  # live without an Adzuna key: only the other boards
     while use_adzuna and len(fetched) < want:
         try:
@@ -78,7 +79,10 @@ def search_jobs(
         except adzuna.JobsAPIError as e:
             error = str(e)
             break
+        walked += len(results)
         for p in results:
+            if p.created and (oldest is None or p.created[:10] < oldest):
+                oldest = p.created[:10]
             if p.id not in have and len(fetched) < want:
                 fetched[p.id] = p
         if len(results) < 50:
@@ -88,7 +92,9 @@ def search_jobs(
     logs: list[SearchLog] = []
     errors: list[str] = []
     if use_adzuna:
-        logs.append(SearchLog(query=title, where=where or "(whole country)", returned=len(fetched), new=len(fetched), total_available=total, error=error))
+        # Adzuna sorts newest first: if it has more ads than we read, older ones were left out.
+        partial = not error and total is not None and total > walked and oldest is not None
+        logs.append(SearchLog(query=title, where=where or "(whole country)", returned=len(fetched), new=len(fetched), total_available=total, error=error, covered_since=oldest if partial else None))
     else:
         error = None
     # the other free boards: one call each, merged into the same evidence set
