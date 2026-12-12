@@ -18,6 +18,9 @@ async function boot() {
     $("mode").innerHTML = parts.join(" · ");
   } catch (e) { $("mode").textContent = "Server not reachable"; }
   loadHistory();
+  $("homeLink").onclick = (e) => { e.preventDefault(); goHome(); };
+  window.addEventListener("popstate", route);
+  route();
   $("newBtn").onclick = openIntake;
   $("send").onclick = sendInput;
   $("say").addEventListener("keydown", (e) => { if (e.key === "Enter") sendInput(); });
@@ -35,11 +38,25 @@ async function loadHistory() {
   $("history").querySelectorAll("li[data-id]").forEach((li) => (li.onclick = () => openPast(li.dataset.id)));
 }
 
-async function openPast(id) {
+// ------------------------------------------------------------------ links: every brief has its own address (/brief/<id>)
+const briefIdFromUrl = () => (location.pathname.match(/^\/brief\/([\w-]+)\/?$/) || [])[1] || null;
+function route() {
+  const id = briefIdFromUrl();
+  if (id) openPast(id, false);
+  else { S.runId = null; S.data = null; show("empty"); loadHistory(); }
+}
+function goHome() {
+  if (location.pathname !== "/") history.pushState({}, "", "/");
+  route();
+}
+
+async function openPast(id, push = true) {
   S.runId = id;
+  if (push && briefIdFromUrl() !== id) history.pushState({ id }, "", `/brief/${id}`);
   const r = await fetch(`/api/runs/${id}`);
-  if (!r.ok) return;
+  if (!r.ok) { show("notFound"); return; }
   S.data = await r.json();
+  document.title = `${S.data.brief.role} · ${S.data.brief.location} · Talent Market Scout`;
   show("brief");
   renderBrief();
   loadHistory();
@@ -47,6 +64,10 @@ async function openPast(id) {
 
 function show(which) {
   $("empty").classList.toggle("hidden", which !== "empty");
+  $("notFound").classList.toggle("hidden", which !== "notFound");
+  // A brief has its own section menu; the list of other briefs only shows on the start page.
+  $("recentGroup").classList.toggle("hidden", which !== "empty" && which !== "notFound");
+  if (which === "empty" || which === "notFound") document.title = "Talent Market Scout";
   $("progress").classList.toggle("hidden", which !== "progress" && which !== "progress+brief");
   $("brief").classList.toggle("hidden", which !== "brief" && which !== "progress+brief");
   if (which !== "plan") $("planCard").classList.add("hidden");

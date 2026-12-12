@@ -47,3 +47,11 @@ def test_empty_request_rejected():
 
     api.srv = None
     assert TestClient(api.app).post("/api/runs", json={"request": "  "}).status_code == 400
+
+
+def test_each_brief_has_its_own_link():
+    """/brief/<id> serves the dashboard page, which then loads that brief by id."""
+    from scout import api
+
+    r = TestClient(api.app).get("/brief/abc123")
+    assert r.status_code == 200 and "Talent Market Scout" in r.text

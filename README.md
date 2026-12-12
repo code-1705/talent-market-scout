@@ -37,6 +37,8 @@ written in plain English for a recruiting head or a board, not for analysts.
   the jobs are, type of job / work mode / experience mix, job titles in use, what to do, key findings with
   confidence, and a job ad kit (title, salary range, skills, ready opening text).
 - **Click any number, bar or table row** to see the job ads behind it. Hover for exact values.
+- Every brief has its own link (`/brief/<id>`): share it, bookmark it, or use the browser's back button.
+  The side menu jumps between panels; the list of recent briefs only shows on the start page.
 - Side menu jumps between panels. **Present** shows one row per screen (arrow keys, Esc to leave). **Print / PDF**
   and **Download** (Markdown) are in the top bar.
 - Design: grey canvas, white panels, one blue for data (checked to be colour-blind safe), grey for everything that

@@ -273,4 +273,10 @@ def index():
     return FileResponse(WEB / "index.html")
 
 
+@app.get("/brief/{run_id}")
+def brief_page(run_id: str):
+    """Every brief has its own link; the page reads the id from the address and loads it."""
+    return FileResponse(WEB / "index.html")
+
+
 app.mount("/static", StaticFiles(directory=WEB), name="static")

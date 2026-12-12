@@ -9,10 +9,10 @@
 <body>
   <div class="shell">
     <aside class="nav">
-      <div class="brand"><span class="brand-mark">TS</span>Talent Market Scout</div>
+      <a class="brand" href="/" id="homeLink"><span class="brand-mark">TS</span>Talent Market Scout</a>
       <button id="newBtn" class="btn primary">+ New brief</button>
       <div class="nav-group" id="sectionNav"></div>
-      <div class="nav-group">
+      <div class="nav-group" id="recentGroup">
         <div class="nav-title">Recent briefs</div>
         <ul id="history" class="history"></ul>
       </div>
@@ -29,6 +29,12 @@
           <div><b>How hard the hire is</b>Easy, competitive or hard to fill, and why.</div>
           <div><b>What to write</b>Job title, skills to lead with, and a ready job ad opening.</div>
         </div>
+      </section>
+
+      <section id="notFound" class="empty hidden">
+        <h1>This brief could not be found.</h1>
+        <p>The link may be old, or the brief was made on another computer. Start a new one, or pick a recent brief from the menu.</p>
+        <button class="btn primary" onclick="goHome()">Back to start</button>
       </section>
 
       <section id="progress" class="card progress hidden">
